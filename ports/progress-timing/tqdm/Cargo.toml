@@ -1,0 +1,13 @@
+[package]
+name = "tqdm-interval"
+version = "0.1.0"
+edition = "2024"
+license = "MPL-2.0 AND MIT"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Format elapsed or remaining seconds for progress displays"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

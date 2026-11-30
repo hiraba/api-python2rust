@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 100 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 130 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -190,9 +190,69 @@ Rust implementations of 14 Python HTTP API subsets and 100 Python library API su
 | Find attacked squares from a chess position | [chess 1.11.2](https://pypi.org/project/chess/1.11.2/) | `chess.Board.attacks` | [chess-attacks](ports/board-geometry/chess/) | GPL-3.0-or-later |
 | Split XML expanded names into namespace and local name | [lxml 6.2.1](https://pypi.org/project/lxml/6.2.1/) | `lxml.etree.QName` | [lxml-qname](ports/xml-names/lxml/) | BSD-3-Clause |
 
+### Interactive Python and developer workflows
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Split an interactive input line into command parts | [ipython 9.19.1](https://pypi.org/project/ipython/9.19.1/) | `IPython.core.splitinput.split_user_input` | [ipython-split-input](ports/interactive-input/ipython/) | BSD-3-Clause |
+| Validate and clamp integer slider intervals | [ipywidgets 8.1.9](https://pypi.org/project/ipywidgets/8.1.9/) | `ipywidgets.IntRangeSlider.value` | [ipywidgets-range](ports/widget-values/ipywidgets/) | BSD-3-Clause |
+| Split notebook text into version-control-friendly lines | [nbformat 5.11.1](https://pypi.org/project/nbformat/5.11.1/) | `nbformat.v4.rwbase.split_lines` | [nbformat-split-lines](ports/notebook-serialization/nbformat/) | BSD-3-Clause |
+| Strip ANSI control sequences from captured output | [nbconvert 7.17.2](https://pypi.org/project/nbconvert/7.17.2/) | `nbconvert.filters.ansi.strip_ansi` | [nbconvert-strip-ansi](ports/notebook-display/nbconvert/) | BSD-3-Clause |
+| Merge nested configuration sections | [traitlets 5.16.1](https://pypi.org/project/traitlets/5.16.1/) | `traitlets.config.Config.merge` | [traitlets-config](ports/notebook-configuration/traitlets/) | BSD-3-Clause |
+| Format elapsed or remaining seconds for progress displays | [tqdm 4.70.1](https://pypi.org/project/tqdm/4.70.1/) | `tqdm.tqdm.format_interval` | [tqdm-interval](ports/progress-timing/tqdm/) | MPL-2.0 AND MIT |
+| Test versions against Poetry caret requirements | [poetry-core 2.5.0](https://pypi.org/project/poetry-core/2.5.0/) | `poetry.core.constraints.version.parse_constraint` | [poetry-caret](ports/dependency-constraints/poetry-core/) | MIT |
+
+### Structured documents and configuration
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Read YAML documents with string-valued scalars | [PyYAML 6.0.4](https://pypi.org/project/PyYAML/6.0.4/) | `yaml.load_all with BaseLoader` | [pyyaml-base-load](ports/yaml-documents/pyyaml/) | MIT |
+| Convert XML elements, attributes and text to JSON | [xmltodict 1.0.4](https://pypi.org/project/xmltodict/1.0.4/) | `xmltodict.parse` | [xmltodict-elements](ports/xml-mappings/xmltodict/) | MIT |
+| Merge nested mappings and concatenate JSON lists | [deepmerge 4.0.1](https://pypi.org/project/deepmerge/4.0.1/) | `deepmerge.always_merger.merge` | [deepmerge-always](ports/json-merge/deepmerge/) | MIT |
+| Resolve explicit keys and array indices in JSON | [glom 25.12.0](https://pypi.org/project/glom/25.12.0/) | `glom.glom with glom.Path` | [glom-path](ports/object-traversal/glom/) | BSD-3-Clause |
+
+### HTTP and connection metadata
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Parse request quotas and throttle periods | [djangorestframework 3.18.3](https://pypi.org/project/djangorestframework/3.18.3/) | `SimpleRateThrottle.parse_rate` | [drf-throttle-rate](ports/request-throttling/djangorestframework/) | BSD-3-Clause |
+| Decode WebSocket closing status and reason | [websockets 17.4](https://pypi.org/project/websockets/17.4/) | `websockets.frames.Close.parse` | [websockets-close](ports/connection-metadata/websockets/) | BSD-3-Clause |
+| Decode query fields and comma-separated values | [falcon 4.4.0](https://pypi.org/project/falcon/4.4.0/) | `falcon.uri.parse_query_string` | [falcon-query](ports/http-query-parsing/falcon/) | Apache-2.0 |
+| Replace a URL path suffix | [yarl 1.25.1](https://pypi.org/project/yarl/1.25.1/) | `yarl.URL.with_suffix` | [yarl-path-suffix](ports/url-path-editing/yarl/) | Apache-2.0 |
+| Resolve HTTP byte ranges against a resource length | [bottle 0.13.5](https://pypi.org/project/bottle/0.13.5/) | `bottle.parse_range_header` | [bottle-byte-ranges](ports/download-ranges/bottle/) | MIT |
+
+### Calendars and time zones
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Encode signed durations for iCalendar | [icalendar 7.3.2](https://pypi.org/project/icalendar/7.3.2/) | `icalendar.vDuration.to_ical` | [icalendar-duration](ports/calendar-durations/icalendar/) | BSD-2-Clause |
+| Match a clock minute against a five-field cron schedule | [croniter 7.0.0](https://pypi.org/project/croniter/7.0.0/) | `croniter.match` | [croniter-match](ports/cron-schedules/croniter/) | MIT |
+| Find the nth weekday of a month | [workalendar 17.0.0](https://pypi.org/project/workalendar/17.0.0/) | `workalendar.core.Calendar.get_nth_weekday_in_month` | [workalendar-weekday](ports/month-rules/workalendar/) | MIT |
+| Convert a UTC instant to a local clock and offset | [pytz 2026.6](https://pypi.org/project/pytz/2026.6/) | `pytz.timezone with datetime.astimezone` | [pytz-local-clock](ports/timezone-conversion/pytz/) | MIT |
+
+### Page layout, images and MIDI
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Convert page measurements into typographic points | [reportlab 5.1.2](https://pypi.org/project/reportlab/5.1.2/) | `reportlab.lib.units.toLength` | [reportlab-length](ports/page-measurements/reportlab/) | BSD-3-Clause |
+| Apply a sequence of PDF coordinate transforms | [pypdf 7.2.0](https://pypi.org/project/pypdf/7.2.0/) | `pypdf.Transformation.apply_on` | [pypdf-transform](ports/pdf-coordinates/pypdf/) | BSD-3-Clause |
+| Convert text into WordprocessingML run content | [python-docx 1.2.0](https://pypi.org/project/python-docx/1.2.0/) | `docx.text.run.Run.text` | [docx-run-content](ports/wordprocessing-text/python-docx/) | MIT |
+| Find tight bounds of a cubic Bézier segment | [fonttools 4.69.1](https://pypi.org/project/fonttools/4.69.1/) | `fontTools.misc.bezierTools.calcCubicBounds` | [fonttools-curve-bounds](ports/font-geometry/fonttools/) | MIT |
+| Reorder named image axes and insert singleton axes | [tifffile 2026.11.26](https://pypi.org/project/tifffile/2026.11.26/) | `tifffile.transpose_axes` | [tifffile-transpose](ports/image-axis-layout/tifffile/) | BSD-3-Clause |
+| Convert MIDI delta ticks into elapsed seconds | [mido 1.3.3](https://pypi.org/project/mido/1.3.3/) | `mido.tick2second` | [mido-tick-timing](ports/midi-timing/mido/) | MIT |
+
+### Parsing, tables and trees
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Parse balanced parenthesized lists of words | [pyparsing 3.3.3](https://pypi.org/project/pyparsing/3.3.3/) | `pyparsing.nested_expr` | [pyparsing-nested](ports/nested-expressions/pyparsing/) | MIT |
+| Transpose rectangular datasets including header labels | [tablib 3.10.0](https://pypi.org/project/tablib/3.10.0/) | `tablib.Dataset.transpose` | [tablib-transpose](ports/tabular-layout/tablib/) | MIT |
+| Select an ordered range including duplicate values | [sortedcontainers 2.4.0](https://pypi.org/project/sortedcontainers/2.4.0/) | `sortedcontainers.SortedList.irange` | [sortedcontainers-irange](ports/sorted-ranges/sortedcontainers/) | Apache-2.0 |
+| Trace a tree path through its common ancestor | [anytree 2.13.0](https://pypi.org/project/anytree/2.13.0/) | `anytree.Walker.walk` | [anytree-walk](ports/tree-navigation/anytree/) | Apache-2.0 |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 114 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 144 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -312,6 +372,17 @@ cargo build --workspace --locked
 .venv-applied/bin/python tests/compare_applied.py
 ```
 
+### Interoperability comparisons
+
+Compare the 30 notebook, interchange, calendar, document and collection ports with Python 3.12. Use `--port CRATE` to select a single endpoint.
+
+```sh
+python3.12 -m venv .venv-interop
+.venv-interop/bin/pip install -r tests/requirements-interop.txt
+cargo build --workspace --locked
+.venv-interop/bin/python tests/compare_interop.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -320,7 +391,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 100件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 130件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -504,6 +575,66 @@ Python製OSSのHTTP API 14件とライブラリAPI 100件を用途別にRustへ�
 | チェスの局面から駒の利きマスを列挙 | [chess 1.11.2](https://pypi.org/project/chess/1.11.2/) | `chess.Board.attacks` | [chess-attacks](ports/board-geometry/chess/) | GPL-3.0-or-later |
 | XML展開名を名前空間とローカル名に分解 | [lxml 6.2.1](https://pypi.org/project/lxml/6.2.1/) | `lxml.etree.QName` | [lxml-qname](ports/xml-names/lxml/) | BSD-3-Clause |
 
+### 対話環境・開発ワークフロー
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 対話入力を空白・エスケープ・コマンド・引数に分解 | [ipython 9.19.1](https://pypi.org/project/ipython/9.19.1/) | `IPython.core.splitinput.split_user_input` | [ipython-split-input](ports/interactive-input/ipython/) | BSD-3-Clause |
+| 整数範囲スライダーの値を検証・補正 | [ipywidgets 8.1.9](https://pypi.org/project/ipywidgets/8.1.9/) | `ipywidgets.IntRangeSlider.value` | [ipywidgets-range](ports/widget-values/ipywidgets/) | BSD-3-Clause |
+| ノートブックのテキストを差分管理用の行配列に変換 | [nbformat 5.11.1](https://pypi.org/project/nbformat/5.11.1/) | `nbformat.v4.rwbase.split_lines` | [nbformat-split-lines](ports/notebook-serialization/nbformat/) | BSD-3-Clause |
+| 出力ログからANSI制御シーケンスを除去 | [nbconvert 7.17.2](https://pypi.org/project/nbconvert/7.17.2/) | `nbconvert.filters.ansi.strip_ansi` | [nbconvert-strip-ansi](ports/notebook-display/nbconvert/) | BSD-3-Clause |
+| 設定セクションを再帰的に上書き | [traitlets 5.16.1](https://pypi.org/project/traitlets/5.16.1/) | `traitlets.config.Config.merge` | [traitlets-config](ports/notebook-configuration/traitlets/) | BSD-3-Clause |
+| 進捗表示の経過秒数・残り秒数を書式化 | [tqdm 4.70.1](https://pypi.org/project/tqdm/4.70.1/) | `tqdm.tqdm.format_interval` | [tqdm-interval](ports/progress-timing/tqdm/) | MPL-2.0 AND MIT |
+| Poetryのキャレット制約への適合を判定 | [poetry-core 2.5.0](https://pypi.org/project/poetry-core/2.5.0/) | `poetry.core.constraints.version.parse_constraint` | [poetry-caret](ports/dependency-constraints/poetry-core/) | MIT |
+
+### 構造化文書・設定
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| YAMLのスカラーを文字列として読み込み | [PyYAML 6.0.4](https://pypi.org/project/PyYAML/6.0.4/) | `yaml.load_all with BaseLoader` | [pyyaml-base-load](ports/yaml-documents/pyyaml/) | MIT |
+| XMLの要素・属性・テキストをJSON化 | [xmltodict 1.0.4](https://pypi.org/project/xmltodict/1.0.4/) | `xmltodict.parse` | [xmltodict-elements](ports/xml-mappings/xmltodict/) | MIT |
+| 入れ子のマップの統合とJSON配列の連結 | [deepmerge 4.0.1](https://pypi.org/project/deepmerge/4.0.1/) | `deepmerge.always_merger.merge` | [deepmerge-always](ports/json-merge/deepmerge/) | MIT |
+| 明示したキーと添字でJSONをたどる | [glom 25.12.0](https://pypi.org/project/glom/25.12.0/) | `glom.glom with glom.Path` | [glom-path](ports/object-traversal/glom/) | BSD-3-Clause |
+
+### HTTP・接続メタデータ
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| リクエスト上限と期間をレート表記から取得 | [djangorestframework 3.18.3](https://pypi.org/project/djangorestframework/3.18.3/) | `SimpleRateThrottle.parse_rate` | [drf-throttle-rate](ports/request-throttling/djangorestframework/) | BSD-3-Clause |
+| WebSocketの終了コードと理由を復号 | [websockets 17.4](https://pypi.org/project/websockets/17.4/) | `websockets.frames.Close.parse` | [websockets-close](ports/connection-metadata/websockets/) | BSD-3-Clause |
+| クエリ項目とカンマ区切りの値を復号 | [falcon 4.4.0](https://pypi.org/project/falcon/4.4.0/) | `falcon.uri.parse_query_string` | [falcon-query](ports/http-query-parsing/falcon/) | Apache-2.0 |
+| URLパスの拡張子を置換 | [yarl 1.25.1](https://pypi.org/project/yarl/1.25.1/) | `yarl.URL.with_suffix` | [yarl-path-suffix](ports/url-path-editing/yarl/) | Apache-2.0 |
+| リソース長からHTTPのバイト範囲を解決 | [bottle 0.13.5](https://pypi.org/project/bottle/0.13.5/) | `bottle.parse_range_header` | [bottle-byte-ranges](ports/download-ranges/bottle/) | MIT |
+
+### 暦・タイムゾーン
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 符号付き期間をiCalendar形式に変換 | [icalendar 7.3.2](https://pypi.org/project/icalendar/7.3.2/) | `icalendar.vDuration.to_ical` | [icalendar-duration](ports/calendar-durations/icalendar/) | BSD-2-Clause |
+| 5フィールドのcron式と指定時刻を照合 | [croniter 7.0.0](https://pypi.org/project/croniter/7.0.0/) | `croniter.match` | [croniter-match](ports/cron-schedules/croniter/) | MIT |
+| 月内の第n曜日を算出 | [workalendar 17.0.0](https://pypi.org/project/workalendar/17.0.0/) | `workalendar.core.Calendar.get_nth_weekday_in_month` | [workalendar-weekday](ports/month-rules/workalendar/) | MIT |
+| UTC時刻から現地時刻とオフセットを取得 | [pytz 2026.6](https://pypi.org/project/pytz/2026.6/) | `pytz.timezone with datetime.astimezone` | [pytz-local-clock](ports/timezone-conversion/pytz/) | MIT |
+
+### 文書レイアウト・画像・MIDI
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| ページ寸法を組版用のポイントに換算 | [reportlab 5.1.2](https://pypi.org/project/reportlab/5.1.2/) | `reportlab.lib.units.toLength` | [reportlab-length](ports/page-measurements/reportlab/) | BSD-3-Clause |
+| PDF座標にアフィン変換を順に適用 | [pypdf 7.2.0](https://pypi.org/project/pypdf/7.2.0/) | `pypdf.Transformation.apply_on` | [pypdf-transform](ports/pdf-coordinates/pypdf/) | BSD-3-Clause |
+| テキストをWordのランの構成要素に変換 | [python-docx 1.2.0](https://pypi.org/project/python-docx/1.2.0/) | `docx.text.run.Run.text` | [docx-run-content](ports/wordprocessing-text/python-docx/) | MIT |
+| 3次ベジェ曲線の外接矩形を計算 | [fonttools 4.69.1](https://pypi.org/project/fonttools/4.69.1/) | `fontTools.misc.bezierTools.calcCubicBounds` | [fonttools-curve-bounds](ports/font-geometry/fonttools/) | MIT |
+| 画像の名前付き軸の並べ替えと単位軸の追加 | [tifffile 2026.11.26](https://pypi.org/project/tifffile/2026.11.26/) | `tifffile.transpose_axes` | [tifffile-transpose](ports/image-axis-layout/tifffile/) | BSD-3-Clause |
+| MIDIのデルタティックを経過秒に変換 | [mido 1.3.3](https://pypi.org/project/mido/1.3.3/) | `mido.tick2second` | [mido-tick-timing](ports/midi-timing/mido/) | MIT |
+
+### 構文解析・表・木構造
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 括弧で入れ子になった単語列を解析 | [pyparsing 3.3.3](https://pypi.org/project/pyparsing/3.3.3/) | `pyparsing.nested_expr` | [pyparsing-nested](ports/nested-expressions/pyparsing/) | MIT |
+| 見出しを含む表データを転置 | [tablib 3.10.0](https://pypi.org/project/tablib/3.10.0/) | `tablib.Dataset.transpose` | [tablib-transpose](ports/tabular-layout/tablib/) | MIT |
+| 重複を保持した整列済みの範囲抽出 | [sortedcontainers 2.4.0](https://pypi.org/project/sortedcontainers/2.4.0/) | `sortedcontainers.SortedList.irange` | [sortedcontainers-irange](ports/sorted-ranges/sortedcontainers/) | Apache-2.0 |
+| 共通祖先を経由する木の経路を取得 | [anytree 2.13.0](https://pypi.org/project/anytree/2.13.0/) | `anytree.Walker.walk` | [anytree-walk](ports/tree-navigation/anytree/) | Apache-2.0 |
+
 ### 試す
 
 Rust stable と Cargo を用意し、使いたいサーバーをひとつ選びます。各サーバーは既定でループバックにバインドします。待受先は環境変数 `BIND_ADDR` で設定できます。
@@ -624,6 +755,17 @@ python3.12 -m venv .venv-applied
 .venv-applied/bin/pip install -r tests/requirements-applied.txt
 cargo build --workspace --locked
 .venv-applied/bin/python tests/compare_applied.py
+```
+
+### 相互運用ライブラリの比較テスト
+
+ノートブック・データ交換・暦・文書・コレクションなどの30件をPython 3.12の原版と比較します。個別に実行するには `--port クレート名` を指定します。
+
+```sh
+python3.12 -m venv .venv-interop
+.venv-interop/bin/pip install -r tests/requirements-interop.txt
+cargo build --workspace --locked
+.venv-interop/bin/python tests/compare_interop.py
 ```
 
 ### 移植を追加する
