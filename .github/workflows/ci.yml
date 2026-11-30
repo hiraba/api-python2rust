@@ -100,3 +100,16 @@ jobs:
       - run: python -m pip install -r tests/requirements-toolkit.txt
       - run: cargo build --workspace --locked
       - run: python tests/compare_toolkit.py
+
+  applied-compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tests/requirements-applied.txt
+      - run: python -m pip install -r tests/requirements-applied.txt
+      - run: cargo build --workspace --locked
+      - run: python tests/compare_applied.py

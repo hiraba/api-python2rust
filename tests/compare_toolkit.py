@@ -1,13 +1,12 @@
 """Exercise public HTTP endpoints against the Python releases in requirements-toolkit.txt."""
 import argparse
 import json
-import math
 import re
 import zlib
 from importlib.metadata import version
 from pathlib import Path
 
-from http_helpers import fetch, server
+from http_helpers import equivalent, fetch, server
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -366,28 +365,6 @@ LIMIT_CASES = {
         {"row": 1048576, "column": 0, "absolute_row": False, "absolute_column": False}
     ],
 }
-
-
-def equivalent(actual, expected):
-    if isinstance(expected, bool):
-        return actual is expected
-    if isinstance(expected, (int, float)):
-        return type(actual) in (int, float) and math.isclose(
-            actual, expected, rel_tol=1e-12, abs_tol=1e-12
-        )
-    if isinstance(expected, (tuple, list)):
-        return (
-            isinstance(actual, list)
-            and len(actual) == len(expected)
-            and all(equivalent(a, b) for a, b in zip(actual, expected))
-        )
-    if isinstance(expected, dict):
-        return (
-            isinstance(actual, dict)
-            and actual.keys() == expected.keys()
-            and all(equivalent(actual[k], v) for k, v in expected.items())
-        )
-    return actual == expected
 
 
 def main():

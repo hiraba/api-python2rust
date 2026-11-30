@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 70 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 100 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -140,9 +140,59 @@ Rust implementations of 14 Python HTTP API subsets and 70 Python library API sub
 | Encode zero-based positions as Excel A1 references | [xlsxwriter 3.3.5](https://pypi.org/project/xlsxwriter/3.3.5/) | `xlsxwriter.utility.xl_rowcol_to_cell` | [xlsxwriter-cell](ports/spreadsheet-references/xlsxwriter/) | BSD-2-Clause |
 | Encode bytes as unpadded URL-safe Base64 | [itsdangerous 2.2.0](https://pypi.org/project/itsdangerous/2.2.0/) | `itsdangerous.encoding.base64_encode` | [itsdangerous-base64](ports/url-safe-encoding/itsdangerous/) | BSD-3-Clause |
 
+### Machine learning and audio features
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Map raw bytes into the GPT-2 tokenizer alphabet | [transformers 4.49.0](https://pypi.org/project/transformers/4.49.0/) | `transformers.models.gpt2.tokenization_gpt2.bytes_to_unicode` | [transformers-byte-alphabet](ports/tokenizer-preprocessing/transformers/) | Apache-2.0 |
+| Plan model-weight shards from ordered tensor sizes | [huggingface-hub 0.36.0](https://pypi.org/project/huggingface-hub/0.36.0/) | `huggingface_hub.split_state_dict_into_shards_factory` | [hf-weight-shards](ports/model-storage/huggingface-hub/) | Apache-2.0 |
+| Select contiguous or interleaved dataset rows | [datasets 3.6.0](https://pypi.org/project/datasets/3.6.0/) | `datasets.Dataset.shard` | [datasets-shard](ports/dataset-partitioning/datasets/) | Apache-2.0 |
+| Calculate the binary geometric mean of sensitivity and specificity | [imbalanced-learn 0.14.2](https://pypi.org/project/imbalanced-learn/0.14.2/) | `imblearn.metrics.geometric_mean_score` | [imblearn-gmean](ports/imbalanced-metrics/imbalanced-learn/) | MIT |
+| Apply the median stopping rule to trial histories | [optuna 5.1.0](https://pypi.org/project/optuna/5.1.0/) | `optuna.pruners.MedianPruner.prune` | [optuna-median](ports/trial-pruning/optuna/) | MIT |
+| Resolve overlapping token spans longest first | [spacy 3.8.18](https://pypi.org/project/spacy/3.8.18/) | `spacy.util.filter_spans` | [spacy-filter-spans](ports/token-spans/spacy/) | MIT |
+| Compute cosine similarity of sparse feature vectors | [gensim 4.4.0](https://pypi.org/project/gensim/4.4.0/) | `gensim.matutils.cossim` | [gensim-cossim](ports/sparse-similarity/gensim/) | LGPL-2.1-only |
+| Convert frequencies to Slaney or HTK mel units | [librosa 1.0.1](https://pypi.org/project/librosa/1.0.1/) | `librosa.hz_to_mel` | [librosa-mel](ports/audio-frequency/librosa/) | ISC |
+
+### Data, visualization and geometry
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Quote multipart SQL identifiers by dialect | [sqlglot 30.35.0](https://pypi.org/project/sqlglot/30.35.0/) | `sqlglot.exp.to_identifier` | [sqlglot-identifiers](ports/sql-identifiers/sqlglot/) | MIT |
+| Project and reorder named table columns | [petl 1.8.0](https://pypi.org/project/petl/1.8.0/) | `petl.cut` | [petl-cut](ports/table-projection/petl/) | MIT |
+| Parse Vega-Lite field shorthand | [altair 6.3.0](https://pypi.org/project/altair/6.3.0/) | `altair.utils.parse_shorthand` | [altair-shorthand](ports/chart-encodings/altair/) | BSD-3-Clause |
+| Sample an RGB color scale | [plotly 7.2.0](https://pypi.org/project/plotly/7.2.0/) | `plotly.colors.sample_colorscale` | [plotly-colorscale](ports/color-interpolation/plotly/) | MIT |
+| Select evenly spaced colors from a palette | [bokeh 3.10.2](https://pypi.org/project/bokeh/3.10.2/) | `bokeh.palettes.linear_palette` | [bokeh-linear-palette](ports/palette-sampling/bokeh/) | BSD-3-Clause |
+| Find bounds of nested map coordinates | [folium 1.0.0](https://pypi.org/project/folium/1.0.0/) | `folium.utilities.get_bounds` | [folium-bounds](ports/map-extents/folium/) | MIT |
+| Compute spherical great-circle distances | [geopy 2.5.0](https://pypi.org/project/geopy/2.5.0/) | `geopy.distance.great_circle` | [geopy-great-circle](ports/geographic-distance/geopy/) | MIT |
+| Locate a point along a 2D polyline | [shapely 2.2.0](https://pypi.org/project/shapely/2.2.0/) | `shapely.line_interpolate_point` | [shapely-interpolate](ports/linear-referencing/shapely/) | BSD-3-Clause |
+
+### Web, infrastructure and developer tools
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Read entries in sitemap and sitemap-index XML | [Scrapy 2.20.0](https://pypi.org/project/Scrapy/2.20.0/) | `scrapy.utils._sitemap.Sitemap` | [scrapy-sitemap](ports/sitemap-reading/scrapy/) | BSD-3-Clause |
+| Keep or remove URL query parameters | [w3lib 2.6.0](https://pypi.org/project/w3lib/2.6.0/) | `w3lib.url.url_query_cleaner` | [w3lib-query-cleaner](ports/query-filtering/w3lib/) | BSD-3-Clause |
+| Encode JSON data as DynamoDB attribute values | [boto3 1.44.15](https://pypi.org/project/boto3/1.44.15/) | `boto3.dynamodb.types.TypeSerializer.serialize` | [boto3-dynamodb-types](ports/dynamodb-encoding/boto3/) | Apache-2.0 |
+| Split container image references into repository and tag or digest | [docker 7.2.0](https://pypi.org/project/docker/7.2.0/) | `docker.utils.parse_repository_tag` | [docker-image-reference](ports/container-references/docker/) | Apache-2.0 |
+| Parse CPU and memory quantities as exact decimals | [kubernetes 37.0.3](https://pypi.org/project/kubernetes/37.0.3/) | `kubernetes.utils.quantity.parse_quantity` | [kubernetes-quantity](ports/resource-quantities/kubernetes/) | Apache-2.0 |
+| Recursively merge configuration dictionaries | [ansible-core 2.21.6](https://pypi.org/project/ansible-core/2.21.6/) | `ansible.utils.vars.merge_hash` | [ansible-merge](ports/config-merging/ansible-core/) | GPL-3.0-or-later |
+| Pack covered line numbers into a bitmap | [coverage 7.18.0](https://pypi.org/project/coverage/7.18.0/) | `coverage.numbits.nums_to_numbits` | [coverage-line-bits](ports/coverage-storage/coverage/) | Apache-2.0 |
+| Filter documentation paths by glob | [Sphinx 9.1.1](https://pypi.org/project/Sphinx/9.1.1/) | `sphinx.util.matching.patfilter` | [sphinx-path-filter](ports/documentation-paths/sphinx/) | BSD-2-Clause |
+| Clip formatting ranges to source lines | [black 26.10.1](https://pypi.org/project/black/26.10.1/) | `black.ranges.sanitized_lines` | [black-line-ranges](ports/formatting-ranges/black/) | MIT |
+| Sort import names by natural numeric order | [isort 9.0.2](https://pypi.org/project/isort/9.0.2/) | `isort.sorting.naturally` | [isort-natural](ports/import-ordering/isort/) | MIT |
+
+### Media, games and XML
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Detect silent intervals in PCM audio | [pydub 0.25.1](https://pypi.org/project/pydub/0.25.1/) | `pydub.silence.detect_silence` | [pydub-silence](ports/audio-segmentation/pydub/) | MIT |
+| Encode ID3 syncsafe size integers | [mutagen 1.48.1](https://pypi.org/project/mutagen/1.48.1/) | `mutagen.id3.BitPaddedInt.to_str` | [mutagen-syncsafe](ports/audio-tag-integers/mutagen/) | GPL-2.0-or-later |
+| Find attacked squares from a chess position | [chess 1.11.2](https://pypi.org/project/chess/1.11.2/) | `chess.Board.attacks` | [chess-attacks](ports/board-geometry/chess/) | GPL-3.0-or-later |
+| Split XML expanded names into namespace and local name | [lxml 6.2.1](https://pypi.org/project/lxml/6.2.1/) | `lxml.etree.QName` | [lxml-qname](ports/xml-names/lxml/) | BSD-3-Clause |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 84 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 114 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -251,6 +301,17 @@ cargo build --workspace --locked
 .venv-toolkit/bin/python tests/compare_toolkit.py
 ```
 
+### Applied library comparisons
+
+Compare the 30 model, visualization, infrastructure and media ports with Python 3.12. Use `--port CRATE` to select a single endpoint.
+
+```sh
+python3.12 -m venv .venv-applied
+.venv-applied/bin/pip install -r tests/requirements-applied.txt
+cargo build --workspace --locked
+.venv-applied/bin/python tests/compare_applied.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -259,7 +320,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 70件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 100件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -393,6 +454,56 @@ Python製OSSのHTTP API 14件とライブラリAPI 70件を用途別にRustへ�
 | ゼロ基準の行列番号をExcelのA1参照に変換 | [xlsxwriter 3.3.5](https://pypi.org/project/xlsxwriter/3.3.5/) | `xlsxwriter.utility.xl_rowcol_to_cell` | [xlsxwriter-cell](ports/spreadsheet-references/xlsxwriter/) | BSD-2-Clause |
 | バイト配列をパディングなしのURL-safe Base64に符号化 | [itsdangerous 2.2.0](https://pypi.org/project/itsdangerous/2.2.0/) | `itsdangerous.encoding.base64_encode` | [itsdangerous-base64](ports/url-safe-encoding/itsdangerous/) | BSD-3-Clause |
 
+### 機械学習・音響特徴量
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| GPT-2トークナイザーのバイト・文字変換 | [transformers 4.49.0](https://pypi.org/project/transformers/4.49.0/) | `transformers.models.gpt2.tokenization_gpt2.bytes_to_unicode` | [transformers-byte-alphabet](ports/tokenizer-preprocessing/transformers/) | Apache-2.0 |
+| 順序付きテンソルサイズからモデルの分割を計画 | [huggingface-hub 0.36.0](https://pypi.org/project/huggingface-hub/0.36.0/) | `huggingface_hub.split_state_dict_into_shards_factory` | [hf-weight-shards](ports/model-storage/huggingface-hub/) | Apache-2.0 |
+| データセット行の連続・交互分割 | [datasets 3.6.0](https://pypi.org/project/datasets/3.6.0/) | `datasets.Dataset.shard` | [datasets-shard](ports/dataset-partitioning/datasets/) | Apache-2.0 |
+| 二値分類の感度と特異度の幾何平均 | [imbalanced-learn 0.14.2](https://pypi.org/project/imbalanced-learn/0.14.2/) | `imblearn.metrics.geometric_mean_score` | [imblearn-gmean](ports/imbalanced-metrics/imbalanced-learn/) | MIT |
+| 試行履歴から中央値による早期打ち切りを判定 | [optuna 5.1.0](https://pypi.org/project/optuna/5.1.0/) | `optuna.pruners.MedianPruner.prune` | [optuna-median](ports/trial-pruning/optuna/) | MIT |
+| 重複するトークン範囲を長い順に整理 | [spacy 3.8.18](https://pypi.org/project/spacy/3.8.18/) | `spacy.util.filter_spans` | [spacy-filter-spans](ports/token-spans/spacy/) | MIT |
+| 疎な特徴ベクトルのコサイン類似度 | [gensim 4.4.0](https://pypi.org/project/gensim/4.4.0/) | `gensim.matutils.cossim` | [gensim-cossim](ports/sparse-similarity/gensim/) | LGPL-2.1-only |
+| 周波数をSlaney・HTKのメル尺度へ変換 | [librosa 1.0.1](https://pypi.org/project/librosa/1.0.1/) | `librosa.hz_to_mel` | [librosa-mel](ports/audio-frequency/librosa/) | ISC |
+
+### データ・可視化・地理計算
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 方言別にSQL識別子を引用 | [sqlglot 30.35.0](https://pypi.org/project/sqlglot/30.35.0/) | `sqlglot.exp.to_identifier` | [sqlglot-identifiers](ports/sql-identifiers/sqlglot/) | MIT |
+| 名前を指定して表の列を抽出・並べ替え | [petl 1.8.0](https://pypi.org/project/petl/1.8.0/) | `petl.cut` | [petl-cut](ports/table-projection/petl/) | MIT |
+| Vega-Liteのフィールド短縮記法を解析 | [altair 6.3.0](https://pypi.org/project/altair/6.3.0/) | `altair.utils.parse_shorthand` | [altair-shorthand](ports/chart-encodings/altair/) | BSD-3-Clause |
+| RGBカラースケールを補間 | [plotly 7.2.0](https://pypi.org/project/plotly/7.2.0/) | `plotly.colors.sample_colorscale` | [plotly-colorscale](ports/color-interpolation/plotly/) | MIT |
+| パレットから等間隔に色を選択 | [bokeh 3.10.2](https://pypi.org/project/bokeh/3.10.2/) | `bokeh.palettes.linear_palette` | [bokeh-linear-palette](ports/palette-sampling/bokeh/) | BSD-3-Clause |
+| 入れ子の地図座標から境界を算出 | [folium 1.0.0](https://pypi.org/project/folium/1.0.0/) | `folium.utilities.get_bounds` | [folium-bounds](ports/map-extents/folium/) | MIT |
+| 球面上の大円距離を計算 | [geopy 2.5.0](https://pypi.org/project/geopy/2.5.0/) | `geopy.distance.great_circle` | [geopy-great-circle](ports/geographic-distance/geopy/) | MIT |
+| 2次元折れ線上の指定距離にある点を取得 | [shapely 2.2.0](https://pypi.org/project/shapely/2.2.0/) | `shapely.line_interpolate_point` | [shapely-interpolate](ports/linear-referencing/shapely/) | BSD-3-Clause |
+
+### Web・インフラ・開発ツール
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| サイトマップXMLとインデックスの項目を抽出 | [Scrapy 2.20.0](https://pypi.org/project/Scrapy/2.20.0/) | `scrapy.utils._sitemap.Sitemap` | [scrapy-sitemap](ports/sitemap-reading/scrapy/) | BSD-3-Clause |
+| URLクエリの項目を指定して保持・除去 | [w3lib 2.6.0](https://pypi.org/project/w3lib/2.6.0/) | `w3lib.url.url_query_cleaner` | [w3lib-query-cleaner](ports/query-filtering/w3lib/) | BSD-3-Clause |
+| JSONをDynamoDBの属性値形式に変換 | [boto3 1.44.15](https://pypi.org/project/boto3/1.44.15/) | `boto3.dynamodb.types.TypeSerializer.serialize` | [boto3-dynamodb-types](ports/dynamodb-encoding/boto3/) | Apache-2.0 |
+| コンテナイメージ参照をリポジトリとタグ・ダイジェストに分解 | [docker 7.2.0](https://pypi.org/project/docker/7.2.0/) | `docker.utils.parse_repository_tag` | [docker-image-reference](ports/container-references/docker/) | Apache-2.0 |
+| CPU・メモリのリソース量を正確な十進値へ変換 | [kubernetes 37.0.3](https://pypi.org/project/kubernetes/37.0.3/) | `kubernetes.utils.quantity.parse_quantity` | [kubernetes-quantity](ports/resource-quantities/kubernetes/) | Apache-2.0 |
+| 設定辞書を再帰的にマージ | [ansible-core 2.21.6](https://pypi.org/project/ansible-core/2.21.6/) | `ansible.utils.vars.merge_hash` | [ansible-merge](ports/config-merging/ansible-core/) | GPL-3.0-or-later |
+| カバレッジの行番号をビットマップに格納 | [coverage 7.18.0](https://pypi.org/project/coverage/7.18.0/) | `coverage.numbits.nums_to_numbits` | [coverage-line-bits](ports/coverage-storage/coverage/) | Apache-2.0 |
+| globでドキュメントのパスを絞り込み | [Sphinx 9.1.1](https://pypi.org/project/Sphinx/9.1.1/) | `sphinx.util.matching.patfilter` | [sphinx-path-filter](ports/documentation-paths/sphinx/) | BSD-2-Clause |
+| フォーマッターの対象行をソース範囲に収める | [black 26.10.1](https://pypi.org/project/black/26.10.1/) | `black.ranges.sanitized_lines` | [black-line-ranges](ports/formatting-ranges/black/) | MIT |
+| 数字を含むimport名を自然順で整列 | [isort 9.0.2](https://pypi.org/project/isort/9.0.2/) | `isort.sorting.naturally` | [isort-natural](ports/import-ordering/isort/) | MIT |
+
+### メディア・ゲーム・XML
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| PCM音声の無音区間を検出 | [pydub 0.25.1](https://pypi.org/project/pydub/0.25.1/) | `pydub.silence.detect_silence` | [pydub-silence](ports/audio-segmentation/pydub/) | MIT |
+| ID3のサイズをシンクセーフ整数に符号化 | [mutagen 1.48.1](https://pypi.org/project/mutagen/1.48.1/) | `mutagen.id3.BitPaddedInt.to_str` | [mutagen-syncsafe](ports/audio-tag-integers/mutagen/) | GPL-2.0-or-later |
+| チェスの局面から駒の利きマスを列挙 | [chess 1.11.2](https://pypi.org/project/chess/1.11.2/) | `chess.Board.attacks` | [chess-attacks](ports/board-geometry/chess/) | GPL-3.0-or-later |
+| XML展開名を名前空間とローカル名に分解 | [lxml 6.2.1](https://pypi.org/project/lxml/6.2.1/) | `lxml.etree.QName` | [lxml-qname](ports/xml-names/lxml/) | BSD-3-Clause |
+
 ### 試す
 
 Rust stable と Cargo を用意し、使いたいサーバーをひとつ選びます。各サーバーは既定でループバックにバインドします。待受先は環境変数 `BIND_ADDR` で設定できます。
@@ -502,6 +613,17 @@ python3.12 -m venv .venv-toolkit
 .venv-toolkit/bin/pip install -r tests/requirements-toolkit.txt
 cargo build --workspace --locked
 .venv-toolkit/bin/python tests/compare_toolkit.py
+```
+
+### 応用ライブラリの比較テスト
+
+機械学習・可視化・インフラ・メディアなどの30件をPython 3.12の原版と比較します。個別に実行するには `--port クレート名` を指定します。
+
+```sh
+python3.12 -m venv .venv-applied
+.venv-applied/bin/pip install -r tests/requirements-applied.txt
+cargo build --workspace --locked
+.venv-applied/bin/python tests/compare_applied.py
 ```
 
 ### 移植を追加する

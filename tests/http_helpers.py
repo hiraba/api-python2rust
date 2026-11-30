@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -31,3 +32,25 @@ def fetch(url, headers=None, data=None):
         response = exc
     with response:
         return response.status, response.headers.get_content_type(), response.read()
+
+
+def equivalent(actual, expected):
+    if isinstance(expected, bool):
+        return actual is expected
+    if isinstance(expected, (int, float)):
+        return type(actual) in (int, float) and math.isclose(
+            actual, expected, rel_tol=1e-12, abs_tol=1e-12
+        )
+    if isinstance(expected, (tuple, list)):
+        return (
+            isinstance(actual, list)
+            and len(actual) == len(expected)
+            and all(equivalent(a, b) for a, b in zip(actual, expected))
+        )
+    if isinstance(expected, dict):
+        return (
+            isinstance(actual, dict)
+            and actual.keys() == expected.keys()
+            and all(equivalent(actual[k], v) for k, v in expected.items())
+        )
+    return actual == expected
