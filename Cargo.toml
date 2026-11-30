@@ -16,6 +16,16 @@ members = [
     "ports/notebook-files/jupyter-server",
     "ports/calendar-sync/radicale",
     "ports/map-services/mapproxy",
+    "ports/numerical-counting/numpy",
+    "ports/categorical-data/pandas",
+    "ports/vector-distances/scipy",
+    "ports/classification-metrics/scikit-learn",
+    "ports/graph-analysis/networkx",
+    "ports/image-orientation/pillow",
+    "ports/number-theory/sympy",
+    "ports/color-conversion/matplotlib",
+    "ports/token-sequences/nltk",
+    "ports/html-text/beautifulsoup",
 ]
 
 [workspace.dependencies]

@@ -1,0 +1,12 @@
+[package]
+name = "networkx-components"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Partition an undirected graph into connected components, including isolated nodes."
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true

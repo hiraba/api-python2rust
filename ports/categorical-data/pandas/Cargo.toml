@@ -1,0 +1,12 @@
+[package]
+name = "pandas-factorize"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Encode an array of strings and nulls into integer codes and unique values."
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true

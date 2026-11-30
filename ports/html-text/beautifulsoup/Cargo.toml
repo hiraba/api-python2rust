@@ -1,0 +1,15 @@
+[package]
+name = "beautifulsoup-text"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Extract text from HTML5 documents with a separator and optional per-node whitespace stripping."
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+scraper = { version = "0.24", default-features = false }
+html5ever = "0.35"

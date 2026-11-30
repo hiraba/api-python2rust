@@ -4,7 +4,7 @@
 
 ## English
 
-A collection of Rust ports of open-source HTTP APIs originally written in Python. Each port runs independently and includes tests that compare its behavior with the upstream API.
+Rust implementations of 14 Python HTTP API subsets and 10 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -25,9 +25,24 @@ A collection of Rust ports of open-source HTTP APIs originally written in Python
 | Calendar events | [Radicale 3.9.2](https://github.com/Kozea/Radicale/tree/c21fa452214211a487536d963cd659b86dd752a5/radicale/app) | Read individual iCalendar resources with stable ETags | [radicale-events](ports/calendar-sync/radicale/) | GPL-3.0-or-later |
 | Map layer discovery | [MapProxy 8.1.1](https://github.com/mapproxy/mapproxy/tree/f75c3b4e6da939f0f1d6f02e06c6fa47ad55fc57/mapproxy/service) | Serve WMS 1.1.1 discovery XML from a MapProxy YAML configuration | [mapproxy-capabilities](ports/map-services/mapproxy/) | Apache-2.0 |
 
+### Library ports
+
+| Use case | Reference release | Implemented function | Rust crate and usage | License |
+| --- | --- | --- | --- | --- |
+| Histogram counts | [NumPy 2.5.5](https://pypi.org/project/numpy/2.5.5/) | Count nonnegative integer values, with optional weights and a minimum bin count. | [numpy-bincount](ports/numerical-counting/numpy/) | BSD-3-Clause |
+| Categorical encoding | [pandas 3.1.1](https://pypi.org/project/pandas/3.1.1/) | Encode an array of strings and nulls into integer codes and unique values. | [pandas-factorize](ports/categorical-data/pandas/) | BSD-3-Clause |
+| Vector distances | [SciPy 1.18.1](https://pypi.org/project/scipy/1.18.1/) | Compute weighted Euclidean and Manhattan distances for equal-length vectors. | [scipy-distance](ports/vector-distances/scipy/) | BSD-3-Clause |
+| Classification metrics | [scikit-learn 1.9.1](https://pypi.org/project/scikit-learn/1.9.1/) | Build confusion matrices for integer classes with label selection and normalization. | [sklearn-confusion](ports/classification-metrics/scikit-learn/) | BSD-3-Clause |
+| Graph analysis | [NetworkX 3.7](https://pypi.org/project/networkx/3.7/) | Partition an undirected graph into connected components, including isolated nodes. | [networkx-components](ports/graph-analysis/networkx/) | BSD-3-Clause |
+| Image orientation | [Pillow 13.0.0](https://pypi.org/project/Pillow/13.0.0/) | Mirror and flip PNGs while preserving decoded RGBA pixels. | [pillow-orientation](ports/image-orientation/pillow/) | MIT-CMU |
+| Integer divisors | [SymPy 1.14.0](https://pypi.org/project/sympy/1.14.0/) | Enumerate the positive divisors of signed 32-bit integers, optionally excluding the number itself. | [sympy-divisors](ports/number-theory/sympy/) | BSD-3-Clause |
+| Color conversion | [Matplotlib 3.11.2](https://pypi.org/project/matplotlib/3.11.2/) | Convert batches of normalized RGB triples to HSV and back. | [matplotlib-colors](ports/color-conversion/matplotlib/) | Matplotlib |
+| Token sequences | [NLTK 3.10.4](https://pypi.org/project/nltk/3.10.4/) | Extract contiguous n-grams with optional left and right padding. | [nltk-ngrams](ports/token-sequences/nltk/) | Apache-2.0 |
+| HTML text extraction | [Beautiful Soup 4.15.0](https://pypi.org/project/beautifulsoup4/4.15.0/) | Extract text from HTML5 documents with a separator and optional per-node whitespace stripping. | [beautifulsoup-text](ports/html-text/beautifulsoup/) | MIT |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All fourteen servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 24 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -105,6 +120,15 @@ for port in pypiserver jupyter radicale mapproxy; do
 done
 ```
 
+Compare the ten library ports with their pinned Python 3.12 packages.
+
+```sh
+python3.12 -m venv .venv-libraries
+.venv-libraries/bin/pip install -r tests/requirements-libraries.txt
+cargo build --workspace --locked
+.venv-libraries/bin/python tests/compare_libraries.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -113,7 +137,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python 製オープンソースの HTTP API を用途別に選び、Rust で移植したコレクションです。各 API を単独で起動でき、Python 原版との比較テストを実行できます。
+Python製OSSのHTTP API 14件とライブラリAPI 10件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -131,6 +155,21 @@ Python 製オープンソースの HTTP API を用途別に選び、Rust で移�
 | ノートブック閲覧 | [Jupyter Server 2.21.1](https://github.com/jupyter-server/jupyter_server/tree/ca88f7e002cb545bebec3c91ac1bb9bed955fe34/jupyter_server/services/contents) | トークン認証付きでノートブックの本文・ディレクトリ情報を取得 | [jupyter-contents](ports/notebook-files/jupyter-server/) | BSD-3-Clause |
 | カレンダーの予定 | [Radicale 3.9.2](https://github.com/Kozea/Radicale/tree/c21fa452214211a487536d963cd659b86dd752a5/radicale/app) | iCalendar形式の予定とETagを取得 | [radicale-events](ports/calendar-sync/radicale/) | GPL-3.0-or-later |
 | 地図レイヤー検索 | [MapProxy 8.1.1](https://github.com/mapproxy/mapproxy/tree/f75c3b4e6da939f0f1d6f02e06c6fa47ad55fc57/mapproxy/service) | MapProxyのYAML設定からWMS 1.1.1のレイヤー一覧を配信 | [mapproxy-capabilities](ports/map-services/mapproxy/) | Apache-2.0 |
+
+### ライブラリAPIの移植
+
+| 用途 | 比較した原版 | 実装した機能 | Rustクレート・使い方 | ライセンス |
+| --- | --- | --- | --- | --- |
+| 度数の集計 | [NumPy 2.5.5](https://pypi.org/project/numpy/2.5.5/) | 非負整数の出現回数を集計。重みと最小ビン数を指定可能。 | [numpy-bincount](ports/numerical-counting/numpy/) | BSD-3-Clause |
+| カテゴリ変数の符号化 | [pandas 3.1.1](https://pypi.org/project/pandas/3.1.1/) | 文字列とnullの配列からカテゴリ番号と一意な値を取得。 | [pandas-factorize](ports/categorical-data/pandas/) | BSD-3-Clause |
+| ベクトル間距離 | [SciPy 1.18.1](https://pypi.org/project/scipy/1.18.1/) | 同じ長さのベクトルで重み付きユークリッド距離・マンハッタン距離を計算。 | [scipy-distance](ports/vector-distances/scipy/) | BSD-3-Clause |
+| 分類モデルの評価 | [scikit-learn 1.9.1](https://pypi.org/project/scikit-learn/1.9.1/) | 整数クラスの混同行列を作成。ラベルの選択・並べ替えと正規化に対応。 | [sklearn-confusion](ports/classification-metrics/scikit-learn/) | BSD-3-Clause |
+| グラフ解析 | [NetworkX 3.7](https://pypi.org/project/networkx/3.7/) | 無向グラフを孤立点も含めて連結成分に分割。 | [networkx-components](ports/graph-analysis/networkx/) | BSD-3-Clause |
+| 画像の反転 | [Pillow 13.0.0](https://pypi.org/project/Pillow/13.0.0/) | アルファ値を含むPNGの画素を左右・上下に反転。 | [pillow-orientation](ports/image-orientation/pillow/) | MIT-CMU |
+| 整数の約数 | [SymPy 1.14.0](https://pypi.org/project/sympy/1.14.0/) | 32ビット符号付き整数の正の約数を列挙。真の約数だけの取得にも対応。 | [sympy-divisors](ports/number-theory/sympy/) | BSD-3-Clause |
+| 色空間変換 | [Matplotlib 3.11.2](https://pypi.org/project/matplotlib/3.11.2/) | 0〜1のRGB・HSVの色を一括で相互変換。 | [matplotlib-colors](ports/color-conversion/matplotlib/) | Matplotlib |
+| トークン列処理 | [NLTK 3.10.4](https://pypi.org/project/nltk/3.10.4/) | トークン列からn-gramを生成。左右のパディングを指定可能。 | [nltk-ngrams](ports/token-sequences/nltk/) | Apache-2.0 |
+| HTML本文抽出 | [Beautiful Soup 4.15.0](https://pypi.org/project/beautifulsoup4/4.15.0/) | HTML5文書からテキストを抽出。区切り文字と各テキストの空白除去を指定可能。 | [beautifulsoup-text](ports/html-text/beautifulsoup/) | MIT |
 
 ### 試す
 
@@ -210,6 +249,15 @@ done
 for port in pypiserver jupyter radicale mapproxy; do
   sh tests/run_catalog_comparison.sh "$port" || exit 1
 done
+```
+
+ライブラリ10件は次の手順で、固定した原版と比較できます（Python 3.12）。
+
+```sh
+python3.12 -m venv .venv-libraries
+.venv-libraries/bin/pip install -r tests/requirements-libraries.txt
+cargo build --workspace --locked
+.venv-libraries/bin/python tests/compare_libraries.py
 ```
 
 ### 移植を追加する

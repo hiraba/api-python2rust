@@ -56,3 +56,17 @@ jobs:
         with:
           python-version: ${{ matrix.python || '3.13' }}
       - run: sh tests/run_catalog_comparison.sh "${{ matrix.port }}"
+
+  library-compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tests/requirements-libraries.txt
+      - run: python -m pip install -r tests/requirements-libraries.txt
+      - run: cargo build --workspace --locked
+      - run: cargo test --workspace --doc --locked
+      - run: python tests/compare_libraries.py

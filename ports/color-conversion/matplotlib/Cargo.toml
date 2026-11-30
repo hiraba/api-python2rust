@@ -1,0 +1,13 @@
+[package]
+name = "matplotlib-colors"
+version = "0.1.0"
+edition = "2024"
+license-file = "LICENSE"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Convert batches of normalized RGB triples to HSV and back."
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

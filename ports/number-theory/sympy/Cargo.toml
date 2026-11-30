@@ -1,0 +1,12 @@
+[package]
+name = "sympy-divisors"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Enumerate the positive divisors of signed 32-bit integers, optionally excluding the number itself."
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true

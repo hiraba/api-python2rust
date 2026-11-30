@@ -1,0 +1,13 @@
+[package]
+name = "nltk-ngrams"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Extract contiguous n-grams with optional left and right padding."
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
