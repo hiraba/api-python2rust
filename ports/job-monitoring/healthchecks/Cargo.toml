@@ -1,0 +1,15 @@
+[package]
+name = "healthchecks-list"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Read-only tagged check snapshots with the Healthchecks v1 API"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+form_urlencoded = "1"
+subtle = "2"

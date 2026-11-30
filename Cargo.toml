@@ -7,6 +7,11 @@ members = [
     "ports/data-publishing/datasette",
     "ports/qr-generation/qrgen",
     "ports/text-processing/mini-tools",
+    "ports/music-library/beets",
+    "ports/image-resizing/thumbor",
+    "ports/job-monitoring/healthchecks",
+    "ports/fitness-catalog/wger",
+    "ports/release-tracking/anitya",
 ]
 
 [workspace.dependencies]

@@ -15,10 +15,15 @@ A collection of Rust ports of open-source HTTP APIs originally written in Python
 | SQLite data publishing | [Datasette 0.65.1](https://github.com/simonw/datasette/tree/b9bcd6b6aefe77539abf10c073c1f6666f464e01) | Export ordinary tables as an array of row objects or first-column values | [datasette-rows](ports/data-publishing/datasette/) | Apache-2.0 |
 | QR code generation | [qrgen-api 0.1.0](https://github.com/sen-ltd/qrgen-api/tree/a64b71cd5d5334b5101978818015820cf24af20d) | Generate PNG or SVG via GET or POST with configurable colors, border and error correction | [qrgen-api-rs](ports/qr-generation/qrgen/) | MIT |
 | Text conversion | [mini-tools](https://github.com/wminno/mini-tools/blob/c2880774572dd8056e394795a2bf595afc9c875b/server.py) | Create URL slugs, calculate four digests, and encode or decode Base64 | [mini-text-tools](ports/text-processing/mini-tools/) | MIT |
+| Music libraries | [beets](https://github.com/beetbox/beets/blob/61ae14e0f7291df1588b300b2ac72072bb697950/docs/plugins/web.rst) | List and fetch tracks; count tracks and albums in a beets SQLite library. | [beets-library](ports/music-library/beets/) | MIT |
+| Image resizing | [thumbor](https://github.com/thumbor/thumbor/blob/3c8f2c5515f126a397ec8987fd5c4a98421c96be/docs/usage.md) | Fit local PNGs inside a bounding box, preserving aspect ratio. | [thumbor-fit](ports/image-resizing/thumbor/) | MIT |
+| Scheduled job monitoring | [healthchecks](https://github.com/healthchecks/healthchecks/blob/9fc1695a25d2dfca8ae6b2f1948f297c3b26e1ac/hc/api/tests/test_list_checks.py) | List a project’s read-only checks by tag or slug. | [healthchecks-list](ports/job-monitoring/healthchecks/) | BSD-3-Clause |
+| Fitness catalogs | [wger](https://github.com/wger-project/wger/blob/6a8c5f7d67b50fe12f833b09dd67b47f527c65bf/wger/exercises/api/views.py) | List exercise categories and equipment with offset pagination. | [wger-catalog](ports/fitness-catalog/wger/) | AGPL-3.0-or-later |
+| Release tracking | [anitya](https://github.com/fedora-infra/anitya/blob/2852048f14ccd25164e80f612fc5a14e0d4dc930/anitya/api_v2.py) | Page and filter release project records with version histories. | [anitya-projects](ports/release-tracking/anitya/) | GPL-2.0-or-later |
 
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All five servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All ten servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -43,18 +48,17 @@ curl 'http://127.0.0.1:8002/data/books.json?_shape=array'
 | `cargo run --locked -p datasette-rows` | `curl 'http://127.0.0.1:8002/data/books.json?_shape=arrayfirst'` |
 | `cargo run --locked -p qrgen-api-rs` | `curl -o qr.png 'http://127.0.0.1:8003/qr?text=hello'` |
 | `cargo run --locked -p mini-text-tools` | `curl 'http://127.0.0.1:8004/slug?text=Hello+World'` |
+| `cargo run --locked -p beets-library` | `curl 'http://127.0.0.1:8005/stats'` |
+| `cargo run --locked -p thumbor-fit` | `curl 'http://127.0.0.1:8006/unsafe/fit-in/120x80/demo.png' -o resized.png` |
+| `cargo run --locked -p healthchecks-list` | `curl -H "X-Api-Key: $CHECKS_READ_KEY" 'http://127.0.0.1:8007/api/v1/checks/?tag=ops'` |
+| `cargo run --locked -p wger-catalog` | `curl 'http://127.0.0.1:8008/api/v2/equipment/?limit=2'` |
+| `cargo run --locked -p anitya-projects` | `curl 'http://127.0.0.1:8009/api/v2/projects/?items_per_page=2&page=1'` |
 
-### Candidates for future ports
+For Healthchecks, set the same 32-character `CHECKS_READ_KEY` in both terminals. The per-port READMEs describe how to load your own data.
 
-These five proposals link to the Python implementations, documentation or tests at the revisions reviewed. Start with **beets**. One small local library covers list, detail, counts and missing-item behavior.
+### Next port candidates
 
-| Upstream | Use case | Proposed first endpoints | How to compare with Python | Upstream code license |
-| --- | --- | --- | --- | --- |
-| [beets](https://github.com/beetbox/beets/blob/61ae14e0f7291df1588b300b2ac72072bb697950/docs/plugins/web.rst) | Music libraries | `GET /item/`, `/item/{id}`, `/stats` | Seed a library with two tracks and one album. Compare item IDs, titles, counts and the 404 for an unknown ID. | [MIT](https://github.com/beetbox/beets/blob/61ae14e0f7291df1588b300b2ac72072bb697950/LICENSE) |
-| [Thumbor](https://github.com/thumbor/thumbor/blob/3c8f2c5515f126a397ec8987fd5c4a98421c96be/docs/usage.md) | Image resizing | `GET /unsafe/fit-in/120x80/{image}` with a local image loader | Use landscape and portrait PNGs with colored corners. Compare decoded dimensions, aspect ratio and corner colors. | [MIT](https://github.com/thumbor/thumbor/blob/3c8f2c5515f126a397ec8987fd5c4a98421c96be/LICENSE) |
-| [Healthchecks](https://github.com/healthchecks/healthchecks/blob/9fc1695a25d2dfca8ae6b2f1948f297c3b26e1ac/hc/api/tests/test_list_checks.py) | Scheduled job monitoring | `GET /api/v1/checks/` with a read-only key and tag filters | Adapt the upstream list tests using two tagged checks. Compare matching IDs, empty results and read-only field visibility. | [BSD-3-Clause](https://github.com/healthchecks/healthchecks/blob/9fc1695a25d2dfca8ae6b2f1948f297c3b26e1ac/LICENSE) |
-| [wger](https://github.com/wger-project/wger/blob/6a8c5f7d67b50fe12f833b09dd67b47f527c65bf/wger/urls.py) | Fitness equipment catalog | `GET /api/v2/equipment/` and `/api/v2/exercisecategory/` | Create synthetic equipment and category records in Django. Compare IDs, names and pagination using the same fixtures. | [AGPL-3.0-or-later](https://github.com/wger-project/wger/blob/6a8c5f7d67b50fe12f833b09dd67b47f527c65bf/LICENSE.txt) |
-| [Anitya](https://github.com/fedora-infra/anitya/blob/2852048f14ccd25164e80f612fc5a14e0d4dc930/anitya/api_v2.py) | Software release tracking | `GET /api/v2/projects/` with `page` and `items_per_page` | Seed three projects with fixed version strings. Request pages of two and compare project records and pagination metadata. | [GPL-2.0-or-later](https://github.com/fedora-infra/anitya/blob/2852048f14ccd25164e80f612fc5a14e0d4dc930/pyproject.toml) |
+The [implementation briefs](docs/next-ports.md) list the proposed endpoints, pinned upstream sources and comparison fixtures for the next ports.
 
 ### Verification
 
@@ -81,6 +85,14 @@ python3.11 -m venv .venv-qr
 .venv-qr/bin/python tests/compare_text_qr.py
 ```
 
+For beets, Thumbor, Healthchecks, wger and Anitya, run the following from the repository root on Linux or macOS. The script requires Git and Python 3.13, fetches each pinned upstream, installs it in a temporary virtual environment and compares real responses.
+
+```sh
+for port in beets thumbor healthchecks wger anitya; do
+  sh tests/run_catalog_comparison.sh "$port" || exit 1
+done
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -98,6 +110,11 @@ Python 製オープンソースの HTTP API を用途別に選び、Rust で移�
 | SQLite データ配信 | [Datasette 0.65.1](https://github.com/simonw/datasette/tree/b9bcd6b6aefe77539abf10c073c1f6666f464e01) | SQLite の通常テーブルを JSON オブジェクト配列・先頭列の配列で取得 | [datasette-rows](ports/data-publishing/datasette/) | Apache-2.0 |
 | QR コード生成 | [qrgen-api 0.1.0](https://github.com/sen-ltd/qrgen-api/tree/a64b71cd5d5334b5101978818015820cf24af20d) | GET・POST で PNG / SVG を生成、色・余白・誤り訂正を指定 | [qrgen-api-rs](ports/qr-generation/qrgen/) | MIT |
 | 文字列変換 | [mini-tools](https://github.com/wminno/mini-tools/blob/c2880774572dd8056e394795a2bf595afc9c875b/server.py) | URL 用スラッグ、4種のハッシュ、Base64 の符号化・復号 | [mini-text-tools](ports/text-processing/mini-tools/) | MIT |
+| 音楽ライブラリ | [beets](https://github.com/beetbox/beets/blob/61ae14e0f7291df1588b300b2ac72072bb697950/docs/plugins/web.rst) | beetsのSQLiteライブラリから曲の一覧・詳細と曲数・アルバム数を取得。 | [beets-library](ports/music-library/beets/) | MIT |
+| 画像リサイズ | [thumbor](https://github.com/thumbor/thumbor/blob/3c8f2c5515f126a397ec8987fd5c4a98421c96be/docs/usage.md) | ローカルPNGを縦横比を保ったまま指定サイズに収める。 | [thumbor-fit](ports/image-resizing/thumbor/) | MIT |
+| 定期ジョブ監視 | [healthchecks](https://github.com/healthchecks/healthchecks/blob/9fc1695a25d2dfca8ae6b2f1948f297c3b26e1ac/hc/api/tests/test_list_checks.py) | 読み取り専用キーで1プロジェクトの監視項目を取得し、タグ・スラッグで絞り込み。 | [healthchecks-list](ports/job-monitoring/healthchecks/) | BSD-3-Clause |
+| 運動カタログ | [wger](https://github.com/wger-project/wger/blob/6a8c5f7d67b50fe12f833b09dd67b47f527c65bf/wger/exercises/api/views.py) | 器具・種目カテゴリーの一覧とオフセットによるページ切り替え。 | [wger-catalog](ports/fitness-catalog/wger/) | AGPL-3.0-or-later |
+| リリース追跡 | [anitya](https://github.com/fedora-infra/anitya/blob/2852048f14ccd25164e80f612fc5a14e0d4dc930/anitya/api_v2.py) | 履歴を含むリリース情報をページ分割し、プロジェクト名・エコシステムで検索。 | [anitya-projects](ports/release-tracking/anitya/) | GPL-2.0-or-later |
 
 ### 試す
 
@@ -126,18 +143,17 @@ curl 'http://127.0.0.1:8002/data/books.json?_shape=array'
 | `cargo run --locked -p datasette-rows` | `curl 'http://127.0.0.1:8002/data/books.json?_shape=arrayfirst'` |
 | `cargo run --locked -p qrgen-api-rs` | `curl -o qr.png 'http://127.0.0.1:8003/qr?text=hello'` |
 | `cargo run --locked -p mini-text-tools` | `curl 'http://127.0.0.1:8004/slug?text=Hello+World'` |
+| `cargo run --locked -p beets-library` | `curl 'http://127.0.0.1:8005/stats'` |
+| `cargo run --locked -p thumbor-fit` | `curl 'http://127.0.0.1:8006/unsafe/fit-in/120x80/demo.png' -o resized.png` |
+| `cargo run --locked -p healthchecks-list` | `curl -H "X-Api-Key: $CHECKS_READ_KEY" 'http://127.0.0.1:8007/api/v1/checks/?tag=ops'` |
+| `cargo run --locked -p wger-catalog` | `curl 'http://127.0.0.1:8008/api/v2/equipment/?limit=2'` |
+| `cargo run --locked -p anitya-projects` | `curl 'http://127.0.0.1:8009/api/v2/projects/?items_per_page=2&page=1'` |
+
+Healthchecksを試す場合は両方のターミナルで同じ32文字の `CHECKS_READ_KEY` を設定してください。各READMEに自分のデータの読み込み方を記載しています。
 
 ### 次の移植候補
 
-以下の5件は調査段階です。リンク先は確認したリビジョンのPython実装・公式資料・テストです。最初の候補は **beets** です。小さなローカルライブラリ1つで、一覧・詳細・件数・存在しないIDの振る舞いまで検証できます。
-
-| 移植元 | 用途 | 最初に移植する範囲の案 | Python原版との比較案 | 原版コードのライセンス |
-| --- | --- | --- | --- | --- |
-| [beets](https://github.com/beetbox/beets/blob/61ae14e0f7291df1588b300b2ac72072bb697950/docs/plugins/web.rst) | 音楽ライブラリ | `GET /item/`、`/item/{id}`、`/stats` | 2曲・1アルバムのライブラリで、ID、曲名、件数、未知のIDに対する404を照合。 | [MIT](https://github.com/beetbox/beets/blob/61ae14e0f7291df1588b300b2ac72072bb697950/LICENSE) |
-| [Thumbor](https://github.com/thumbor/thumbor/blob/3c8f2c5515f126a397ec8987fd5c4a98421c96be/docs/usage.md) | 画像リサイズ | ローカル画像を使う `GET /unsafe/fit-in/120x80/{image}` | 四隅を色分けした横長・縦長PNGで、変換後の寸法、縦横比、四隅の色を照合。 | [MIT](https://github.com/thumbor/thumbor/blob/3c8f2c5515f126a397ec8987fd5c4a98421c96be/LICENSE) |
-| [Healthchecks](https://github.com/healthchecks/healthchecks/blob/9fc1695a25d2dfca8ae6b2f1948f297c3b26e1ac/hc/api/tests/test_list_checks.py) | 定期ジョブ監視 | 読み取り専用キーとタグ絞り込みを使う `GET /api/v1/checks/` | タグの異なる監視項目2件で、一致するID、該当なしの応答、読み取り専用時に表示される項目を照合。 | [BSD-3-Clause](https://github.com/healthchecks/healthchecks/blob/9fc1695a25d2dfca8ae6b2f1948f297c3b26e1ac/LICENSE) |
-| [wger](https://github.com/wger-project/wger/blob/6a8c5f7d67b50fe12f833b09dd67b47f527c65bf/wger/urls.py) | トレーニング器具カタログ | `GET /api/v2/equipment/` と `/api/v2/exercisecategory/` | Djangoに架空の器具・種目カテゴリを登録し、同じデータでID・名前・ページ分割を照合。 | [AGPL-3.0-or-later](https://github.com/wger-project/wger/blob/6a8c5f7d67b50fe12f833b09dd67b47f527c65bf/LICENSE.txt) |
-| [Anitya](https://github.com/fedora-infra/anitya/blob/2852048f14ccd25164e80f612fc5a14e0d4dc930/anitya/api_v2.py) | ソフトウェアのリリース追跡 | `page`・`items_per_page` を指定する `GET /api/v2/projects/` | 既知のバージョンを持つ3件を登録し、1ページ2件でプロジェクト情報とページ情報を照合。 | [GPL-2.0-or-later](https://github.com/fedora-infra/anitya/blob/2852048f14ccd25164e80f612fc5a14e0d4dc930/pyproject.toml) |
+[次の候補と実装手順](docs/next-ports.md#次の移植候補)に、用途、最初に移植するエンドポイント、原版の固定リビジョン、比較用データをまとめています。
 
 ### 検証
 
@@ -162,6 +178,14 @@ python3.11 -m venv .venv-ports
 python3.11 -m venv .venv-qr
 .venv-qr/bin/pip install -r tests/requirements-qr.txt
 .venv-qr/bin/python tests/compare_text_qr.py
+```
+
+beets・Thumbor・Healthchecks・wger・AnityaはLinuxまたはmacOSで、リポジトリのルートから以下を実行します。GitとPython 3.13が必要です。各原版を固定コミットで取得して一時環境にインストールし、実際の応答を比較します。
+
+```sh
+for port in beets thumbor healthchecks wger anitya; do
+  sh tests/run_catalog_comparison.sh "$port" || exit 1
+done
 ```
 
 ### 移植を追加する

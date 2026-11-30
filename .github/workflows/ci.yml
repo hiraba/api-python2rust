@@ -34,3 +34,16 @@ jobs:
       - run: .venv-qr/bin/pip install -r tests/requirements-qr.txt
       - run: .venv-qr/bin/python tests/compare_text_qr.py
       - run: cargo package --workspace --locked
+
+  catalog-compatibility:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        port: [beets, thumbor, healthchecks, wger, anitya]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: sh tests/run_catalog_comparison.sh "${{ matrix.port }}"

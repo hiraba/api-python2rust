@@ -1,0 +1,14 @@
+[package]
+name = "anitya-projects"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-or-later"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Paginated release project catalog using the Anitya v2 API"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+form_urlencoded = "1"

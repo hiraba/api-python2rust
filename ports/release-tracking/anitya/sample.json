@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "name": "Aster",
+    "ecosystem": "pypi",
+    "homepage": "https://example.org/Aster",
+    "backend": "custom",
+    "regex": null,
+    "version_url": null,
+    "version": "1.1",
+    "versions": [
+      "1.1"
+    ],
+    "stable_versions": [
+      "1.1"
+    ],
+    "created_on": 0,
+    "updated_on": 0
+  },
+  {
+    "id": 2,
+    "name": "Birch",
+    "ecosystem": "pypi",
+    "homepage": "https://example.org/Birch",
+    "backend": "custom",
+    "regex": null,
+    "version_url": null,
+    "version": "2.2",
+    "versions": [
+      "2.2"
+    ],
+    "stable_versions": [
+      "2.2"
+    ],
+    "created_on": 0,
+    "updated_on": 0
+  },
+  {
+    "id": 3,
+    "name": "Cedar",
+    "ecosystem": "pypi",
+    "homepage": "https://example.org/Cedar",
+    "backend": "custom",
+    "regex": null,
+    "version_url": null,
+    "version": "3.3",
+    "versions": [
+      "3.3"
+    ],
+    "stable_versions": [
+      "3.3"
+    ],
+    "created_on": 0,
+    "updated_on": 0
+  }
+]
