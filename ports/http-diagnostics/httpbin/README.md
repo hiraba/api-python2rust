@@ -1,5 +1,32 @@
 # httpbin-inspect
 
+[English](#english) · [日本語](#日本語)
+
+## English
+
+Inspect an HTTP client's IP address and User-Agent locally with four endpoints from httpbin.
+
+```sh
+cargo run --locked -p httpbin-inspect
+```
+
+| GET path | Response |
+| --- | --- |
+| `/ip` | Returns the client IP as `{"origin":"127.0.0.1"}`. If supplied, echoes `X-Forwarded-For`. |
+| `/user-agent` | Returns the client's User-Agent in the `user-agent` field. |
+| `/uuid` | Returns a new UUID v4 in the `uuid` field on each request. |
+| `/robots.txt` | Returns a text file with a `Disallow` rule for `/deny`. |
+
+```sh
+curl -A 'my-client/1.0' http://127.0.0.1:8001/user-agent
+```
+
+A missing or invalid User-Agent returns 400. Clients can supply their own `X-Forwarded-For` value. Upstream CORS settings and other httpbin routes are outside the scope of this port.
+
+Based on httpbin 0.10.4. Choose either MIT or ISC. [Python source](https://github.com/psf/httpbin/blob/f7b02ae1c6f760a26d08e0e080097e6c9b2cc923/httpbin/core.py) · [License terms](LICENSE) · [MIT](LICENSE.MIT) · [ISC](LICENSE.ISC)
+
+## 日本語
+
 HTTP クライアントの接続元や User-Agent を手元で確認するための httpbin 部分移植です。
 
 ```sh

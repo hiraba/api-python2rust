@@ -1,5 +1,35 @@
 # datasette-rows
 
+[English](#english) · [日本語](#日本語)
+
+## English
+
+Read ordinary SQLite tables as JSON arrays through a subset of the Datasette API. The built-in `books` table lets you try the server immediately.
+
+```sh
+cargo run --locked -p datasette-rows
+```
+
+To use your own database, set `DATABASE_PATH` to a SQLite file. The server opens it read-only. The database name in the URL is always `data`, and each ordinary table in the file is accessible by name.
+
+```sh
+DATABASE_PATH=./books.db cargo run --locked -p datasette-rows
+```
+
+| Request | Response |
+| --- | --- |
+| `GET /data/books.json?_shape=array` | One object per row, keyed by column name |
+| `GET /data/books.json?_shape=arrayfirst` | The first value from each row |
+| `GET /data/books.json?_shape=array&_size=1` | Just the first row |
+
+The default limit is 100 rows. Set `_size` to a value from 1 to 1000. Rows are ordered by primary key. For tables without a primary key, `rowid` is the first column and determines the order. A BLOB containing valid UTF-8 becomes a string. Other BLOBs become objects containing Base64 data.
+
+Supported query parameters are `_shape` (required) and `_size`. Pagination, filters, arbitrary SQL, views, virtual tables, writes and the web UI are outside this port's scope.
+
+Based on Datasette 0.65.1, distributed under Apache-2.0. [Table queries](https://github.com/simonw/datasette/blob/b9bcd6b6aefe77539abf10c073c1f6666f464e01/datasette/views/table.py) · [JSON renderer](https://github.com/simonw/datasette/blob/b9bcd6b6aefe77539abf10c073c1f6666f464e01/datasette/renderer.py) · [License](LICENSE)
+
+## 日本語
+
 SQLite の通常テーブルを JSON 配列で読み出す Datasette の部分移植です。サンプルの books テーブルを使う場合、DB ファイルの準備は不要です。
 
 ```sh
