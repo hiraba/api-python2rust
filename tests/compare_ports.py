@@ -1,44 +1,16 @@
 """Exercise the Rust servers and the upstream Python APIs with the same inputs."""
 import asyncio
-from contextlib import closing, contextmanager
+from contextlib import closing
 import json
-import os
 from pathlib import Path
 import sqlite3
-import subprocess
 import tempfile
-from urllib.error import HTTPError
-from urllib.request import Request, urlopen
 from uuid import UUID
 
 from datasette.app import Datasette
 from httpbin import app as httpbin
 
-
-@contextmanager
-def server(binary, **env):
-    metadata = subprocess.check_output(["cargo", "metadata", "--no-deps", "--format-version=1"])
-    target = Path(json.loads(metadata)["target_directory"])
-    executable = binary + (".exe" if os.name == "nt" else "")
-    with subprocess.Popen([target / "debug" / executable], stdout=subprocess.PIPE, text=True,
-                          env={**os.environ, **env, "BIND_ADDR": "127.0.0.1:0"}) as child:
-        try:
-            url = child.stdout.readline().strip()
-            if not url:
-                raise RuntimeError(f"{binary} failed to start")
-            yield url
-        finally:
-            child.terminate()
-
-
-def fetch(url, headers=None):
-    request = Request(url, headers=headers or {})
-    try:
-        response = urlopen(request, timeout=5)
-    except HTTPError as exc:
-        response = exc
-    with response:
-        return response.status, response.headers.get_content_type(), response.read()
+from http_helpers import fetch, server
 
 
 def compare_httpbin():

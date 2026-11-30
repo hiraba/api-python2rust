@@ -5,6 +5,8 @@ members = [
     "ports/task-management/todo",
     "ports/http-diagnostics/httpbin",
     "ports/data-publishing/datasette",
+    "ports/qr-generation/qrgen",
+    "ports/text-processing/mini-tools",
 ]
 
 [workspace.dependencies]

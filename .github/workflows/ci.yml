@@ -30,4 +30,7 @@ jobs:
       - run: .venv-todo/bin/python ports/task-management/todo/tests/compare.py
       - run: python -m pip install -r tests/requirements.txt
       - run: python tests/compare_ports.py
+      - run: python -m venv .venv-qr
+      - run: .venv-qr/bin/pip install -r tests/requirements-qr.txt
+      - run: .venv-qr/bin/python tests/compare_text_qr.py
       - run: cargo package --workspace --locked
