@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 10 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 40 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -40,9 +40,59 @@ Rust implementations of 14 Python HTTP API subsets and 10 Python library API sub
 | Token sequences | [NLTK 3.10.4](https://pypi.org/project/nltk/3.10.4/) | Extract contiguous n-grams with optional left and right padding. | [nltk-ngrams](ports/token-sequences/nltk/) | Apache-2.0 |
 | HTML text extraction | [Beautiful Soup 4.15.0](https://pypi.org/project/beautifulsoup4/4.15.0/) | Extract text from HTML5 documents with a separator and optional per-node whitespace stripping. | [beautifulsoup-text](ports/html-text/beautifulsoup/) | MIT |
 
+### Web and templates
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Unicode and ASCII URL slugs | [Django 6.1.3](https://pypi.org/project/Django/6.1.3/) | `django.utils.text.slugify` | [django-slug](ports/web-text/django/) | BSD-3-Clause |
+| Nested configuration from supplied environment strings | [Flask 3.1.3](https://pypi.org/project/Flask/3.1.3/) | `flask.Config.from_prefixed_env` | [flask-config](ports/app-config/flask/) | BSD-3-Clause |
+| POSIX filename normalization | [Werkzeug 3.1.9](https://pypi.org/project/Werkzeug/3.1.9/) | `werkzeug.utils.secure_filename` | [werkzeug-filename](ports/filenames/werkzeug/) | BSD-3-Clause |
+| Parse HTTP Link headers and their parameters | [requests 2.34.2](https://pypi.org/project/requests/2.34.2/) | `requests.utils.parse_header_links` | [requests-links](ports/http-headers/requests/) | Apache-2.0 |
+| Decode grouped multi-value query parameters | [httpx 0.29.0](https://pypi.org/project/httpx/0.29.0/) | `httpx.QueryParams.multi_items` | [httpx-query](ports/query-strings/httpx/) | BSD-3-Clause |
+| Compute retry backoff from redirect history | [urllib3 2.8.0](https://pypi.org/project/urllib3/2.8.0/) | `urllib3.util.Retry.get_backoff_time` | [urllib3-backoff](ports/retry-timing/urllib3/) | MIT |
+| Match typed route templates against paths | [starlette 1.10.0](https://pypi.org/project/starlette/1.10.0/) | `starlette.routing.compile_path` | [starlette-routes](ports/url-routing/starlette/) | BSD-3-Clause |
+| Batch template data into rows with optional fill | [Jinja2 3.1.6](https://pypi.org/project/Jinja2/3.1.6/) | `jinja2.filters.do_batch` | [jinja-batch](ports/template-data/jinja2/) | BSD-3-Clause |
+| Escape HTML metacharacters in plain strings | [MarkupSafe 3.0.4](https://pypi.org/project/MarkupSafe/3.0.4/) | `markupsafe.escape` | [markupsafe-escape](ports/markup-escaping/markupsafe/) | BSD-3-Clause |
+| Project JSON fields and omit null values | [fastapi 0.165.0](https://pypi.org/project/fastapi/0.165.0/) | `fastapi.encoders.jsonable_encoder` | [fastapi-encoder](ports/json-encoding/fastapi/) | MIT |
+
+### Data formats and validation
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Render connection URLs with percent encoding and password masking | [SQLAlchemy 2.1.9](https://pypi.org/project/SQLAlchemy/2.1.9/) | `sqlalchemy.engine.URL.render_as_string` | [sqlalchemy-url](ports/database-urls/sqlalchemy/) | MIT |
+| Parse decimal and binary byte or bit quantities | [pydantic 2.14.4](https://pypi.org/project/pydantic/2.14.4/) | `pydantic.ByteSize` | [pydantic-bytes](ports/unit-parsing/pydantic/) | MIT |
+| Validate nested JSON using a local subset of Draft 2020-12 | [jsonschema 4.26.0](https://pypi.org/project/jsonschema/4.26.0/) | `jsonschema.Draft202012Validator.is_valid` | [jsonschema-core](ports/schema-validation/jsonschema/) | MIT |
+| Resolve escaped JSON Pointer paths through documents | [jsonpointer 3.12](https://pypi.org/project/jsonpointer/3.12/) | `jsonpointer.resolve_pointer` | [jsonpointer-resolve](ports/json-navigation/jsonpointer/) | BSD-3-Clause |
+| Apply RFC 6902 operations to a JSON document | [jsonpatch 1.48](https://pypi.org/project/jsonpatch/1.48/) | `jsonpatch.apply_patch` | [jsonpatch-apply](ports/json-editing/jsonpatch/) | BSD-3-Clause |
+| Decode TOML tables, arrays and scalar values | [tomli 2.5.0](https://pypi.org/project/tomli/2.5.0/) | `tomli.loads` | [tomli-read](ports/toml-data/tomli/) | MIT |
+| Normalize and sort PEP 440 versions | [packaging 26.4](https://pypi.org/project/packaging/26.4/) | `packaging.version.Version` | [packaging-versions](ports/version-ordering/packaging/) | Apache-2.0 OR BSD-2-Clause |
+| Decode Excel A1 cell, row and column ranges | [openpyxl 3.1.5](https://pypi.org/project/openpyxl/3.1.5/) | `openpyxl.utils.cell.range_boundaries` | [openpyxl-ranges](ports/spreadsheet-addresses/openpyxl/) | MIT |
+| Update nested mappings without changing the input | [toolz 1.2.0](https://pypi.org/project/toolz/1.2.0/) | `toolz.dicttoolz.assoc_in` | [toolz-assoc](ports/nested-data/toolz/) | BSD-3-Clause |
+
+### Developer tools and formatting
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Compare sequences using relative and absolute tolerances | [pytest 9.2.0](https://pypi.org/project/pytest/9.2.0/) | `pytest.approx` | [pytest-approx](ports/numeric-testing/pytest/) | MIT |
+| Validate or clamp integer CLI values with open or closed bounds | [click 8.5.1](https://pypi.org/project/click/8.5.1/) | `click.IntRange.convert` | [click-int-range](ports/cli-parameters/click/) | BSD-3-Clause |
+| Format byte counts in decimal SI units | [rich 15.0.0](https://pypi.org/project/rich/15.0.0/) | `rich.filesize.decimal` | [rich-filesize](ports/display-formatting/rich/) | MIT |
+| Format standard lists in four locales | [Babel 2.19.0](https://pypi.org/project/Babel/2.19.0/) | `babel.lists.format_list` | [babel-lists](ports/internationalization/babel/) | BSD-3-Clause |
+| Replay reads, writes and deletions in an LRU cache | [cachetools 8.0.4](https://pypi.org/project/cachetools/8.0.4/) | `cachetools.LRUCache` | [cachetools-lru](ports/cache-policies/cachetools/) | MIT |
+| Generate clamped exponential retry schedules | [tenacity 9.2.1](https://pypi.org/project/tenacity/9.2.1/) | `tenacity.wait_exponential` | [tenacity-wait](ports/retry-schedules/tenacity/) | Apache-2.0 |
+
+### Dates, text and signals
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Shift calendar dates using relative months, years and days | [python-dateutil 4.0.0](https://pypi.org/project/python-dateutil/4.0.0/) | `dateutil.relativedelta.relativedelta` | [dateutil-shift](ports/calendar-arithmetic/dateutil/) | BSD-3-Clause |
+| Compute Unicode edit and padded Hamming distances | [textdistance 4.6.3](https://pypi.org/project/textdistance/4.6.3/) | `textdistance.levenshtein / hamming` | [textdistance-edit](ports/string-distance/textdistance/) | MIT |
+| Slide padded windows with configurable width and step | [more-itertools 11.2.1](https://pypi.org/project/more-itertools/11.2.1/) | `more_itertools.windowed` | [more-itertools-window](ports/sequence-windows/more-itertools/) | MIT |
+| Render Markdown headings, paragraphs, emphasis and code | [mistune 3.4.0](https://pypi.org/project/mistune/3.4.0/) | `mistune.create_markdown` | [mistune-blocks](ports/markdown-rendering/mistune/) | BSD-3-Clause |
+| Single-level Haar wavelet approximation and detail coefficients | [PyWavelets 1.10.0](https://pypi.org/project/PyWavelets/1.10.0/) | `pywt.dwt` | [pywavelets-haar](ports/signal-analysis/pywavelets/) | MIT |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 24 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 54 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -129,6 +179,17 @@ cargo build --workspace --locked
 .venv-libraries/bin/python tests/compare_libraries.py
 ```
 
+### Ecosystem comparisons
+
+Run the 30 web, data and utility comparisons in a separate Python 3.12 environment. To test a single port, append its crate name with `--port`.
+
+```sh
+python3.12 -m venv .venv-ecosystem
+.venv-ecosystem/bin/pip install -r tests/requirements-ecosystem.txt
+cargo build --workspace --locked
+.venv-ecosystem/bin/python tests/compare_ecosystem.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -137,7 +198,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 10件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 40件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -170,6 +231,56 @@ Python製OSSのHTTP API 14件とライブラリAPI 10件を用途別にRustへ�
 | 色空間変換 | [Matplotlib 3.11.2](https://pypi.org/project/matplotlib/3.11.2/) | 0〜1のRGB・HSVの色を一括で相互変換。 | [matplotlib-colors](ports/color-conversion/matplotlib/) | Matplotlib |
 | トークン列処理 | [NLTK 3.10.4](https://pypi.org/project/nltk/3.10.4/) | トークン列からn-gramを生成。左右のパディングを指定可能。 | [nltk-ngrams](ports/token-sequences/nltk/) | Apache-2.0 |
 | HTML本文抽出 | [Beautiful Soup 4.15.0](https://pypi.org/project/beautifulsoup4/4.15.0/) | HTML5文書からテキストを抽出。区切り文字と各テキストの空白除去を指定可能。 | [beautifulsoup-text](ports/html-text/beautifulsoup/) | MIT |
+
+### Web・テンプレート
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| Unicode・ASCIIのURLスラッグ | [Django 6.1.3](https://pypi.org/project/Django/6.1.3/) | `django.utils.text.slugify` | [django-slug](ports/web-text/django/) | BSD-3-Clause |
+| 指定した環境変数から入れ子の設定を生成 | [Flask 3.1.3](https://pypi.org/project/Flask/3.1.3/) | `flask.Config.from_prefixed_env` | [flask-config](ports/app-config/flask/) | BSD-3-Clause |
+| POSIX仕様のファイル名正規化 | [Werkzeug 3.1.9](https://pypi.org/project/Werkzeug/3.1.9/) | `werkzeug.utils.secure_filename` | [werkzeug-filename](ports/filenames/werkzeug/) | BSD-3-Clause |
+| HTTP Linkヘッダーとパラメーターの解析 | [requests 2.34.2](https://pypi.org/project/requests/2.34.2/) | `requests.utils.parse_header_links` | [requests-links](ports/http-headers/requests/) | Apache-2.0 |
+| 複数値を持つクエリ文字列の復号 | [httpx 0.29.0](https://pypi.org/project/httpx/0.29.0/) | `httpx.QueryParams.multi_items` | [httpx-query](ports/query-strings/httpx/) | BSD-3-Clause |
+| リダイレクト履歴から再試行間隔を計算 | [urllib3 2.8.0](https://pypi.org/project/urllib3/2.8.0/) | `urllib3.util.Retry.get_backoff_time` | [urllib3-backoff](ports/retry-timing/urllib3/) | MIT |
+| 型付きルートとパスの照合 | [starlette 1.10.0](https://pypi.org/project/starlette/1.10.0/) | `starlette.routing.compile_path` | [starlette-routes](ports/url-routing/starlette/) | BSD-3-Clause |
+| テンプレートのデータを指定列数で分割・補完 | [Jinja2 3.1.6](https://pypi.org/project/Jinja2/3.1.6/) | `jinja2.filters.do_batch` | [jinja-batch](ports/template-data/jinja2/) | BSD-3-Clause |
+| 文字列のHTML特殊文字をエスケープ | [MarkupSafe 3.0.4](https://pypi.org/project/MarkupSafe/3.0.4/) | `markupsafe.escape` | [markupsafe-escape](ports/markup-escaping/markupsafe/) | BSD-3-Clause |
+| JSONフィールドの選択・除外とnullの除去 | [fastapi 0.165.0](https://pypi.org/project/fastapi/0.165.0/) | `fastapi.encoders.jsonable_encoder` | [fastapi-encoder](ports/json-encoding/fastapi/) | MIT |
+
+### データ形式・検証
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 接続URLの生成・エンコード・パスワードのマスク | [SQLAlchemy 2.1.9](https://pypi.org/project/SQLAlchemy/2.1.9/) | `sqlalchemy.engine.URL.render_as_string` | [sqlalchemy-url](ports/database-urls/sqlalchemy/) | MIT |
+| 十進・二進単位のバイト数とビット数を変換 | [pydantic 2.14.4](https://pypi.org/project/pydantic/2.14.4/) | `pydantic.ByteSize` | [pydantic-bytes](ports/unit-parsing/pydantic/) | MIT |
+| Draft 2020-12の基本キーワードで入れ子のJSONを検証 | [jsonschema 4.26.0](https://pypi.org/project/jsonschema/4.26.0/) | `jsonschema.Draft202012Validator.is_valid` | [jsonschema-core](ports/schema-validation/jsonschema/) | MIT |
+| エスケープを含むJSON Pointerで値を取得 | [jsonpointer 3.12](https://pypi.org/project/jsonpointer/3.12/) | `jsonpointer.resolve_pointer` | [jsonpointer-resolve](ports/json-navigation/jsonpointer/) | BSD-3-Clause |
+| RFC 6902の操作列をJSON文書に適用 | [jsonpatch 1.48](https://pypi.org/project/jsonpatch/1.48/) | `jsonpatch.apply_patch` | [jsonpatch-apply](ports/json-editing/jsonpatch/) | BSD-3-Clause |
+| TOMLのテーブル・配列・スカラーを読み込み | [tomli 2.5.0](https://pypi.org/project/tomli/2.5.0/) | `tomli.loads` | [tomli-read](ports/toml-data/tomli/) | MIT |
+| PEP 440のバージョンを正規化して整列 | [packaging 26.4](https://pypi.org/project/packaging/26.4/) | `packaging.version.Version` | [packaging-versions](ports/version-ordering/packaging/) | Apache-2.0 OR BSD-2-Clause |
+| Excelのセル・行・列のA1範囲を数値化 | [openpyxl 3.1.5](https://pypi.org/project/openpyxl/3.1.5/) | `openpyxl.utils.cell.range_boundaries` | [openpyxl-ranges](ports/spreadsheet-addresses/openpyxl/) | MIT |
+| 元の辞書を保持して入れ子の値を更新 | [toolz 1.2.0](https://pypi.org/project/toolz/1.2.0/) | `toolz.dicttoolz.assoc_in` | [toolz-assoc](ports/nested-data/toolz/) | BSD-3-Clause |
+
+### 開発ツール・表示
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 絶対・相対許容誤差で数列を比較 | [pytest 9.2.0](https://pypi.org/project/pytest/9.2.0/) | `pytest.approx` | [pytest-approx](ports/numeric-testing/pytest/) | MIT |
+| 開区間・閉区間でCLI整数を検証・丸め込み | [click 8.5.1](https://pypi.org/project/click/8.5.1/) | `click.IntRange.convert` | [click-int-range](ports/cli-parameters/click/) | BSD-3-Clause |
+| バイト数を十進SI単位で表示 | [rich 15.0.0](https://pypi.org/project/rich/15.0.0/) | `rich.filesize.decimal` | [rich-filesize](ports/display-formatting/rich/) | MIT |
+| 4言語の規則で語句の一覧を整形 | [Babel 2.19.0](https://pypi.org/project/Babel/2.19.0/) | `babel.lists.format_list` | [babel-lists](ports/internationalization/babel/) | BSD-3-Clause |
+| LRUキャッシュの読み書き・削除と追い出しを再現 | [cachetools 8.0.4](https://pypi.org/project/cachetools/8.0.4/) | `cachetools.LRUCache` | [cachetools-lru](ports/cache-policies/cachetools/) | MIT |
+| 上限・下限付きの指数バックオフを計算 | [tenacity 9.2.1](https://pypi.org/project/tenacity/9.2.1/) | `tenacity.wait_exponential` | [tenacity-wait](ports/retry-schedules/tenacity/) | Apache-2.0 |
+
+### 日付・テキスト・信号処理
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 年・月・日の相対加算で月末とうるう年に対応 | [python-dateutil 4.0.0](https://pypi.org/project/python-dateutil/4.0.0/) | `dateutil.relativedelta.relativedelta` | [dateutil-shift](ports/calendar-arithmetic/dateutil/) | BSD-3-Clause |
+| Unicode文字列の編集距離・ハミング距離を計算 | [textdistance 4.6.3](https://pypi.org/project/textdistance/4.6.3/) | `textdistance.levenshtein / hamming` | [textdistance-edit](ports/string-distance/textdistance/) | MIT |
+| 幅・ステップ・補完値を指定して移動窓を生成 | [more-itertools 11.2.1](https://pypi.org/project/more-itertools/11.2.1/) | `more_itertools.windowed` | [more-itertools-window](ports/sequence-windows/more-itertools/) | MIT |
+| Markdownの見出し・段落・強調・コードをHTML化 | [mistune 3.4.0](https://pypi.org/project/mistune/3.4.0/) | `mistune.create_markdown` | [mistune-blocks](ports/markdown-rendering/mistune/) | BSD-3-Clause |
+| Haarウェーブレットによる1段の近似係数・詳細係数 | [PyWavelets 1.10.0](https://pypi.org/project/PyWavelets/1.10.0/) | `pywt.dwt` | [pywavelets-haar](ports/signal-analysis/pywavelets/) | MIT |
 
 ### 試す
 
@@ -258,6 +369,17 @@ python3.12 -m venv .venv-libraries
 .venv-libraries/bin/pip install -r tests/requirements-libraries.txt
 cargo build --workspace --locked
 .venv-libraries/bin/python tests/compare_libraries.py
+```
+
+### 追加30件の比較テスト
+
+Web・データ処理などの30件は、専用のPython 3.12環境で比較します。個別に実行するには `--port クレート名` を末尾に追加します。
+
+```sh
+python3.12 -m venv .venv-ecosystem
+.venv-ecosystem/bin/pip install -r tests/requirements-ecosystem.txt
+cargo build --workspace --locked
+.venv-ecosystem/bin/python tests/compare_ecosystem.py
 ```
 
 ### 移植を追加する

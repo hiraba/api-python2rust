@@ -1,0 +1,14 @@
+[package]
+name = "packaging-versions"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0 OR BSD-2-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Normalize and sort PEP 440 versions"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+pep440_rs = "0.7"

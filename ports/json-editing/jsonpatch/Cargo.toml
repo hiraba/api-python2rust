@@ -1,0 +1,14 @@
+[package]
+name = "jsonpatch-apply"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Apply RFC 6902 operations to a JSON document"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+json-patch = "4"

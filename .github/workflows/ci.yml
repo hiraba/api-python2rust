@@ -4,6 +4,10 @@ on: [push, pull_request]
 permissions:
   contents: read
 
+env:
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
 jobs:
   rust:
     runs-on: ${{ matrix.os }}
@@ -70,3 +74,16 @@ jobs:
       - run: cargo build --workspace --locked
       - run: cargo test --workspace --doc --locked
       - run: python tests/compare_libraries.py
+
+  ecosystem-compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tests/requirements-ecosystem.txt
+      - run: python -m pip install -r tests/requirements-ecosystem.txt
+      - run: cargo build --workspace --locked
+      - run: python tests/compare_ecosystem.py

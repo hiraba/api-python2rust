@@ -1,0 +1,14 @@
+[package]
+name = "httpx-query"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Decode grouped multi-value query parameters"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+form_urlencoded = "1"
