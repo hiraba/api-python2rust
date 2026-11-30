@@ -12,6 +12,10 @@ members = [
     "ports/job-monitoring/healthchecks",
     "ports/fitness-catalog/wger",
     "ports/release-tracking/anitya",
+    "ports/package-index/pypiserver",
+    "ports/notebook-files/jupyter-server",
+    "ports/calendar-sync/radicale",
+    "ports/map-services/mapproxy",
 ]
 
 [workspace.dependencies]

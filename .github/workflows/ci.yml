@@ -41,9 +41,18 @@ jobs:
       fail-fast: false
       matrix:
         port: [beets, thumbor, healthchecks, wger, anitya]
+        include:
+          - port: pypiserver
+            python: '3.11'
+          - port: jupyter
+            python: '3.11'
+          - port: radicale
+            python: '3.11'
+          - port: mapproxy
+            python: '3.12'
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.13'
+          python-version: ${{ matrix.python || '3.13' }}
       - run: sh tests/run_catalog_comparison.sh "${{ matrix.port }}"

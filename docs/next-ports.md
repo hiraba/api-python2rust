@@ -1,15 +1,15 @@
-# Next Python API ports
+# Python reference fixtures for four Rust ports
 
-[日本語](#次の移植候補)
+[日本語](#日本語)
 
-These four Python HTTP services cover new use cases for the workspace. Each entry defines a proposed Rust crate and a first compatibility milestone. The directories below are planned locations.
+These four Rust ports are available in the workspace. The recipes below reproduce the upstream baselines used to define their first compatibility tests. Each crate README explains how to start its Rust server.
 
-| Order | Use case | Proposed crate | Directory |
+| Order | Use case | Rust crate | Directory |
 | --- | --- | --- | --- |
-| 1 | Distribute Python packages | `pypiserver-index` | `ports/package-index/pypiserver` |
-| 2 | Browse Jupyter notebooks | `jupyter-contents` | `ports/notebook-files/jupyter-server` |
-| 3 | Read calendar events | `radicale-events` | `ports/calendar-sync/radicale` |
-| 4 | Discover map layers | `mapproxy-capabilities` | `ports/map-services/mapproxy` |
+| 1 | Distribute Python packages | `pypiserver-index` | [ports/package-index/pypiserver/](../ports/package-index/pypiserver/) |
+| 2 | Browse Jupyter notebooks | `jupyter-contents` | [ports/notebook-files/jupyter-server/](../ports/notebook-files/jupyter-server/) |
+| 3 | Read calendar events | `radicale-events` | [ports/calendar-sync/radicale/](../ports/calendar-sync/radicale/) |
+| 4 | Discover map layers | `mapproxy-capabilities` | [ports/map-services/mapproxy/](../ports/map-services/mapproxy/) |
 
 ## Reproduce the Python references
 
@@ -78,11 +78,13 @@ prepare mapproxy/mapproxy f75c3b4e6da939f0f1d6f02e06c6fa47ad55fc57 mapproxy pyth
    mapproxy/test/system/test_wms.py::TestWMS111::test_invalid_request_type)
 ```
 
-## 次の移植候補
+<a id="次の移植候補"></a>
 
-上表に、着手順と新設予定のクレート名・配置先をまとめました。各節のシェルコマンドは原版を固定コミットから取得し、独立した仮想環境で公式テストを再現します。同じ入力をRust版にも与え、以下の項目を照合してください。2026年11月30日にmacOSで原版の公式テストを実行し、pypiserverは4件、Jupyter Serverはパラメーター違いを含む50件、RadicaleとMapProxyは各2件が通過しました。Jupyterのテストはループバックの一時ポートを使用します。
+## 日本語
 
-| 順位・用途 | 最初に実装するAPIと比較条件 | 依存・採用理由 |
+上表のクレートを実装しました。リンク先に起動手順があります。各節のシェルコマンドは原版を固定コミットから取得し、独立した仮想環境で公式テストを再現します。同じ入力をRust版にも与え、以下の項目を照合してください。2026年11月30日にmacOSで原版の公式テストを実行し、pypiserverは4件、Jupyter Serverはパラメーター違いを含む50件、RadicaleとMapProxyは各2件が通過しました。Jupyterのテストはループバックの一時ポートを使用します。
+
+| 順位・用途 | 実装したAPIと比較条件 | 依存・採用理由 |
 | --- | --- | --- |
 | 1. pypiserver／パッケージ配布 | 空の `foo_bar-1.0.tar.gz` と `foo_bar-1.1.tar.gz` を配置。原版では `GET /simple/` が200で正規化名 `foo-bar/` を1件、`GET /simple/foo-bar/` が200で元のファイル名とSHA-256を含むリンクを2件返した。フォールバック無効時の `GET /simple/absent/` は404。 | ローカルディレクトリだけで再現可能。Rust側では名前の正規化、HTMLエスケープ、ハッシュ計算を実装する。原版はzlib/libpng、同梱のBottleはMIT。 |
 | 2. Jupyter Server／ノートブック閲覧 | トークン認証付きの `GET /api/contents/{path}`。ノートブックで `content=1` を指定し、名前、パス、種類、JSON本文を照合。ディレクトリの `content=0` では本文がnull、存在しない `foo/q.ipynb` は404。 | JSON中心で比較しやすい。指定ディレクトリ内の読み取り、トークン、ファイル時刻の扱いが必要。BSD-3-Clause。 |

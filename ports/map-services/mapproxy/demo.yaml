@@ -1,0 +1,9 @@
+services:
+  wms:
+    md:
+      title: Harbor atlas
+      abstract: Public map layer catalog
+    srs: ['EPSG:4326']
+layers:
+  - name: harbors
+    title: Harbors

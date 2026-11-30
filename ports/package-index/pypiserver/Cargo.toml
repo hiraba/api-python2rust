@@ -1,0 +1,16 @@
+[package]
+name = "pypiserver-index"
+version = "0.1.0"
+edition = "2024"
+license = "Zlib"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Read-only Python package distribution index"
+
+[dependencies]
+axum.workspace = true
+tokio = { workspace = true, features = ["fs"] }
+sha2 = "0.10"
+cap-std = "4"
+pep440_rs = "0.7"
+tokio-util = { version = "0.7", features = ["io"] }
+percent-encoding = "2"
