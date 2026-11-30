@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 40 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 70 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -90,9 +90,59 @@ Rust implementations of 14 Python HTTP API subsets and 40 Python library API sub
 | Render Markdown headings, paragraphs, emphasis and code | [mistune 3.4.0](https://pypi.org/project/mistune/3.4.0/) | `mistune.create_markdown` | [mistune-blocks](ports/markdown-rendering/mistune/) | BSD-3-Clause |
 | Single-level Haar wavelet approximation and detail coefficients | [PyWavelets 1.10.0](https://pypi.org/project/PyWavelets/1.10.0/) | `pywt.dwt` | [pywavelets-haar](ports/signal-analysis/pywavelets/) | MIT |
 
+### Messaging, HTTP and monitoring
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Capped exponential retry delays | [celery 5.7.0](https://pypi.org/project/celery/5.7.0/) | `celery.utils.time.get_exponential_backoff_interval` | [celery-backoff](ports/task-retries/celery/) | BSD-3-Clause |
+| Decompress zlib message bodies | [kombu 5.7.0](https://pypi.org/project/kombu/5.7.0/) | `kombu.compression.decompress` | [kombu-inflate](ports/message-compression/kombu/) | BSD-3-Clause |
+| Route Redis Cluster keys to hash slots | [redis 8.2.0](https://pypi.org/project/redis/8.2.0/) | `redis.crc.key_slot` | [redis-keyslot](ports/cluster-routing/redis/) | MIT |
+| Accumulate cumulative histogram bucket counts | [prometheus-client 0.26.0](https://pypi.org/project/prometheus-client/0.26.0/) | `prometheus_client.Histogram.observe` | [prometheus-histogram](ports/monitoring-metrics/prometheus-client/) | Apache-2.0 AND BSD-2-Clause |
+| Encode UTF-8 query components | [tornado 6.6.1](https://pypi.org/project/tornado/6.6.1/) | `tornado.escape.url_escape` | [tornado-url-escape](ports/url-encoding/tornado/) | Apache-2.0 |
+| Encode an HTTP Basic credentials header | [aiohttp 3.14.5](https://pypi.org/project/aiohttp/3.14.5/) | `aiohttp.encode_basic_auth` | [aiohttp-basic-auth](ports/http-auth-encoding/aiohttp/) | Apache-2.0 AND MIT |
+| Look up every value for a repeated key | [multidict 7.2.1](https://pypi.org/project/multidict/7.2.1/) | `multidict.MultiDict.getall` | [multidict-values](ports/multi-value-maps/multidict/) | Apache-2.0 |
+
+### Text, documents and formatting
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Format English ordinal numbers | [humanize 4.17.0](https://pypi.org/project/humanize/4.17.0/) | `humanize.ordinal` | [humanize-ordinal](ports/number-formatting/humanize/) | MIT |
+| Convert class names and acronyms to snake case | [inflection 0.5.1](https://pypi.org/project/inflection/0.5.1/) | `inflection.underscore` | [inflection-underscore](ports/identifier-naming/inflection/) | MIT |
+| Render TSV tables from string rows | [tabulate 0.10.0](https://pypi.org/project/tabulate/0.10.0/) | `tabulate.tabulate` | [tabulate-tsv](ports/table-export/tabulate/) | MIT |
+| Tokenize lines of unified and context diffs | [Pygments 2.21.0](https://pypi.org/project/Pygments/2.21.0/) | `pygments.lexers.diff.DiffLexer.get_tokens_unprocessed` | [pygments-diff](ports/diff-highlighting/pygments/) | BSD-2-Clause |
+| Escape text for Markdown HTML output | [markdown-it-py 4.3.0](https://pypi.org/project/markdown-it-py/4.3.0/) | `markdown_it.common.utils.escapeHtml` | [markdown-it-escape](ports/markdown-escaping/markdown-it-py/) | MIT |
+| Generate Docutils document identifiers | [docutils 0.23](https://pypi.org/project/docutils/0.23/) | `docutils.nodes.make_id` | [docutils-id](ports/document-anchors/docutils/) | BSD-3-Clause |
+
+### Arrays, statistics and imaging
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Compute successive differences along one dimension | [xarray 2026.9.0](https://pypi.org/project/xarray/2026.9.0/) | `xarray.DataArray.diff` | [xarray-diff](ports/array-differences/xarray/) | Apache-2.0 |
+| Extract flattened rectangular image patches | [einops 0.8.2](https://pypi.org/project/einops/0.8.2/) | `einops.rearrange` | [einops-patches](ports/array-layout/einops/) | MIT |
+| Desaturate RGB colors at constant HSL lightness | [seaborn 0.13.2](https://pypi.org/project/seaborn/0.13.2/) | `seaborn.desaturate` | [seaborn-desaturate](ports/palette-adjustment/seaborn/) | BSD-3-Clause |
+| Build regression matrices of lagged observations | [statsmodels 0.15.0](https://pypi.org/project/statsmodels/0.15.0/) | `statsmodels.tsa.tsatools.lagmat` | [statsmodels-lagmat](ports/time-series-design/statsmodels/) | BSD-3-Clause |
+| Plan regular chunks for multidimensional arrays | [dask 2026.11.0](https://pypi.org/project/dask/2026.11.0/) | `dask.array.core.normalize_chunks` | [dask-chunks](ports/array-partitioning/dask/) | BSD-3-Clause |
+| Convert memory-budget strings to bytes | [joblib 1.6.0](https://pypi.org/project/joblib/1.6.0/) | `joblib.disk.memstr_to_bytes` | [joblib-memory](ports/memory-budgets/joblib/) | BSD-3-Clause |
+| Rescale and clip floating-point pixel intensities | [scikit-image 0.26.0](https://pypi.org/project/scikit-image/0.26.0/) | `skimage.exposure.rescale_intensity` | [skimage-intensity](ports/image-intensity/scikit-image/) | BSD-3-Clause |
+
+### Configuration, files and structured data
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Invert one-to-one string mappings | [bidict 0.24.1](https://pypi.org/project/bidict/0.24.1/) | `bidict.bidict.inverse` | [bidict-inverse](ports/bidirectional-maps/bidict/) | MPL-2.0 |
+| Deserialize boolean fields using Marshmallow tokens | [marshmallow 4.4.0](https://pypi.org/project/marshmallow/4.4.0/) | `marshmallow.fields.Boolean.deserialize` | [marshmallow-boolean](ports/boolean-fields/marshmallow/) | MIT |
+| Infer built-in compression from POSIX paths | [fsspec 2026.9.0](https://pypi.org/project/fsspec/2026.9.0/) | `fsspec.utils.infer_compression` | [fsspec-compression](ports/file-formats/fsspec/) | BSD-3-Clause |
+| Sort JSON objects by a string-valued field | [jmespath 1.1.0](https://pypi.org/project/jmespath/1.1.0/) | `jmespath.search (sort_by)` | [jmespath-sort-by](ports/json-ordering/jmespath/) | MIT |
+| Find the first and last dates of a calendar period | [arrow 1.4.0](https://pypi.org/project/arrow/1.4.0/) | `arrow.Arrow.span` | [arrow-span](ports/calendar-periods/arrow/) | Apache-2.0 |
+| Partition JSON arrays into successive chunks | [boltons 26.2.0](https://pypi.org/project/boltons/26.2.0/) | `boltons.iterutils.chunked` | [boltons-chunked](ports/sequence-chunks/boltons/) | BSD-3-Clause |
+| Apply indexed updates to a persistent vector | [pyrsistent 0.20.0](https://pypi.org/project/pyrsistent/0.20.0/) | `pyrsistent.PVector.set` | [pyrsistent-vector](ports/persistent-sequences/pyrsistent/) | MIT |
+| Expand dotenv placeholders using a supplied mapping | [python-dotenv 1.2.4](https://pypi.org/project/python-dotenv/1.2.4/) | `dotenv.variables.parse_variables` | [dotenv-expand](ports/config-interpolation/python-dotenv/) | BSD-3-Clause |
+| Encode zero-based positions as Excel A1 references | [xlsxwriter 3.3.5](https://pypi.org/project/xlsxwriter/3.3.5/) | `xlsxwriter.utility.xl_rowcol_to_cell` | [xlsxwriter-cell](ports/spreadsheet-references/xlsxwriter/) | BSD-2-Clause |
+| Encode bytes as unpadded URL-safe Base64 | [itsdangerous 2.2.0](https://pypi.org/project/itsdangerous/2.2.0/) | `itsdangerous.encoding.base64_encode` | [itsdangerous-base64](ports/url-safe-encoding/itsdangerous/) | BSD-3-Clause |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 54 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 84 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -190,6 +240,17 @@ cargo build --workspace --locked
 .venv-ecosystem/bin/python tests/compare_ecosystem.py
 ```
 
+### Toolkit comparisons
+
+Compare the 30 messaging, text, array and data toolkit ports with Python 3.12. Use `--port CRATE` to select a single endpoint.
+
+```sh
+python3.12 -m venv .venv-toolkit
+.venv-toolkit/bin/pip install -r tests/requirements-toolkit.txt
+cargo build --workspace --locked
+.venv-toolkit/bin/python tests/compare_toolkit.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -198,7 +259,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 40件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 70件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -281,6 +342,56 @@ Python製OSSのHTTP API 14件とライブラリAPI 40件を用途別にRustへ�
 | 幅・ステップ・補完値を指定して移動窓を生成 | [more-itertools 11.2.1](https://pypi.org/project/more-itertools/11.2.1/) | `more_itertools.windowed` | [more-itertools-window](ports/sequence-windows/more-itertools/) | MIT |
 | Markdownの見出し・段落・強調・コードをHTML化 | [mistune 3.4.0](https://pypi.org/project/mistune/3.4.0/) | `mistune.create_markdown` | [mistune-blocks](ports/markdown-rendering/mistune/) | BSD-3-Clause |
 | Haarウェーブレットによる1段の近似係数・詳細係数 | [PyWavelets 1.10.0](https://pypi.org/project/PyWavelets/1.10.0/) | `pywt.dwt` | [pywavelets-haar](ports/signal-analysis/pywavelets/) | MIT |
+
+### メッセージング・HTTP・監視
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 上限付きの指数バックオフ | [celery 5.7.0](https://pypi.org/project/celery/5.7.0/) | `celery.utils.time.get_exponential_backoff_interval` | [celery-backoff](ports/task-retries/celery/) | BSD-3-Clause |
+| zlib圧縮メッセージの展開 | [kombu 5.7.0](https://pypi.org/project/kombu/5.7.0/) | `kombu.compression.decompress` | [kombu-inflate](ports/message-compression/kombu/) | BSD-3-Clause |
+| Redis Clusterのキーからスロット番号を取得 | [redis 8.2.0](https://pypi.org/project/redis/8.2.0/) | `redis.crc.key_slot` | [redis-keyslot](ports/cluster-routing/redis/) | MIT |
+| ヒストグラムの累積度数 | [prometheus-client 0.26.0](https://pypi.org/project/prometheus-client/0.26.0/) | `prometheus_client.Histogram.observe` | [prometheus-histogram](ports/monitoring-metrics/prometheus-client/) | Apache-2.0 AND BSD-2-Clause |
+| クエリのUTF-8パーセント符号化 | [tornado 6.6.1](https://pypi.org/project/tornado/6.6.1/) | `tornado.escape.url_escape` | [tornado-url-escape](ports/url-encoding/tornado/) | Apache-2.0 |
+| HTTP Basic認証ヘッダーの組み立て | [aiohttp 3.14.5](https://pypi.org/project/aiohttp/3.14.5/) | `aiohttp.encode_basic_auth` | [aiohttp-basic-auth](ports/http-auth-encoding/aiohttp/) | Apache-2.0 AND MIT |
+| 重複キーに対応する値の一括取得 | [multidict 7.2.1](https://pypi.org/project/multidict/7.2.1/) | `multidict.MultiDict.getall` | [multidict-values](ports/multi-value-maps/multidict/) | Apache-2.0 |
+
+### テキスト・文書・書式
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 英語の序数表記 | [humanize 4.17.0](https://pypi.org/project/humanize/4.17.0/) | `humanize.ordinal` | [humanize-ordinal](ports/number-formatting/humanize/) | MIT |
+| クラス名・略語のスネークケース変換 | [inflection 0.5.1](https://pypi.org/project/inflection/0.5.1/) | `inflection.underscore` | [inflection-underscore](ports/identifier-naming/inflection/) | MIT |
+| 文字列表からTSVを生成 | [tabulate 0.10.0](https://pypi.org/project/tabulate/0.10.0/) | `tabulate.tabulate` | [tabulate-tsv](ports/table-export/tabulate/) | MIT |
+| 差分行を構文トークンに分類 | [Pygments 2.21.0](https://pypi.org/project/Pygments/2.21.0/) | `pygments.lexers.diff.DiffLexer.get_tokens_unprocessed` | [pygments-diff](ports/diff-highlighting/pygments/) | BSD-2-Clause |
+| MarkdownのHTML出力用エスケープ | [markdown-it-py 4.3.0](https://pypi.org/project/markdown-it-py/4.3.0/) | `markdown_it.common.utils.escapeHtml` | [markdown-it-escape](ports/markdown-escaping/markdown-it-py/) | MIT |
+| Docutilsの文書内アンカー生成 | [docutils 0.23](https://pypi.org/project/docutils/0.23/) | `docutils.nodes.make_id` | [docutils-id](ports/document-anchors/docutils/) | BSD-3-Clause |
+
+### 配列・統計・画像処理
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 1次元配列の反復差分 | [xarray 2026.9.0](https://pypi.org/project/xarray/2026.9.0/) | `xarray.DataArray.diff` | [xarray-diff](ports/array-differences/xarray/) | Apache-2.0 |
+| 画像を矩形パッチに分割して平坦化 | [einops 0.8.2](https://pypi.org/project/einops/0.8.2/) | `einops.rearrange` | [einops-patches](ports/array-layout/einops/) | MIT |
+| HSL明度を保つRGB彩度調整 | [seaborn 0.13.2](https://pypi.org/project/seaborn/0.13.2/) | `seaborn.desaturate` | [seaborn-desaturate](ports/palette-adjustment/seaborn/) | BSD-3-Clause |
+| 時系列回帰用のラグ行列 | [statsmodels 0.15.0](https://pypi.org/project/statsmodels/0.15.0/) | `statsmodels.tsa.tsatools.lagmat` | [statsmodels-lagmat](ports/time-series-design/statsmodels/) | BSD-3-Clause |
+| 多次元配列のチャンクサイズを算出 | [dask 2026.11.0](https://pypi.org/project/dask/2026.11.0/) | `dask.array.core.normalize_chunks` | [dask-chunks](ports/array-partitioning/dask/) | BSD-3-Clause |
+| メモリ予算の文字列をバイトに換算 | [joblib 1.6.0](https://pypi.org/project/joblib/1.6.0/) | `joblib.disk.memstr_to_bytes` | [joblib-memory](ports/memory-budgets/joblib/) | BSD-3-Clause |
+| 浮動小数点画素の強度変換とクリップ | [scikit-image 0.26.0](https://pypi.org/project/scikit-image/0.26.0/) | `skimage.exposure.rescale_intensity` | [skimage-intensity](ports/image-intensity/scikit-image/) | BSD-3-Clause |
+
+### 設定・ファイル・構造化データ
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 一対一の文字列マップの逆引き | [bidict 0.24.1](https://pypi.org/project/bidict/0.24.1/) | `bidict.bidict.inverse` | [bidict-inverse](ports/bidirectional-maps/bidict/) | MPL-2.0 |
+| Marshmallowの規則で真偽値フィールドを読み取り | [marshmallow 4.4.0](https://pypi.org/project/marshmallow/4.4.0/) | `marshmallow.fields.Boolean.deserialize` | [marshmallow-boolean](ports/boolean-fields/marshmallow/) | MIT |
+| POSIXパスから標準圧縮形式を推定 | [fsspec 2026.9.0](https://pypi.org/project/fsspec/2026.9.0/) | `fsspec.utils.infer_compression` | [fsspec-compression](ports/file-formats/fsspec/) | BSD-3-Clause |
+| 文字列フィールドでJSONオブジェクトを安定ソート | [jmespath 1.1.0](https://pypi.org/project/jmespath/1.1.0/) | `jmespath.search (sort_by)` | [jmespath-sort-by](ports/json-ordering/jmespath/) | MIT |
+| 暦期間の初日と末日を算出 | [arrow 1.4.0](https://pypi.org/project/arrow/1.4.0/) | `arrow.Arrow.span` | [arrow-span](ports/calendar-periods/arrow/) | Apache-2.0 |
+| JSON配列を指定幅で分割 | [boltons 26.2.0](https://pypi.org/project/boltons/26.2.0/) | `boltons.iterutils.chunked` | [boltons-chunked](ports/sequence-chunks/boltons/) | BSD-3-Clause |
+| 永続ベクトルへ添字で更新を適用 | [pyrsistent 0.20.0](https://pypi.org/project/pyrsistent/0.20.0/) | `pyrsistent.PVector.set` | [pyrsistent-vector](ports/persistent-sequences/pyrsistent/) | MIT |
+| 指定した変数でdotenvのプレースホルダーを展開 | [python-dotenv 1.2.4](https://pypi.org/project/python-dotenv/1.2.4/) | `dotenv.variables.parse_variables` | [dotenv-expand](ports/config-interpolation/python-dotenv/) | BSD-3-Clause |
+| ゼロ基準の行列番号をExcelのA1参照に変換 | [xlsxwriter 3.3.5](https://pypi.org/project/xlsxwriter/3.3.5/) | `xlsxwriter.utility.xl_rowcol_to_cell` | [xlsxwriter-cell](ports/spreadsheet-references/xlsxwriter/) | BSD-2-Clause |
+| バイト配列をパディングなしのURL-safe Base64に符号化 | [itsdangerous 2.2.0](https://pypi.org/project/itsdangerous/2.2.0/) | `itsdangerous.encoding.base64_encode` | [itsdangerous-base64](ports/url-safe-encoding/itsdangerous/) | BSD-3-Clause |
 
 ### 試す
 
@@ -380,6 +491,17 @@ python3.12 -m venv .venv-ecosystem
 .venv-ecosystem/bin/pip install -r tests/requirements-ecosystem.txt
 cargo build --workspace --locked
 .venv-ecosystem/bin/python tests/compare_ecosystem.py
+```
+
+### ツールキットの比較テスト
+
+メッセージング・文書・配列・構造化データの30件をPython 3.12の原版と比較します。個別に実行するには `--port クレート名` を指定します。
+
+```sh
+python3.12 -m venv .venv-toolkit
+.venv-toolkit/bin/pip install -r tests/requirements-toolkit.txt
+cargo build --workspace --locked
+.venv-toolkit/bin/python tests/compare_toolkit.py
 ```
 
 ### 移植を追加する

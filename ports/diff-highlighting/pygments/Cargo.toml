@@ -1,0 +1,14 @@
+[package]
+name = "pygments-diff"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-2-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Tokenize lines of unified and context diffs"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex = "1"
