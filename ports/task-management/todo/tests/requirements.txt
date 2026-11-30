@@ -1,0 +1,4 @@
+# Only used by the upstream Python compatibility suite.
+Flask==2.0.3
+Werkzeug==2.0.3
+Flask-RESTful==0.3.10

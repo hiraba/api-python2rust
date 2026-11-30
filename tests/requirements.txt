@@ -1,0 +1,4 @@
+datasette==0.65.1
+httpbin==0.10.4
+# Datasette 0.65.1 imports pkg_resources.
+setuptools==80.9.0
