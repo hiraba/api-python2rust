@@ -1,0 +1,13 @@
+[package]
+name = "python-stdnum-luhn-digit"
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-2.1-or-later"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Calculate a Luhn check digit"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

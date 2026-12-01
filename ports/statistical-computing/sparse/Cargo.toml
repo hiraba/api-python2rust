@@ -1,0 +1,13 @@
+[package]
+name = "sparse-coalesce-coordinates"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Coalesce coordinate-format sparse entries"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "uritemplate-expand-query"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause OR Apache-2.0"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Expand RFC 6570 query templates"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

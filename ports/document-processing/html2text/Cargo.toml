@@ -1,0 +1,14 @@
+[package]
+name = "html2text-paragraph-markdown"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Convert simple HTML paragraphs to Markdown"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+roxmltree = "0.20"

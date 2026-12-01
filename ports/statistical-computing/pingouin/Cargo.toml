@@ -1,0 +1,13 @@
+[package]
+name = "pingouin-cohen-d"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Compute independent-sample Cohen's d"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

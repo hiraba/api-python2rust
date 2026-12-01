@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 280 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 340 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -505,9 +505,99 @@ Rust implementations of 14 Python HTTP API subsets and 280 Python library API su
 | Encode interleaved signed PCM16 audio | [soundfile 0.14.0](https://pypi.org/project/soundfile/0.14.0/) | `soundfile.write` | [soundfile-pcm16-bytes](ports/audio-encoding/soundfile/) | BSD-3-Clause |
 | Sample standard animation easing curves | [pytweening 1.2.0](https://pypi.org/project/pytweening/1.2.0/) | `pytweening easing functions` | [pytweening-easing](ports/animation-curves/pytweening/) | MIT |
 
+### Command lines, files and tables
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Derive CLI command names | [typer 0.29.3](https://pypi.org/project/typer/0.29.3/) | `typer.main.get_command_name` | [typer-command-name](ports/developer-utilities/typer/) | MIT |
+| Quote executable paths for script headers | [distlib 0.4.4](https://pypi.org/project/distlib/0.4.4/) | `distlib.scripts.enquote_executable` | [distlib-quote-executable](ports/developer-utilities/distlib/) | PSF-2.0 |
+| Group tasks by dependency level | [toposort 1.10](https://pypi.org/project/toposort/1.10/) | `toposort.toposort` | [toposort-dependency-layers](ports/developer-utilities/toposort/) | Apache-2.0 |
+| Select names using shell wildcards | [wcmatch 12.0.4](https://pypi.org/project/wcmatch/12.0.4/) | `wcmatch.fnmatch.filter` | [wcmatch-wildcard-select](ports/developer-utilities/wcmatch/) | MIT |
+| Sanitize Linux file names | [pathvalidate 3.3.1](https://pypi.org/project/pathvalidate/3.3.1/) | `pathvalidate.sanitize_filename` | [pathvalidate-clean-posix-name](ports/developer-utilities/pathvalidate/) | MIT |
+| Wrap prose to a column width | [textwrap3 0.9.2](https://pypi.org/project/textwrap3/0.9.2/) | `textwrap3.wrap` | [textwrap3-wrap-words](ports/developer-utilities/textwrap3/) | PSF-2.0 |
+| Align text columns | [texttable 1.7.4](https://pypi.org/project/texttable/1.7.4/) | `texttable.Texttable.draw` | [texttable-aligned-rows](ports/developer-utilities/texttable/) | MIT |
+| Export a table to CSV | [prettytable 3.19.0](https://pypi.org/project/prettytable/3.19.0/) | `prettytable.PrettyTable.get_csv_string` | [prettytable-csv-export](ports/developer-utilities/prettytable/) | BSD-3-Clause |
+| Normalize parameterized test names | [parameterized 0.9.0](https://pypi.org/project/parameterized/0.9.0/) | `parameterized.parameterized.to_safe_name` | [parameterized-test-name](ports/developer-utilities/parameterized/) | BSD-2-Clause |
+| Style terminal text with ANSI colors | [colorama 0.4.6](https://pypi.org/project/colorama/0.4.6/) | `colorama.Fore / Back / Style` | [colorama-ansi-style](ports/developer-utilities/colorama/) | BSD-3-Clause |
+
+### Web identifiers and wire formats
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Encode internationalized DNS names | [idna 3.20](https://pypi.org/project/idna/3.20/) | `idna.encode` | [idna-ascii-domain](ports/web-standards/idna/) | BSD-3-Clause |
+| Encode a WebSocket server binary frame | [wsproto 1.3.2](https://pypi.org/project/wsproto/1.3.2/) | `wsproto.frame_protocol.FrameProtocol.send_data` | [wsproto-server-frame](ports/web-standards/wsproto/) | MIT |
+| Append URL path segments | [hyperlink 21.0.0](https://pypi.org/project/hyperlink/21.0.0/) | `hyperlink.URL.child / to_uri` | [hyperlink-child-path](ports/web-standards/hyperlink/) | MIT |
+| Encode ordered URL query pairs | [furl 2.1.4](https://pypi.org/project/furl/2.1.4/) | `furl.Query.encode` | [furl-query-string](ports/web-standards/furl/) | Unlicense |
+| Normalize URI percent escapes | [rfc3986 2.0.0](https://pypi.org/project/rfc3986/2.0.0/) | `rfc3986.normalizers.normalize_percent_characters` | [rfc3986-normalize-escapes](ports/web-standards/rfc3986/) | Apache-2.0 |
+| Expand RFC 6570 query templates | [uritemplate 4.2.0](https://pypi.org/project/uritemplate/4.2.0/) | `uritemplate.expand` | [uritemplate-expand-query](ports/web-standards/uritemplate/) | BSD-3-Clause OR Apache-2.0 |
+| Match public suffix rules | [publicsuffix2 2.20191221](https://pypi.org/project/publicsuffix2/2.20191221/) | `publicsuffix2.PublicSuffixList.get_tld` | [publicsuffix2-suffix-match](ports/web-standards/publicsuffix2/) | MIT |
+| Parse MIME header parameters | [python-multipart 0.0.34](https://pypi.org/project/python-multipart/0.0.34/) | `python_multipart.multipart.parse_options_header` | [python-multipart-header-options](ports/web-standards/python-multipart/) | Apache-2.0 |
+| Apply WebSocket payload masking | [websocket-client 1.9.2](https://pypi.org/project/websocket-client/1.9.2/) | `websocket.ABNF.mask` | [websocket-client-apply-mask](ports/web-standards/websocket-client/) | Apache-2.0 |
+| Serialize server-sent events | [sse-starlette 3.7.1](https://pypi.org/project/sse-starlette/3.7.1/) | `sse_starlette.ServerSentEvent.encode` | [sse-starlette-encode-event](ports/web-standards/sse-starlette/) | BSD-3-Clause |
+
+### Compact identifiers and bit encodings
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Calculate a Luhn check digit | [python-stdnum 2.2](https://pypi.org/project/python-stdnum/2.2/) | `stdnum.luhn.calc_check_digit` | [python-stdnum-luhn-digit](ports/identifiers-and-bytes/python-stdnum/) | LGPL-2.1-or-later |
+| Convert ISBN-10 to ISBN-13 | [isbnlib 3.10.14](https://pypi.org/project/isbnlib/3.10.14/) | `isbnlib.to_isbn13` | [isbnlib-isbn13](ports/identifiers-and-bytes/isbnlib/) | LGPL-3.0-only |
+| Encode 128-bit ULIDs | [python-ulid 4.2.0](https://pypi.org/project/python-ulid/4.2.0/) | `ulid.ULID.from_bytes` | [python-ulid-encode-bytes](ports/identifiers-and-bytes/python-ulid/) | MIT |
+| Encode an integer sequence with Hashids | [hashids 1.3.1](https://pypi.org/project/hashids/1.3.1/) | `hashids.Hashids.encode` | [hashids-encode-integers](ports/identifiers-and-bytes/hashids/) | MIT |
+| Encode UUIDs in shortuuid's default alphabet | [shortuuid 1.0.13](https://pypi.org/project/shortuuid/1.0.13/) | `shortuuid.encode` | [shortuuid-compact-uuid](ports/identifiers-and-bytes/shortuuid/) | BSD-3-Clause |
+| Encode number sequences with Sqids | [sqids 0.5.2](https://pypi.org/project/sqids/0.5.2/) | `sqids.Sqids.encode` | [sqids-sequence-id](ports/identifiers-and-bytes/sqids/) | MIT |
+| Detect JPEG, PNG and GIF signatures | [filetype 1.2.0](https://pypi.org/project/filetype/1.2.0/) | `filetype.types.image.Jpeg / Png / Gif` | [filetype-image-signature](ports/identifiers-and-bytes/filetype/) | MIT |
+| Identify Unicode byte order marks and encoding signatures | [charset-normalizer 3.5.3](https://pypi.org/project/charset-normalizer/3.5.3/) | `charset_normalizer.utils.identify_sig_or_bom` | [charset-normalizer-byte-order-mark](ports/identifiers-and-bytes/charset-normalizer/) | MIT |
+| Render fixed-width integer bit arrays | [bitarray 3.12.4](https://pypi.org/project/bitarray/3.12.4/) | `bitarray.util.int2ba` | [bitarray-integer-bits](ports/identifiers-and-bytes/bitarray/) | PSF-2.0 |
+| Pack variable-width unsigned fields | [bitstruct 8.24.0](https://pypi.org/project/bitstruct/8.24.0/) | `bitstruct.pack` | [bitstruct-pack-unsigned](ports/identifiers-and-bytes/bitstruct/) | MIT |
+
+### HTML, CSS and bibliographic text
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Render Markdown ATX headings | [markdown2 2.5.5](https://pypi.org/project/markdown2/2.5.5/) | `markdown2.markdown` | [markdown2-atx-render](ports/document-processing/markdown2/) | MIT |
+| Convert simple HTML paragraphs to Markdown | [html2text 2025.4.15](https://pypi.org/project/html2text/2025.4.15/) | `html2text.HTML2Text.handle` | [html2text-paragraph-markdown](ports/document-processing/html2text/) | GPL-3.0-or-later |
+| Serialize HTML5 text and attributes | [html5lib 1.1](https://pypi.org/project/html5lib/1.1/) | `html5lib.serializer.HTMLSerializer.render` | [html5lib-serialize-element](ports/document-processing/html5lib/) | MIT |
+| Parse CSS3 hexadecimal colors | [tinycss2 1.5.1](https://pypi.org/project/tinycss2/1.5.1/) | `tinycss2.color3.parse_color` | [tinycss2-hex-color](ports/document-processing/tinycss2/) | BSD-3-Clause |
+| Translate simple CSS selectors to XPath | [cssselect 1.6.0](https://pypi.org/project/cssselect/1.6.0/) | `cssselect.GenericTranslator.css_to_xpath` | [cssselect-selector-xpath](ports/document-processing/cssselect/) | BSD-3-Clause |
+| Escape CSS identifiers | [soupsieve 4.1.3](https://pypi.org/project/soupsieve/4.1.3/) | `soupsieve.escape` | [soupsieve-escape-identifier](ports/document-processing/soupsieve/) | MIT |
+| Read RSS item titles and links | [feedparser 6.0.14](https://pypi.org/project/feedparser/6.0.14/) | `feedparser.parse` | [feedparser-rss-items](ports/document-processing/feedparser/) | BSD-2-Clause |
+| Normalize simple BibTeX author names | [bibtexparser 1.4.4](https://pypi.org/project/bibtexparser/1.4.4/) | `bibtexparser.customization.getnames` | [bibtexparser-author-names](ports/document-processing/bibtexparser/) | BSD-3-Clause OR LGPL-3.0-or-later |
+| Count words with punctuation retained | [textstat 0.7.13](https://pypi.org/project/textstat/0.7.13/) | `textstat.lexicon_count` | [textstat-word-count](ports/document-processing/textstat/) | MIT |
+| Encode English surnames with Soundex | [jellyfish 1.3.0](https://pypi.org/project/jellyfish/1.3.0/) | `jellyfish.soundex` | [jellyfish-soundex-code](ports/document-processing/jellyfish/) | MIT |
+
+### Sample statistics and array computation
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Return exact Fibonacci numbers | [mpmath 1.4.1](https://pypi.org/project/mpmath/1.4.1/) | `mpmath.fib` | [mpmath-fibonacci](ports/statistical-computing/mpmath/) | BSD-3-Clause |
+| Calculate the original Mann–Kendall score and tau | [pymannkendall 1.4.3](https://pypi.org/project/pymannkendall/1.4.3/) | `pymannkendall.original_test` | [pymannkendall-trend-score](ports/statistical-computing/pymannkendall/) | MIT |
+| Compute independent-sample Cohen's d | [pingouin 0.7.0](https://pypi.org/project/pingouin/0.7.0/) | `pingouin.compute_effsize` | [pingouin-cohen-d](ports/statistical-computing/pingouin/) | GPL-3.0-only |
+| Find a sample's highest density interval | [arviz 0.22.0](https://pypi.org/project/arviz/0.22.0/) | `arviz.hdi` | [arviz-credible-interval](ports/statistical-computing/arviz/) | Apache-2.0 |
+| Compute weighted sample quantiles | [corner 2.3.0](https://pypi.org/project/corner/2.3.0/) | `corner.quantile` | [corner-sample-quantiles](ports/statistical-computing/corner/) | BSD-2-Clause |
+| Compute the first two sample L-moments | [lmoments3 1.0.8](https://pypi.org/project/lmoments3/1.0.8/) | `lmoments3.lmom_ratios` | [lmoments3-sample-lmoments](ports/statistical-computing/lmoments3/) | GPL-3.0-or-later |
+| Compute trailing moving averages | [bottleneck 1.6.1](https://pypi.org/project/bottleneck/1.6.1/) | `bottleneck.move_mean` | [bottleneck-moving-mean](ports/statistical-computing/bottleneck/) | BSD-2-Clause |
+| Flatten ragged integer lists | [awkward 2.15.1](https://pypi.org/project/awkward/2.15.1/) | `awkward.flatten` | [awkward-flatten-lists](ports/statistical-computing/awkward/) | BSD-3-Clause |
+| Coalesce coordinate-format sparse entries | [sparse 0.19.3](https://pypi.org/project/sparse/0.19.3/) | `sparse.COO` | [sparse-coalesce-coordinates](ports/statistical-computing/sparse/) | BSD-3-Clause |
+| Calculate squared distance covariance | [dcor 0.7](https://pypi.org/project/dcor/0.7/) | `dcor.distance_covariance_sqr` | [dcor-distance-covariance](ports/statistical-computing/dcor/) | MIT |
+
+### Map tiles, color and audiovisual data
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Project WGS84 coordinates to Web Mercator | [pyproj 3.8.0](https://pypi.org/project/pyproj/3.8.0/) | `pyproj.Transformer.transform` | [pyproj-web-mercator](ports/geospatial-and-media/pyproj/) | MIT |
+| Build map tile URLs | [xyzservices 2026.9.1](https://pypi.org/project/xyzservices/2026.9.1/) | `xyzservices.TileProvider.build_url` | [xyzservices-tile-url](ports/geospatial-and-media/xyzservices/) | BSD-3-Clause |
+| Encode Web Mercator tile coordinates as a quadkey | [morecantile 7.1.0](https://pypi.org/project/morecantile/7.1.0/) | `morecantile.TileMatrixSet.quadkey` | [morecantile-quadkey](ports/geospatial-and-media/morecantile/) | MIT |
+| Find the parent of an H3 cell | [h3 4.5.1](https://pypi.org/project/h3/4.5.1/) | `h3.cell_to_parent` | [h3-cell-parent](ports/geospatial-and-media/h3/) | Apache-2.0 |
+| Build a hierarchical S2 cell token | [s2sphere 0.2.5](https://pypi.org/project/s2sphere/0.2.5/) | `s2sphere.CellId.from_face_pos_level / to_token` | [s2sphere-cell-token](ports/geospatial-and-media/s2sphere/) | MIT |
+| Convert CIELAB to CIE XYZ | [colorspacious 1.1.2](https://pypi.org/project/colorspacious/1.1.2/) | `colorspacious.cspace_convert` | [colorspacious-lab-xyz](ports/geospatial-and-media/colorspacious/) | MIT |
+| Convert normalized RGB to HSL | [colour 0.1.5](https://pypi.org/project/colour/0.1.5/) | `colour.rgb2hsl` | [colour-rgb-hsl](ports/geospatial-and-media/colour/) | BSD-3-Clause |
+| Normalize audio sample peaks | [pyloudnorm 0.2.0](https://pypi.org/project/pyloudnorm/0.2.0/) | `pyloudnorm.normalize.peak` | [pyloudnorm-peak-normalize](ports/geospatial-and-media/pyloudnorm/) | MIT |
+| Read plain WebVTT cues | [webvtt-py 0.8.0](https://pypi.org/project/webvtt-py/0.8.0/) | `webvtt.from_string` | [webvtt-py-cue-text](ports/geospatial-and-media/webvtt-py/) | MIT |
+| Convert geodetic coordinates to Earth-centered coordinates | [pymap3d 3.2.0](https://pypi.org/project/pymap3d/3.2.0/) | `pymap3d.geodetic2ecef` | [pymap3d-ecef-position](ports/geospatial-and-media/pymap3d/) | BSD-2-Clause |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 294 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 354 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -682,6 +772,17 @@ cargo build --workspace --locked
 .venv-expansion/bin/python tests/compare_expansion.py
 ```
 
+### Standards and scientific library comparisons
+
+Compare the 60 CLI, Web standards, identifier, document, statistics and geospatial/media ports with Python 3.12. Use `--port CRATE` to select a single endpoint.
+
+```sh
+python3.12 -m venv .venv-standards
+.venv-standards/bin/pip install -r tests/requirements-standards.txt
+cargo build --workspace --locked
+.venv-standards/bin/python tests/compare_standards.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -690,7 +791,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 280件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 340件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -1189,6 +1290,96 @@ Python製OSSのHTTP API 14件とライブラリAPI 280件を用途別にRustへ�
 | インターリーブ形式の符号付きPCM16音声を生成 | [soundfile 0.14.0](https://pypi.org/project/soundfile/0.14.0/) | `soundfile.write` | [soundfile-pcm16-bytes](ports/audio-encoding/soundfile/) | BSD-3-Clause |
 | 標準的なアニメーションのイージング曲線を評価 | [pytweening 1.2.0](https://pypi.org/project/pytweening/1.2.0/) | `pytweening easing functions` | [pytweening-easing](ports/animation-curves/pytweening/) | MIT |
 
+### CLI・ファイル名・表
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| CLIコマンド名を生成 | [typer 0.29.3](https://pypi.org/project/typer/0.29.3/) | `typer.main.get_command_name` | [typer-command-name](ports/developer-utilities/typer/) | MIT |
+| スクリプトヘッダーの実行パスを引用 | [distlib 0.4.4](https://pypi.org/project/distlib/0.4.4/) | `distlib.scripts.enquote_executable` | [distlib-quote-executable](ports/developer-utilities/distlib/) | PSF-2.0 |
+| 依存グラフを実行順の層に分割 | [toposort 1.10](https://pypi.org/project/toposort/1.10/) | `toposort.toposort` | [toposort-dependency-layers](ports/developer-utilities/toposort/) | Apache-2.0 |
+| ワイルドカードで名前を選択 | [wcmatch 12.0.4](https://pypi.org/project/wcmatch/12.0.4/) | `wcmatch.fnmatch.filter` | [wcmatch-wildcard-select](ports/developer-utilities/wcmatch/) | MIT |
+| Linux用のファイル名を整形 | [pathvalidate 3.3.1](https://pypi.org/project/pathvalidate/3.3.1/) | `pathvalidate.sanitize_filename` | [pathvalidate-clean-posix-name](ports/developer-utilities/pathvalidate/) | MIT |
+| 英文を指定幅で折り返す | [textwrap3 0.9.2](https://pypi.org/project/textwrap3/0.9.2/) | `textwrap3.wrap` | [textwrap3-wrap-words](ports/developer-utilities/textwrap3/) | PSF-2.0 |
+| 表の列を左揃えで整列 | [texttable 1.7.4](https://pypi.org/project/texttable/1.7.4/) | `texttable.Texttable.draw` | [texttable-aligned-rows](ports/developer-utilities/texttable/) | MIT |
+| 表をCSVに出力 | [prettytable 3.19.0](https://pypi.org/project/prettytable/3.19.0/) | `prettytable.PrettyTable.get_csv_string` | [prettytable-csv-export](ports/developer-utilities/prettytable/) | BSD-3-Clause |
+| テストケース名を整形 | [parameterized 0.9.0](https://pypi.org/project/parameterized/0.9.0/) | `parameterized.parameterized.to_safe_name` | [parameterized-test-name](ports/developer-utilities/parameterized/) | BSD-2-Clause |
+| 端末テキストに色を付ける | [colorama 0.4.6](https://pypi.org/project/colorama/0.4.6/) | `colorama.Fore / Back / Style` | [colorama-ansi-style](ports/developer-utilities/colorama/) | BSD-3-Clause |
+
+### Web識別子と通信形式
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 国際化ドメイン名をASCIIに変換 | [idna 3.20](https://pypi.org/project/idna/3.20/) | `idna.encode` | [idna-ascii-domain](ports/web-standards/idna/) | BSD-3-Clause |
+| WebSocketサーバーのフレームを生成 | [wsproto 1.3.2](https://pypi.org/project/wsproto/1.3.2/) | `wsproto.frame_protocol.FrameProtocol.send_data` | [wsproto-server-frame](ports/web-standards/wsproto/) | MIT |
+| URLに子パスを追加 | [hyperlink 21.0.0](https://pypi.org/project/hyperlink/21.0.0/) | `hyperlink.URL.child / to_uri` | [hyperlink-child-path](ports/web-standards/hyperlink/) | MIT |
+| 順序付きクエリを符号化 | [furl 2.1.4](https://pypi.org/project/furl/2.1.4/) | `furl.Query.encode` | [furl-query-string](ports/web-standards/furl/) | Unlicense |
+| URIのパーセント表記を正規化 | [rfc3986 2.0.0](https://pypi.org/project/rfc3986/2.0.0/) | `rfc3986.normalizers.normalize_percent_characters` | [rfc3986-normalize-escapes](ports/web-standards/rfc3986/) | Apache-2.0 |
+| RFC 6570のクエリテンプレートを展開 | [uritemplate 4.2.0](https://pypi.org/project/uritemplate/4.2.0/) | `uritemplate.expand` | [uritemplate-expand-query](ports/web-standards/uritemplate/) | BSD-3-Clause OR Apache-2.0 |
+| 公開サフィックス規則を照合 | [publicsuffix2 2.20191221](https://pypi.org/project/publicsuffix2/2.20191221/) | `publicsuffix2.PublicSuffixList.get_tld` | [publicsuffix2-suffix-match](ports/web-standards/publicsuffix2/) | MIT |
+| MIMEヘッダーのパラメーターを解析 | [python-multipart 0.0.34](https://pypi.org/project/python-multipart/0.0.34/) | `python_multipart.multipart.parse_options_header` | [python-multipart-header-options](ports/web-standards/python-multipart/) | Apache-2.0 |
+| WebSocketのマスクを適用 | [websocket-client 1.9.2](https://pypi.org/project/websocket-client/1.9.2/) | `websocket.ABNF.mask` | [websocket-client-apply-mask](ports/web-standards/websocket-client/) | Apache-2.0 |
+| Server-Sent Eventsを生成 | [sse-starlette 3.7.1](https://pypi.org/project/sse-starlette/3.7.1/) | `sse_starlette.ServerSentEvent.encode` | [sse-starlette-encode-event](ports/web-standards/sse-starlette/) | BSD-3-Clause |
+
+### 短縮識別子とビット符号化
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| Luhn検査数字を計算 | [python-stdnum 2.2](https://pypi.org/project/python-stdnum/2.2/) | `stdnum.luhn.calc_check_digit` | [python-stdnum-luhn-digit](ports/identifiers-and-bytes/python-stdnum/) | LGPL-2.1-or-later |
+| ISBN-10をISBN-13に変換 | [isbnlib 3.10.14](https://pypi.org/project/isbnlib/3.10.14/) | `isbnlib.to_isbn13` | [isbnlib-isbn13](ports/identifiers-and-bytes/isbnlib/) | LGPL-3.0-only |
+| 128ビットULIDを符号化 | [python-ulid 4.2.0](https://pypi.org/project/python-ulid/4.2.0/) | `ulid.ULID.from_bytes` | [python-ulid-encode-bytes](ports/identifiers-and-bytes/python-ulid/) | MIT |
+| 整数列をHashidsで符号化 | [hashids 1.3.1](https://pypi.org/project/hashids/1.3.1/) | `hashids.Hashids.encode` | [hashids-encode-integers](ports/identifiers-and-bytes/hashids/) | MIT |
+| UUIDを短縮表記に変換 | [shortuuid 1.0.13](https://pypi.org/project/shortuuid/1.0.13/) | `shortuuid.encode` | [shortuuid-compact-uuid](ports/identifiers-and-bytes/shortuuid/) | BSD-3-Clause |
+| 整数列をSqidsで符号化 | [sqids 0.5.2](https://pypi.org/project/sqids/0.5.2/) | `sqids.Sqids.encode` | [sqids-sequence-id](ports/identifiers-and-bytes/sqids/) | MIT |
+| 画像シグネチャからMIMEタイプを判定 | [filetype 1.2.0](https://pypi.org/project/filetype/1.2.0/) | `filetype.types.image.Jpeg / Png / Gif` | [filetype-image-signature](ports/identifiers-and-bytes/filetype/) | MIT |
+| バイト順マークを識別 | [charset-normalizer 3.5.3](https://pypi.org/project/charset-normalizer/3.5.3/) | `charset_normalizer.utils.identify_sig_or_bom` | [charset-normalizer-byte-order-mark](ports/identifiers-and-bytes/charset-normalizer/) | MIT |
+| 整数を固定長ビット列に変換 | [bitarray 3.12.4](https://pypi.org/project/bitarray/3.12.4/) | `bitarray.util.int2ba` | [bitarray-integer-bits](ports/identifiers-and-bytes/bitarray/) | PSF-2.0 |
+| 異なる幅の整数フィールドをビット単位で格納 | [bitstruct 8.24.0](https://pypi.org/project/bitstruct/8.24.0/) | `bitstruct.pack` | [bitstruct-pack-unsigned](ports/identifiers-and-bytes/bitstruct/) | MIT |
+
+### HTML・CSS・文献テキスト
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| MarkdownのATX見出しをHTML化 | [markdown2 2.5.5](https://pypi.org/project/markdown2/2.5.5/) | `markdown2.markdown` | [markdown2-atx-render](ports/document-processing/markdown2/) | MIT |
+| HTML段落をMarkdownに変換 | [html2text 2025.4.15](https://pypi.org/project/html2text/2025.4.15/) | `html2text.HTML2Text.handle` | [html2text-paragraph-markdown](ports/document-processing/html2text/) | GPL-3.0-or-later |
+| HTML5要素をシリアライズ | [html5lib 1.1](https://pypi.org/project/html5lib/1.1/) | `html5lib.serializer.HTMLSerializer.render` | [html5lib-serialize-element](ports/document-processing/html5lib/) | MIT |
+| CSS3の16進カラーを解析 | [tinycss2 1.5.1](https://pypi.org/project/tinycss2/1.5.1/) | `tinycss2.color3.parse_color` | [tinycss2-hex-color](ports/document-processing/tinycss2/) | BSD-3-Clause |
+| CSSセレクタをXPathに変換 | [cssselect 1.6.0](https://pypi.org/project/cssselect/1.6.0/) | `cssselect.GenericTranslator.css_to_xpath` | [cssselect-selector-xpath](ports/document-processing/cssselect/) | BSD-3-Clause |
+| CSS識別子をエスケープ | [soupsieve 4.1.3](https://pypi.org/project/soupsieve/4.1.3/) | `soupsieve.escape` | [soupsieve-escape-identifier](ports/document-processing/soupsieve/) | MIT |
+| RSSの見出しとリンクを抽出 | [feedparser 6.0.14](https://pypi.org/project/feedparser/6.0.14/) | `feedparser.parse` | [feedparser-rss-items](ports/document-processing/feedparser/) | BSD-2-Clause |
+| BibTeXの著者名を正規化 | [bibtexparser 1.4.4](https://pypi.org/project/bibtexparser/1.4.4/) | `bibtexparser.customization.getnames` | [bibtexparser-author-names](ports/document-processing/bibtexparser/) | BSD-3-Clause OR LGPL-3.0-or-later |
+| 句読点を保持して単語を数える | [textstat 0.7.13](https://pypi.org/project/textstat/0.7.13/) | `textstat.lexicon_count` | [textstat-word-count](ports/document-processing/textstat/) | MIT |
+| 英語の姓をSoundexに変換 | [jellyfish 1.3.0](https://pypi.org/project/jellyfish/1.3.0/) | `jellyfish.soundex` | [jellyfish-soundex-code](ports/document-processing/jellyfish/) | MIT |
+
+### 標本統計と配列計算
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| フィボナッチ数を正確に計算 | [mpmath 1.4.1](https://pypi.org/project/mpmath/1.4.1/) | `mpmath.fib` | [mpmath-fibonacci](ports/statistical-computing/mpmath/) | BSD-3-Clause |
+| Mann–Kendall検定のスコアとτを算出 | [pymannkendall 1.4.3](https://pypi.org/project/pymannkendall/1.4.3/) | `pymannkendall.original_test` | [pymannkendall-trend-score](ports/statistical-computing/pymannkendall/) | MIT |
+| 独立2群のCohenのdを計算 | [pingouin 0.7.0](https://pypi.org/project/pingouin/0.7.0/) | `pingouin.compute_effsize` | [pingouin-cohen-d](ports/statistical-computing/pingouin/) | GPL-3.0-only |
+| サンプルから最高密度区間を求める | [arviz 0.22.0](https://pypi.org/project/arviz/0.22.0/) | `arviz.hdi` | [arviz-credible-interval](ports/statistical-computing/arviz/) | Apache-2.0 |
+| 重み付き分位点を計算 | [corner 2.3.0](https://pypi.org/project/corner/2.3.0/) | `corner.quantile` | [corner-sample-quantiles](ports/statistical-computing/corner/) | BSD-2-Clause |
+| 標本の第1・第2 Lモーメントを計算 | [lmoments3 1.0.8](https://pypi.org/project/lmoments3/1.0.8/) | `lmoments3.lmom_ratios` | [lmoments3-sample-lmoments](ports/statistical-computing/lmoments3/) | GPL-3.0-or-later |
+| 移動平均を計算 | [bottleneck 1.6.1](https://pypi.org/project/bottleneck/1.6.1/) | `bottleneck.move_mean` | [bottleneck-moving-mean](ports/statistical-computing/bottleneck/) | BSD-2-Clause |
+| 不揃いの整数リストを平坦化 | [awkward 2.15.1](https://pypi.org/project/awkward/2.15.1/) | `awkward.flatten` | [awkward-flatten-lists](ports/statistical-computing/awkward/) | BSD-3-Clause |
+| 疎行列の重複座標を集約 | [sparse 0.19.3](https://pypi.org/project/sparse/0.19.3/) | `sparse.COO` | [sparse-coalesce-coordinates](ports/statistical-computing/sparse/) | BSD-3-Clause |
+| 距離共分散の二乗を算出 | [dcor 0.7](https://pypi.org/project/dcor/0.7/) | `dcor.distance_covariance_sqr` | [dcor-distance-covariance](ports/statistical-computing/dcor/) | MIT |
+
+### 地図タイル・色・映像音声
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| WGS84座標をWebメルカトルに投影 | [pyproj 3.8.0](https://pypi.org/project/pyproj/3.8.0/) | `pyproj.Transformer.transform` | [pyproj-web-mercator](ports/geospatial-and-media/pyproj/) | MIT |
+| 地図タイルURLを生成 | [xyzservices 2026.9.1](https://pypi.org/project/xyzservices/2026.9.1/) | `xyzservices.TileProvider.build_url` | [xyzservices-tile-url](ports/geospatial-and-media/xyzservices/) | BSD-3-Clause |
+| 地図タイルの座標をquadkeyに変換 | [morecantile 7.1.0](https://pypi.org/project/morecantile/7.1.0/) | `morecantile.TileMatrixSet.quadkey` | [morecantile-quadkey](ports/geospatial-and-media/morecantile/) | MIT |
+| H3セルの親セルを求める | [h3 4.5.1](https://pypi.org/project/h3/4.5.1/) | `h3.cell_to_parent` | [h3-cell-parent](ports/geospatial-and-media/h3/) | Apache-2.0 |
+| 階層的なS2セルのトークンを生成 | [s2sphere 0.2.5](https://pypi.org/project/s2sphere/0.2.5/) | `s2sphere.CellId.from_face_pos_level / to_token` | [s2sphere-cell-token](ports/geospatial-and-media/s2sphere/) | MIT |
+| CIELABからCIE XYZに変換 | [colorspacious 1.1.2](https://pypi.org/project/colorspacious/1.1.2/) | `colorspacious.cspace_convert` | [colorspacious-lab-xyz](ports/geospatial-and-media/colorspacious/) | MIT |
+| RGBをHSLに変換 | [colour 0.1.5](https://pypi.org/project/colour/0.1.5/) | `colour.rgb2hsl` | [colour-rgb-hsl](ports/geospatial-and-media/colour/) | BSD-3-Clause |
+| 音声のピークを正規化 | [pyloudnorm 0.2.0](https://pypi.org/project/pyloudnorm/0.2.0/) | `pyloudnorm.normalize.peak` | [pyloudnorm-peak-normalize](ports/geospatial-and-media/pyloudnorm/) | MIT |
+| WebVTT字幕キューを読む | [webvtt-py 0.8.0](https://pypi.org/project/webvtt-py/0.8.0/) | `webvtt.from_string` | [webvtt-py-cue-text](ports/geospatial-and-media/webvtt-py/) | MIT |
+| 測地座標を地球中心直交座標へ変換 | [pymap3d 3.2.0](https://pypi.org/project/pymap3d/3.2.0/) | `pymap3d.geodetic2ecef` | [pymap3d-ecef-position](ports/geospatial-and-media/pymap3d/) | BSD-2-Clause |
+
 ### 試す
 
 Rust stable と Cargo を用意し、使いたいサーバーをひとつ選びます。各サーバーは既定でループバックにバインドします。待受先は環境変数 `BIND_ADDR` で設定できます。
@@ -1364,6 +1555,17 @@ python3.12 -m venv .venv-expansion
 .venv-expansion/bin/pip install -r tests/requirements-expansion.txt
 cargo build --workspace --locked
 .venv-expansion/bin/python tests/compare_expansion.py
+```
+
+### 標準形式・科学計算ライブラリの比較テスト
+
+CLI・Web標準・識別子・文書・統計・地理メディアの60件をPython 3.12の原版と比較します。個別に実行するには `--port クレート名` を指定します。
+
+```sh
+python3.12 -m venv .venv-standards
+.venv-standards/bin/pip install -r tests/requirements-standards.txt
+cargo build --workspace --locked
+.venv-standards/bin/python tests/compare_standards.py
 ```
 
 ### 移植を追加する

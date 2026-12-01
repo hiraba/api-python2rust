@@ -1,0 +1,13 @@
+[package]
+name = "bitarray-integer-bits"
+version = "0.1.0"
+edition = "2024"
+license = "PSF-2.0"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Render fixed-width integer bit arrays"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
