@@ -16,8 +16,11 @@ pub struct Input {
     pub xml: String,
 }
 
+/// Item title and link, in feed order. Either field may be missing.
+pub type RssItem = (Option<String>, Option<String>);
+
 /// Reads RSS 2.0 channels with plain item titles and absolute links. Missing fields are returned as null.
-pub fn rss_items(input: &Input) -> Result<Vec<(Option<String>, Option<String>)>, &'static str> {
+pub fn rss_items(input: &Input) -> Result<Vec<RssItem>, &'static str> {
     let doc = roxmltree::Document::parse(&input.xml).map_err(|_| "invalid XML")?;
     let root = doc.root_element();
     let channel = root
