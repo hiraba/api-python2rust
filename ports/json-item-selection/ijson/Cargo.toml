@@ -1,0 +1,13 @@
+[package]
+name = "ijson-items"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause AND ISC"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Collect JSON values at an ijson prefix"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

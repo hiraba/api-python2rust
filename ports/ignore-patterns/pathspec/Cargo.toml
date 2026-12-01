@@ -1,0 +1,14 @@
+[package]
+name = "pathspec-ignore"
+version = "0.1.0"
+edition = "2024"
+license = "MPL-2.0"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Match basename ignore rules against file paths"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex = "1"

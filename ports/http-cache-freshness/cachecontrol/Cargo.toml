@@ -1,0 +1,13 @@
+[package]
+name = "cachecontrol-expiry"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Calculate heuristic HTTP cache expiration"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

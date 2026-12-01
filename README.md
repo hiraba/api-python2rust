@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 160 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 190 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -300,9 +300,64 @@ Rust implementations of 14 Python HTTP API subsets and 160 Python library API su
 | Calculate word error rate | [jiwer 4.0.0](https://pypi.org/project/jiwer/4.0.0/) | `jiwer.wer` | [jiwer-word-error](ports/speech-evaluation/jiwer/) | Apache-2.0 |
 | Measure graph partition modularity | [python-louvain 0.16](https://pypi.org/project/python-louvain/0.16/) | `community.modularity` | [louvain-modularity](ports/community-analysis/python-louvain/) | BSD-3-Clause |
 
+### Configuration, plugins and package discovery
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Compare string-valued configuration maps | [deepdiff 9.2.1](https://pypi.org/project/deepdiff/9.2.1/) | `deepdiff.DeepDiff` | [deepdiff-string-map](ports/configuration-differences/deepdiff/) | MIT |
+| Order synchronous plugin hook calls | [pluggy 1.7.0](https://pypi.org/project/pluggy/1.7.0/) | `pluggy.PluginManager.hook` | [pluggy-hook-order](ports/plugin-dispatch/pluggy/) | MIT |
+| Build pip project-index locations | [pip 26.3](https://pypi.org/project/pip/26.3/) | `pip._internal.models.search_scope.SearchScope.get_index_urls_locations` | [pip-index-locations](ports/package-index-urls/pip/) | MIT |
+| Parse delimited configuration lists | [python-decouple 3.8](https://pypi.org/project/python-decouple/3.8/) | `decouple.Csv` | [decouple-csv](ports/configuration-lists/python-decouple/) | MIT |
+| Match basename ignore rules against file paths | [pathspec 1.1.1](https://pypi.org/project/pathspec/1.1.1/) | `pathspec.PathSpec.from_lines and match_file` | [pathspec-ignore](ports/ignore-patterns/pathspec/) | MPL-2.0 |
+
+### Record processing and SQL queries
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Read newline-delimited JSON records | [jsonlines 4.0.0](https://pypi.org/project/jsonlines/4.0.0/) | `jsonlines.Reader.iter` | [jsonlines-read](ports/newline-delimited-json/jsonlines/) | BSD-3-Clause |
+| Collect JSON values at an ijson prefix | [ijson 3.6.0](https://pypi.org/project/ijson/3.6.0/) | `ijson.items` | [ijson-items](ports/json-item-selection/ijson/) | BSD-3-Clause AND ISC |
+| Resolve dotted paths in configuration trees | [omegaconf 2.4.0](https://pypi.org/project/omegaconf/2.4.0/) | `omegaconf.OmegaConf.select` | [omegaconf-select](ports/configuration-selection/omegaconf/) | BSD-3-Clause |
+| Extract names from a quoted SQL identifier | [sqlparse 0.6.1](https://pypi.org/project/sqlparse/0.6.1/) | `sqlparse.sql.Identifier.get_real_name, get_parent_name and get_alias` | [sqlparse-identifier](ports/sql-identifiers/sqlparse/) | BSD-3-Clause |
+| Filter and order rows by a membership query | [peewee 4.5.3](https://pypi.org/project/peewee/4.5.3/) | `peewee.Model.select, Field.in_ and order_by` | [peewee-membership](ports/relational-filtering/peewee/) | MIT |
+
+### Protocol encoding, calendars and storage
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Calculate heuristic HTTP cache expiration | [CacheControl 0.15.0](https://pypi.org/project/CacheControl/0.15.0/) | `cachecontrol.heuristics.LastModified.update_headers` | [cachecontrol-expiry](ports/http-cache-freshness/cachecontrol/) | Apache-2.0 |
+| Encode HPACK prefix integers | [hpack 4.2.0](https://pypi.org/project/hpack/4.2.0/) | `hpack.hpack.encode_integer` | [hpack-integer](ports/header-integer-encoding/hpack/) | MIT |
+| Serialize HTTP/2 SETTINGS frames | [hyperframe 6.1.0](https://pypi.org/project/hyperframe/6.1.0/) | `hyperframe.frame.SettingsFrame.serialize` | [hyperframe-settings](ports/http2-settings/hyperframe/) | MIT |
+| Find the first and last date of a calendar period | [pendulum 3.3.0](https://pypi.org/project/pendulum/3.3.0/) | `pendulum.Date.first_of and last_of` | [pendulum-period](ports/calendar-boundaries/pendulum/) | MIT |
+| Offset a date by working days | [holidays 0.109](https://pypi.org/project/holidays/0.109/) | `holidays.HolidayBase.get_nth_working_day` | [holidays-working-day](ports/business-calendars/holidays/) | MIT |
+| Parse decimal and binary storage sizes | [humanfriendly 10.0](https://pypi.org/project/humanfriendly/10.0/) | `humanfriendly.parse_size` | [humanfriendly-bytes](ports/storage-units/humanfriendly/) | MIT |
+
+### Language, search and media
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Spell English cardinal integers | [num2words 0.5.14](https://pypi.org/project/num2words/0.5.14/) | `num2words.num2words` | [num2words-english](ports/number-spelling/num2words/) | LGPL-2.1-or-later |
+| Generate unique Markdown heading anchors | [Markdown 3.11.4](https://pypi.org/project/Markdown/3.11.4/) | `markdown.extensions.toc.slugify and unique` | [markdown-heading-ids](ports/document-anchors/markdown/) | BSD-3-Clause |
+| Score fuzzy string similarity | [fuzzywuzzy 0.18.0](https://pypi.org/project/fuzzywuzzy/0.18.0/) | `fuzzywuzzy.fuzz.ratio` | [fuzzywuzzy-ratio](ports/approximate-string-matching/fuzzywuzzy/) | GPL-2.0-only |
+| Score tokenized documents with BM25 Okapi | [rank-bm25 0.2.2](https://pypi.org/project/rank-bm25/0.2.2/) | `rank_bm25.BM25Okapi.get_scores` | [bm25-okapi](ports/document-ranking/rank-bm25/) | Apache-2.0 |
+| Convert MIDI pitches to names and frequencies | [pretty-midi 0.2.11.post0](https://pypi.org/project/pretty-midi/0.2.11.post0/) | `pretty_midi.note_number_to_name and note_number_to_hz` | [pretty-midi-pitch](ports/musical-pitch/pretty-midi/) | MIT |
+| Decode nonlinear sRGB to linear light | [colour-science 0.4.7](https://pypi.org/project/colour-science/0.4.7/) | `colour.models.eotf_sRGB` | [colour-srgb-linear](ports/color-transfer-functions/colour-science/) | BSD-3-Clause |
+
+### Measurements, arrays and simulation
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Convert absolute temperatures between units | [Pint 0.26.2](https://pypi.org/project/Pint/0.26.2/) | `pint.Quantity.to` | [pint-temperature](ports/temperature-units/pint/) | BSD-3-Clause |
+| Propagate uncertainty through a linear combination | [uncertainties 3.2.3](https://pypi.org/project/uncertainties/3.2.3/) | `uncertainties.ufloat, nominal_value and std_dev` | [uncertainties-linear](ports/uncertainty-propagation/uncertainties/) | BSD-3-Clause |
+| Estimate a Kaplan–Meier survival curve | [lifelines 0.30.3](https://pypi.org/project/lifelines/0.30.3/) | `lifelines.KaplanMeierFitter.fit` | [lifelines-km](ports/survival-analysis/lifelines/) | MIT |
+| Apply a DICOM modality rescale | [pydicom 3.0.2](https://pypi.org/project/pydicom/3.0.2/) | `pydicom.pixels.apply_rescale` | [pydicom-rescale](ports/image-intensity-scaling/pydicom/) | MIT |
+| Encode Zarr array chunk keys | [zarr 3.4.2](https://pypi.org/project/zarr/3.4.2/) | `zarr.core.chunk_key_encodings.DefaultChunkKeyEncoding and V2ChunkKeyEncoding` | [zarr-chunk-keys](ports/chunk-key-encoding/zarr/) | MIT |
+| Measure areas of 3D mesh triangles | [trimesh 5.2.2](https://pypi.org/project/trimesh/5.2.2/) | `trimesh.triangles.area` | [trimesh-triangle-area](ports/mesh-measurement/trimesh/) | MIT |
+| Sample points on a cubic Bézier curve | [svgpathtools 1.8.0](https://pypi.org/project/svgpathtools/1.8.0/) | `svgpathtools.CubicBezier.point` | [svgpathtools-cubic](ports/bezier-sampling/svgpathtools/) | MIT |
+| Simulate a first-come-first-served resource | [simpy 4.1.2](https://pypi.org/project/simpy/4.1.2/) | `simpy.Resource.request and Environment.timeout` | [simpy-resource](ports/queue-simulation/simpy/) | MIT |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 174 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 204 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -444,6 +499,17 @@ cargo build --workspace --locked
 .venv-domain/bin/python tests/compare_domain.py
 ```
 
+### Specialist library comparisons
+
+Compare the 30 configuration, record processing, protocol, calendar, search and simulation ports with Python 3.12. Use `--port CRATE` to select a single endpoint.
+
+```sh
+python3.12 -m venv .venv-specialist
+.venv-specialist/bin/pip install -r tests/requirements-specialist.txt
+cargo build --workspace --locked
+.venv-specialist/bin/python tests/compare_specialist.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -452,7 +518,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 160件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 190件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -746,6 +812,61 @@ Python製OSSのHTTP API 14件とライブラリAPI 160件を用途別にRustへ�
 | 音声認識の単語誤り率を計算 | [jiwer 4.0.0](https://pypi.org/project/jiwer/4.0.0/) | `jiwer.wer` | [jiwer-word-error](ports/speech-evaluation/jiwer/) | Apache-2.0 |
 | グラフの分割に対するモジュラリティを計算 | [python-louvain 0.16](https://pypi.org/project/python-louvain/0.16/) | `community.modularity` | [louvain-modularity](ports/community-analysis/python-louvain/) | BSD-3-Clause |
 
+### 設定・プラグイン・パッケージ検索
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 文字列設定マップの変更点を抽出 | [deepdiff 9.2.1](https://pypi.org/project/deepdiff/9.2.1/) | `deepdiff.DeepDiff` | [deepdiff-string-map](ports/configuration-differences/deepdiff/) | MIT |
+| 同期プラグインフックの呼び出し順を決定 | [pluggy 1.7.0](https://pypi.org/project/pluggy/1.7.0/) | `pluggy.PluginManager.hook` | [pluggy-hook-order](ports/plugin-dispatch/pluggy/) | MIT |
+| pipのプロジェクト別インデックスURLを生成 | [pip 26.3](https://pypi.org/project/pip/26.3/) | `pip._internal.models.search_scope.SearchScope.get_index_urls_locations` | [pip-index-locations](ports/package-index-urls/pip/) | MIT |
+| 区切り文字付きの設定値をリストに変換 | [python-decouple 3.8](https://pypi.org/project/python-decouple/3.8/) | `decouple.Csv` | [decouple-csv](ports/configuration-lists/python-decouple/) | MIT |
+| ファイルパスをベース名の除外規則と照合 | [pathspec 1.1.1](https://pypi.org/project/pathspec/1.1.1/) | `pathspec.PathSpec.from_lines and match_file` | [pathspec-ignore](ports/ignore-patterns/pathspec/) | MPL-2.0 |
+
+### レコード処理・SQLクエリ
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 改行区切りのJSONレコードを読み取る | [jsonlines 4.0.0](https://pypi.org/project/jsonlines/4.0.0/) | `jsonlines.Reader.iter` | [jsonlines-read](ports/newline-delimited-json/jsonlines/) | BSD-3-Clause |
+| ijson形式のプレフィックスでJSON値を抽出 | [ijson 3.6.0](https://pypi.org/project/ijson/3.6.0/) | `ijson.items` | [ijson-items](ports/json-item-selection/ijson/) | BSD-3-Clause AND ISC |
+| 設定ツリーをドット区切りパスで参照 | [omegaconf 2.4.0](https://pypi.org/project/omegaconf/2.4.0/) | `omegaconf.OmegaConf.select` | [omegaconf-select](ports/configuration-selection/omegaconf/) | BSD-3-Clause |
+| 引用されたSQL識別子から実名・親名・別名を抽出 | [sqlparse 0.6.1](https://pypi.org/project/sqlparse/0.6.1/) | `sqlparse.sql.Identifier.get_real_name, get_parent_name and get_alias` | [sqlparse-identifier](ports/sql-identifiers/sqlparse/) | BSD-3-Clause |
+| IN条件で行を抽出して名前順に整列 | [peewee 4.5.3](https://pypi.org/project/peewee/4.5.3/) | `peewee.Model.select, Field.in_ and order_by` | [peewee-membership](ports/relational-filtering/peewee/) | MIT |
+
+### プロトコル符号化・暦・容量表記
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 最終更新日時からキャッシュ期限を計算 | [CacheControl 0.15.0](https://pypi.org/project/CacheControl/0.15.0/) | `cachecontrol.heuristics.LastModified.update_headers` | [cachecontrol-expiry](ports/http-cache-freshness/cachecontrol/) | Apache-2.0 |
+| HPACKのプレフィックス付き整数を符号化 | [hpack 4.2.0](https://pypi.org/project/hpack/4.2.0/) | `hpack.hpack.encode_integer` | [hpack-integer](ports/header-integer-encoding/hpack/) | MIT |
+| HTTP/2のSETTINGSフレームをシリアライズ | [hyperframe 6.1.0](https://pypi.org/project/hyperframe/6.1.0/) | `hyperframe.frame.SettingsFrame.serialize` | [hyperframe-settings](ports/http2-settings/hyperframe/) | MIT |
+| 暦期間の開始日と終了日を求める | [pendulum 3.3.0](https://pypi.org/project/pendulum/3.3.0/) | `pendulum.Date.first_of and last_of` | [pendulum-period](ports/calendar-boundaries/pendulum/) | MIT |
+| 指定した営業日数だけ日付を進める・戻す | [holidays 0.109](https://pypi.org/project/holidays/0.109/) | `holidays.HolidayBase.get_nth_working_day` | [holidays-working-day](ports/business-calendars/holidays/) | MIT |
+| 10進・2進のデータ容量表記をバイトに変換 | [humanfriendly 10.0](https://pypi.org/project/humanfriendly/10.0/) | `humanfriendly.parse_size` | [humanfriendly-bytes](ports/storage-units/humanfriendly/) | MIT |
+
+### 言語処理・検索・メディア
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 整数を英語の基数詞に変換 | [num2words 0.5.14](https://pypi.org/project/num2words/0.5.14/) | `num2words.num2words` | [num2words-english](ports/number-spelling/num2words/) | LGPL-2.1-or-later |
+| Markdown見出しの一意なアンカーを生成 | [Markdown 3.11.4](https://pypi.org/project/Markdown/3.11.4/) | `markdown.extensions.toc.slugify and unique` | [markdown-heading-ids](ports/document-anchors/markdown/) | BSD-3-Clause |
+| 文字列のあいまい一致スコアを計算 | [fuzzywuzzy 0.18.0](https://pypi.org/project/fuzzywuzzy/0.18.0/) | `fuzzywuzzy.fuzz.ratio` | [fuzzywuzzy-ratio](ports/approximate-string-matching/fuzzywuzzy/) | GPL-2.0-only |
+| トークン化した文書をBM25 Okapiで採点 | [rank-bm25 0.2.2](https://pypi.org/project/rank-bm25/0.2.2/) | `rank_bm25.BM25Okapi.get_scores` | [bm25-okapi](ports/document-ranking/rank-bm25/) | Apache-2.0 |
+| MIDI音高を音名と周波数に変換 | [pretty-midi 0.2.11.post0](https://pypi.org/project/pretty-midi/0.2.11.post0/) | `pretty_midi.note_number_to_name and note_number_to_hz` | [pretty-midi-pitch](ports/musical-pitch/pretty-midi/) | MIT |
+| sRGBを線形光の値に変換 | [colour-science 0.4.7](https://pypi.org/project/colour-science/0.4.7/) | `colour.models.eotf_sRGB` | [colour-srgb-linear](ports/color-transfer-functions/colour-science/) | BSD-3-Clause |
+
+### 計測・配列・シミュレーション
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 絶対温度・摂氏・華氏を相互変換 | [Pint 0.26.2](https://pypi.org/project/Pint/0.26.2/) | `pint.Quantity.to` | [pint-temperature](ports/temperature-units/pint/) | BSD-3-Clause |
+| 線形結合で不確かさを伝播させる | [uncertainties 3.2.3](https://pypi.org/project/uncertainties/3.2.3/) | `uncertainties.ufloat, nominal_value and std_dev` | [uncertainties-linear](ports/uncertainty-propagation/uncertainties/) | BSD-3-Clause |
+| Kaplan–Meier生存曲線を推定 | [lifelines 0.30.3](https://pypi.org/project/lifelines/0.30.3/) | `lifelines.KaplanMeierFitter.fit` | [lifelines-km](ports/survival-analysis/lifelines/) | MIT |
+| DICOMのモダリティ変換を画素値に適用 | [pydicom 3.0.2](https://pypi.org/project/pydicom/3.0.2/) | `pydicom.pixels.apply_rescale` | [pydicom-rescale](ports/image-intensity-scaling/pydicom/) | MIT |
+| Zarr配列のチャンクキーを符号化 | [zarr 3.4.2](https://pypi.org/project/zarr/3.4.2/) | `zarr.core.chunk_key_encodings.DefaultChunkKeyEncoding and V2ChunkKeyEncoding` | [zarr-chunk-keys](ports/chunk-key-encoding/zarr/) | MIT |
+| 3次元メッシュの三角形面積を求める | [trimesh 5.2.2](https://pypi.org/project/trimesh/5.2.2/) | `trimesh.triangles.area` | [trimesh-triangle-area](ports/mesh-measurement/trimesh/) | MIT |
+| 3次ベジェ曲線上の座標を求める | [svgpathtools 1.8.0](https://pypi.org/project/svgpathtools/1.8.0/) | `svgpathtools.CubicBezier.point` | [svgpathtools-cubic](ports/bezier-sampling/svgpathtools/) | MIT |
+| 先着順の資源待ち行列をシミュレーション | [simpy 4.1.2](https://pypi.org/project/simpy/4.1.2/) | `simpy.Resource.request and Environment.timeout` | [simpy-resource](ports/queue-simulation/simpy/) | MIT |
+
 ### 試す
 
 Rust stable と Cargo を用意し、使いたいサーバーをひとつ選びます。各サーバーは既定でループバックにバインドします。待受先は環境変数 `BIND_ADDR` で設定できます。
@@ -888,6 +1009,17 @@ python3.12 -m venv .venv-domain
 .venv-domain/bin/pip install -r tests/requirements-domain.txt
 cargo build --workspace --locked
 .venv-domain/bin/python tests/compare_domain.py
+```
+
+### 用途別追加ライブラリの比較テスト
+
+設定・レコード処理・プロトコル・暦・検索・シミュレーションなどの30件をPython 3.12の原版と比較します。個別に実行するには `--port クレート名` を指定します。
+
+```sh
+python3.12 -m venv .venv-specialist
+.venv-specialist/bin/pip install -r tests/requirements-specialist.txt
+cargo build --workspace --locked
+.venv-specialist/bin/python tests/compare_specialist.py
 ```
 
 ### 移植を追加する
