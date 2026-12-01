@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 190 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 220 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -355,9 +355,69 @@ Rust implementations of 14 Python HTTP API subsets and 190 Python library API su
 | Sample points on a cubic Bézier curve | [svgpathtools 1.8.0](https://pypi.org/project/svgpathtools/1.8.0/) | `svgpathtools.CubicBezier.point` | [svgpathtools-cubic](ports/bezier-sampling/svgpathtools/) | MIT |
 | Simulate a first-come-first-served resource | [simpy 4.1.2](https://pypi.org/project/simpy/4.1.2/) | `simpy.Resource.request and Environment.timeout` | [simpy-resource](ports/queue-simulation/simpy/) | MIT |
 
+### Scheduling, validation and resource APIs
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Compute the next interval trigger time | [APScheduler 3.11.3](https://pypi.org/project/APScheduler/3.11.3/) | `apscheduler.triggers.interval.IntervalTrigger.get_next_fire_time` | [apscheduler-interval](ports/interval-scheduling/apscheduler/) | MIT |
+| Validate records against integer field rules | [Cerberus 1.3.8](https://pypi.org/project/Cerberus/1.3.8/) | `cerberus.Validator.validate` | [cerberus-integer-schema](ports/record-constraints/cerberus/) | ISC |
+| Quote a TOML basic string | [tomlkit 0.15.3](https://pypi.org/project/tomlkit/0.15.3/) | `tomlkit.string and String.as_string` | [tomlkit-basic-string](ports/toml-string-formatting/tomlkit/) | MIT |
+| Expand Google API resource names | [google-api-core 2.44.0](https://pypi.org/project/google-api-core/2.44.0/) | `google.api_core.path_template.expand` | [google-resource-path](ports/cloud-resource-names/google-api-core/) | Apache-2.0 |
+| Serialize multipart text fields | [requests-toolbelt 1.0.0](https://pypi.org/project/requests-toolbelt/1.0.0/) | `requests_toolbelt.multipart.encoder.MultipartEncoder.to_string` | [toolbelt-multipart](ports/multipart-form-encoding/requests-toolbelt/) | Apache-2.0 |
+
+### Protocols and binary representation
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Calculate HTTP/2 receive-window updates | [h2 4.4.1](https://pypi.org/project/h2/4.4.1/) | `h2.windows.WindowManager` | [h2-window-updates](ports/http2-flow-control/h2/) | MIT |
+| Encode AMQP delivery acknowledgments | [pika 1.5.0](https://pypi.org/project/pika/1.5.0/) | `pika.spec.Basic.Ack.encode` | [pika-basic-ack](ports/amqp-delivery-acknowledgment/pika/) | BSD-3-Clause |
+| Encode MessagePack scalars and arrays | [msgpack 1.2.4](https://pypi.org/project/msgpack/1.2.4/) | `msgpack.packb` | [msgpack-pack](ports/messagepack-encoding/msgpack/) | Apache-2.0 |
+| Encode a typed Avro binary record | [avro 1.12.2](https://pypi.org/project/avro/1.12.2/) | `avro.io.DatumWriter.write` | [avro-record](ports/avro-binary-records/avro/) | Apache-2.0 |
+| Pack signed and unsigned integer bit fields | [bitstring 5.0.0](https://pypi.org/project/bitstring/5.0.0/) | `bitstring.pack` | [bitstring-pack](ports/bit-field-packing/bitstring/) | MIT |
+| Encode byte payloads with Base58Check | [base58 2.1.1](https://pypi.org/project/base58/2.1.1/) | `base58.b58encode_check` | [base58-check](ports/base58check-encoding/base58/) | MIT |
+
+### Text, trees and language evaluation
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Transliterate Unicode text to ASCII | [Unidecode 1.4.0](https://pypi.org/project/Unidecode/1.4.0/) | `unidecode.unidecode` | [unidecode-ascii](ports/text-transliteration/unidecode/) | GPL-2.0-or-later |
+| Render an ASCII table with a heading row | [terminaltables 3.1.10](https://pypi.org/project/terminaltables/3.1.10/) | `terminaltables.AsciiTable.table` | [terminaltables-ascii](ports/terminal-table-layout/terminaltables/) | MIT |
+| Enumerate paths from a tree root to its leaves | [treelib 1.8.0](https://pypi.org/project/treelib/1.8.0/) | `treelib.Tree.paths_to_leaves` | [treelib-leaf-paths](ports/hierarchy-paths/treelib/) | Apache-2.0 |
+| Score a translation with sentence BLEU | [sacrebleu 2.6.0](https://pypi.org/project/sacrebleu/2.6.0/) | `sacrebleu.sentence_bleu` | [sacrebleu-sentence](ports/translation-evaluation/sacrebleu/) | Apache-2.0 |
+| Extract labeled spans from BIO and IOBES sequences | [seqeval 1.2.2](https://pypi.org/project/seqeval/1.2.2/) | `seqeval.metrics.sequence_labeling.get_entities` | [seqeval-entities](ports/sequence-labeling/seqeval/) | MIT |
+| Extract a rhyme suffix and stress pattern | [pronouncing 0.3.0](https://pypi.org/project/pronouncing/0.3.0/) | `pronouncing.rhyming_part and stresses` | [pronouncing-rhyme](ports/phonetic-rhymes/pronouncing/) | MIT |
+
+### Geographic encoding, sequences and media
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Encode geographic cells and recover their bounds | [geohash2 1.1](https://pypi.org/project/geohash2/1.1/) | `geohash2.encode and decode_exactly` | [geohash2-cell](ports/geographic-cell-encoding/geohash2/) | AGPL-3.0-or-later |
+| Encode a geographic route as a polyline | [polyline 2.0.5](https://pypi.org/project/polyline/2.0.5/) | `polyline.encode` | [polyline-encode](ports/route-encoding/polyline/) | MIT |
+| Pad and truncate variable-length integer sequences | [keras 3.15.1](https://pypi.org/project/keras/3.15.1/) | `keras.utils.pad_sequences` | [keras-pad-sequences](ports/sequence-padding/keras/) | Apache-2.0 |
+| Quantize normalized floating-point image samples | [imageio 2.38.2](https://pypi.org/project/imageio/2.38.2/) | `imageio.core.util.image_as_uint` | [imageio-quantize](ports/image-quantization/imageio/) | BSD-2-Clause |
+| Count interval classes in a chord | [music21 10.5.2](https://pypi.org/project/music21/10.5.2/) | `music21.chord.Chord.intervalVector` | [music21-interval-vector](ports/chord-analysis/music21/) | BSD-3-Clause |
+
+### Numerical analysis and time series
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Estimate normalized sample autocorrelation | [emcee 3.1.6](https://pypi.org/project/emcee/3.1.6/) | `emcee.autocorr.function_1d` | [emcee-autocorrelation](ports/autocorrelation-estimation/emcee/) | MIT |
+| Filter scalar measurements with a Kalman model | [filterpy 2.0.0](https://pypi.org/project/filterpy/2.0.0/) | `filterpy.kalman.predict and update` | [filterpy-kalman](ports/kalman-filtering/filterpy/) | MIT |
+| Evaluate triangular fuzzy membership | [scikit-fuzzy 0.5.0](https://pypi.org/project/scikit-fuzzy/0.5.0/) | `skfuzzy.trimf` | [skfuzzy-triangle](ports/fuzzy-membership/scikit-fuzzy/) | BSD-3-Clause |
+| Align scalar time series with dynamic time warping | [tslearn 0.10.0](https://pypi.org/project/tslearn/0.10.0/) | `tslearn.metrics.dtw` | [tslearn-dtw](ports/time-series-alignment/tslearn/) | BSD-2-Clause |
+| Evaluate an area-normalized Gaussian line shape | [lmfit 1.3.4](https://pypi.org/project/lmfit/1.3.4/) | `lmfit.lineshapes.gaussian` | [lmfit-gaussian](ports/spectral-line-shapes/lmfit/) | BSD-3-Clause |
+
+### Records, workflows and Git objects
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Group records by a string field | [pydash 8.1.0](https://pypi.org/project/pydash/8.1.0/) | `pydash.group_by` | [pydash-group](ports/record-grouping/pydash/) | MIT |
+| Resolve a workflow date to its ISO week interval | [luigi 3.8.1](https://pypi.org/project/luigi/3.8.1/) | `luigi.date_interval.Week.from_date` | [luigi-iso-week](ports/workflow-date-intervals/luigi/) | Apache-2.0 |
+| Compute the Git identifier of a blob | [dulwich 1.2.22](https://pypi.org/project/dulwich/1.2.22/) | `dulwich.objects.Blob.from_string and Blob.id` | [dulwich-blob-id](ports/git-object-identifiers/dulwich/) | Apache-2.0 OR GPL-2.0-or-later |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 204 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 234 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -510,6 +570,17 @@ cargo build --workspace --locked
 .venv-specialist/bin/python tests/compare_specialist.py
 ```
 
+### Computing library comparisons
+
+Compare the 30 scheduling, serialization, language, geographic and numerical computing ports with Python 3.12. The comparison environment includes JAX for the Keras NumPy backend. Use `--port CRATE` to select a single endpoint.
+
+```sh
+python3.12 -m venv .venv-computing
+.venv-computing/bin/pip install -r tests/requirements-computing.txt
+cargo build --workspace --locked
+.venv-computing/bin/python tests/compare_computing.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -518,7 +589,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 190件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 220件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -867,6 +938,66 @@ Python製OSSのHTTP API 14件とライブラリAPI 190件を用途別にRustへ�
 | 3次ベジェ曲線上の座標を求める | [svgpathtools 1.8.0](https://pypi.org/project/svgpathtools/1.8.0/) | `svgpathtools.CubicBezier.point` | [svgpathtools-cubic](ports/bezier-sampling/svgpathtools/) | MIT |
 | 先着順の資源待ち行列をシミュレーション | [simpy 4.1.2](https://pypi.org/project/simpy/4.1.2/) | `simpy.Resource.request and Environment.timeout` | [simpy-resource](ports/queue-simulation/simpy/) | MIT |
 
+### スケジュール・検証・リソースAPI
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 等間隔トリガーの次回実行時刻を計算 | [APScheduler 3.11.3](https://pypi.org/project/APScheduler/3.11.3/) | `apscheduler.triggers.interval.IntervalTrigger.get_next_fire_time` | [apscheduler-interval](ports/interval-scheduling/apscheduler/) | MIT |
+| 整数フィールドの規則でレコードを検証 | [Cerberus 1.3.8](https://pypi.org/project/Cerberus/1.3.8/) | `cerberus.Validator.validate` | [cerberus-integer-schema](ports/record-constraints/cerberus/) | ISC |
+| TOMLの基本文字列を引用形式に変換 | [tomlkit 0.15.3](https://pypi.org/project/tomlkit/0.15.3/) | `tomlkit.string and String.as_string` | [tomlkit-basic-string](ports/toml-string-formatting/tomlkit/) | MIT |
+| Google APIのリソース名を展開 | [google-api-core 2.44.0](https://pypi.org/project/google-api-core/2.44.0/) | `google.api_core.path_template.expand` | [google-resource-path](ports/cloud-resource-names/google-api-core/) | Apache-2.0 |
+| マルチパートのフォーム項目をシリアライズ | [requests-toolbelt 1.0.0](https://pypi.org/project/requests-toolbelt/1.0.0/) | `requests_toolbelt.multipart.encoder.MultipartEncoder.to_string` | [toolbelt-multipart](ports/multipart-form-encoding/requests-toolbelt/) | Apache-2.0 |
+
+### 通信プロトコル・バイナリ表現
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| HTTP/2の受信ウィンドウ更新量を計算 | [h2 4.4.1](https://pypi.org/project/h2/4.4.1/) | `h2.windows.WindowManager` | [h2-window-updates](ports/http2-flow-control/h2/) | MIT |
+| AMQPの配送確認データを符号化 | [pika 1.5.0](https://pypi.org/project/pika/1.5.0/) | `pika.spec.Basic.Ack.encode` | [pika-basic-ack](ports/amqp-delivery-acknowledgment/pika/) | BSD-3-Clause |
+| スカラー値と配列をMessagePackに符号化 | [msgpack 1.2.4](https://pypi.org/project/msgpack/1.2.4/) | `msgpack.packb` | [msgpack-pack](ports/messagepack-encoding/msgpack/) | Apache-2.0 |
+| 型付きAvroレコードをバイナリに符号化 | [avro 1.12.2](https://pypi.org/project/avro/1.12.2/) | `avro.io.DatumWriter.write` | [avro-record](ports/avro-binary-records/avro/) | Apache-2.0 |
+| 符号付き・符号なしの整数ビットフィールドを詰める | [bitstring 5.0.0](https://pypi.org/project/bitstring/5.0.0/) | `bitstring.pack` | [bitstring-pack](ports/bit-field-packing/bitstring/) | MIT |
+| バイト列をBase58Checkに符号化 | [base58 2.1.1](https://pypi.org/project/base58/2.1.1/) | `base58.b58encode_check` | [base58-check](ports/base58check-encoding/base58/) | MIT |
+
+### テキスト・木構造・言語評価
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| Unicode文字列をASCII表記に変換 | [Unidecode 1.4.0](https://pypi.org/project/Unidecode/1.4.0/) | `unidecode.unidecode` | [unidecode-ascii](ports/text-transliteration/unidecode/) | GPL-2.0-or-later |
+| 見出し行を持つASCII表を描画 | [terminaltables 3.1.10](https://pypi.org/project/terminaltables/3.1.10/) | `terminaltables.AsciiTable.table` | [terminaltables-ascii](ports/terminal-table-layout/terminaltables/) | MIT |
+| 木の根から各葉までの経路を列挙 | [treelib 1.8.0](https://pypi.org/project/treelib/1.8.0/) | `treelib.Tree.paths_to_leaves` | [treelib-leaf-paths](ports/hierarchy-paths/treelib/) | Apache-2.0 |
+| 翻訳候補を文単位のBLEUで評価 | [sacrebleu 2.6.0](https://pypi.org/project/sacrebleu/2.6.0/) | `sacrebleu.sentence_bleu` | [sacrebleu-sentence](ports/translation-evaluation/sacrebleu/) | Apache-2.0 |
+| BIO・IOBESラベル列からスパンを抽出 | [seqeval 1.2.2](https://pypi.org/project/seqeval/1.2.2/) | `seqeval.metrics.sequence_labeling.get_entities` | [seqeval-entities](ports/sequence-labeling/seqeval/) | MIT |
+| 発音記号列から韻と強勢パターンを取得 | [pronouncing 0.3.0](https://pypi.org/project/pronouncing/0.3.0/) | `pronouncing.rhyming_part and stresses` | [pronouncing-rhyme](ports/phonetic-rhymes/pronouncing/) | MIT |
+
+### 地理座標・系列・メディア処理
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 地理座標をジオハッシュに変換し範囲を求める | [geohash2 1.1](https://pypi.org/project/geohash2/1.1/) | `geohash2.encode and decode_exactly` | [geohash2-cell](ports/geographic-cell-encoding/geohash2/) | AGPL-3.0-or-later |
+| 地理座標の経路をポリラインに符号化 | [polyline 2.0.5](https://pypi.org/project/polyline/2.0.5/) | `polyline.encode` | [polyline-encode](ports/route-encoding/polyline/) | MIT |
+| 長さの異なる整数系列をパディング・切り詰めする | [keras 3.15.1](https://pypi.org/project/keras/3.15.1/) | `keras.utils.pad_sequences` | [keras-pad-sequences](ports/sequence-padding/keras/) | Apache-2.0 |
+| 正規化した浮動小数点画素を整数化 | [imageio 2.38.2](https://pypi.org/project/imageio/2.38.2/) | `imageio.core.util.image_as_uint` | [imageio-quantize](ports/image-quantization/imageio/) | BSD-2-Clause |
+| 和音に含まれる音程クラスを数える | [music21 10.5.2](https://pypi.org/project/music21/10.5.2/) | `music21.chord.Chord.intervalVector` | [music21-interval-vector](ports/chord-analysis/music21/) | BSD-3-Clause |
+
+### 数値解析・時系列
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 標本の自己相関を推定 | [emcee 3.1.6](https://pypi.org/project/emcee/3.1.6/) | `emcee.autocorr.function_1d` | [emcee-autocorrelation](ports/autocorrelation-estimation/emcee/) | MIT |
+| 1変数のカルマンモデルで観測値を更新 | [filterpy 2.0.0](https://pypi.org/project/filterpy/2.0.0/) | `filterpy.kalman.predict and update` | [filterpy-kalman](ports/kalman-filtering/filterpy/) | MIT |
+| 三角形のファジー所属度を計算 | [scikit-fuzzy 0.5.0](https://pypi.org/project/scikit-fuzzy/0.5.0/) | `skfuzzy.trimf` | [skfuzzy-triangle](ports/fuzzy-membership/scikit-fuzzy/) | BSD-3-Clause |
+| 動的時間伸縮法で時系列間の距離を計算 | [tslearn 0.10.0](https://pypi.org/project/tslearn/0.10.0/) | `tslearn.metrics.dtw` | [tslearn-dtw](ports/time-series-alignment/tslearn/) | BSD-2-Clause |
+| 面積で正規化したガウス型の線形状を計算 | [lmfit 1.3.4](https://pypi.org/project/lmfit/1.3.4/) | `lmfit.lineshapes.gaussian` | [lmfit-gaussian](ports/spectral-line-shapes/lmfit/) | BSD-3-Clause |
+
+### レコード・ワークフロー・Gitオブジェクト
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 文字列フィールドごとにレコードを分類 | [pydash 8.1.0](https://pypi.org/project/pydash/8.1.0/) | `pydash.group_by` | [pydash-group](ports/record-grouping/pydash/) | MIT |
+| ワークフローの日付をISO週の区間に変換 | [luigi 3.8.1](https://pypi.org/project/luigi/3.8.1/) | `luigi.date_interval.Week.from_date` | [luigi-iso-week](ports/workflow-date-intervals/luigi/) | Apache-2.0 |
+| Git blobのオブジェクトIDを計算 | [dulwich 1.2.22](https://pypi.org/project/dulwich/1.2.22/) | `dulwich.objects.Blob.from_string and Blob.id` | [dulwich-blob-id](ports/git-object-identifiers/dulwich/) | Apache-2.0 OR GPL-2.0-or-later |
+
 ### 試す
 
 Rust stable と Cargo を用意し、使いたいサーバーをひとつ選びます。各サーバーは既定でループバックにバインドします。待受先は環境変数 `BIND_ADDR` で設定できます。
@@ -1020,6 +1151,17 @@ python3.12 -m venv .venv-specialist
 .venv-specialist/bin/pip install -r tests/requirements-specialist.txt
 cargo build --workspace --locked
 .venv-specialist/bin/python tests/compare_specialist.py
+```
+
+### 計算・データ処理ライブラリの比較テスト
+
+スケジュール・直列化・言語処理・地理座標・数値計算などの30件をPython 3.12の原版と比較します。検証環境にはKerasのNumPyバックエンドが使用するJAXも含まれます。個別に実行するには `--port クレート名` を指定します。
+
+```sh
+python3.12 -m venv .venv-computing
+.venv-computing/bin/pip install -r tests/requirements-computing.txt
+cargo build --workspace --locked
+.venv-computing/bin/python tests/compare_computing.py
 ```
 
 ### 移植を追加する

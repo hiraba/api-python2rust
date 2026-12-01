@@ -1,0 +1,13 @@
+[package]
+name = "imageio-quantize"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-2-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Quantize normalized floating-point image samples"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

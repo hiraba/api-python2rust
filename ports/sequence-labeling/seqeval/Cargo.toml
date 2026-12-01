@@ -1,0 +1,13 @@
+[package]
+name = "seqeval-entities"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Extract labeled spans from BIO and IOBES sequences"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
