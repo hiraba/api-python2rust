@@ -1,0 +1,15 @@
+[package]
+name = "wheel-record-hash"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Compute a wheel RECORD digest and byte length"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64 = "0.22"
+sha2 = "0.10"

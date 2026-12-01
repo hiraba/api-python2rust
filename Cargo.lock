@@ -9,6 +9,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
+name = "affine-transform"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "aho-corasick"
 version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -93,10 +103,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "astropy-spherical"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "atomic-waker"
 version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
+
+[[package]]
+name = "attrs-boolean"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
 
 [[package]]
 name = "autocfg"
@@ -159,6 +189,16 @@ dependencies = [
 
 [[package]]
 name = "babel-lists"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "barcode-ean13"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -803,6 +843,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "frontmatter-json"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "fs-set-times"
 version = "0.20.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -815,6 +865,16 @@ dependencies = [
 
 [[package]]
 name = "fsspec-compression"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "ftfy-typography"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -915,6 +975,27 @@ dependencies = [
 
 [[package]]
 name = "glom-path"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "graphviz-dot-id"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "regex",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "gymnasium-multidiscrete"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -1152,6 +1233,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "inflect-ordinal"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "inflection-underscore"
 version = "0.1.0"
 dependencies = [
@@ -1240,6 +1331,16 @@ dependencies = [
 
 [[package]]
 name = "jinja-batch"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "jiwer-word-error"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -1346,6 +1447,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "kafka-key-hash"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "kombu-inflate"
 version = "0.1.0"
 dependencies = [
@@ -1413,6 +1524,16 @@ name = "log"
 version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+
+[[package]]
+name = "louvain-modularity"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
 
 [[package]]
 name = "lxml-qname"
@@ -1532,6 +1653,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
+name = "mercantile-quadkey"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mido-tick-timing"
 version = "0.1.0"
 dependencies = [
@@ -1604,6 +1735,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "mkdocs-relative-url"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "more-itertools-window"
 version = "0.1.0"
 dependencies = [
@@ -1658,6 +1799,16 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "mutagen-syncsafe"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "natsort-integers"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -1802,6 +1953,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "patsy-treatment"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "pep440_rs"
 version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1921,6 +2082,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
+name = "platformdirs-user-paths"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "plotly-colorscale"
 version = "0.1.0"
 dependencies = [
@@ -1954,6 +2125,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "pptx-length"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "precomputed-hash"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1970,6 +2151,16 @@ dependencies = [
 
 [[package]]
 name = "prometheus-histogram"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "prompt-toolkit-position"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -2028,6 +2219,16 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "regex",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "pymongo-objectid"
+version = "0.1.0"
+dependencies = [
+ "axum",
  "serde",
  "serde_json",
  "tokio",
@@ -2258,6 +2459,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "rouge-l-score"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "roxmltree"
 version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2320,6 +2531,16 @@ name = "ryu"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
+
+[[package]]
+name = "s3transfer-chunks"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
 
 [[package]]
 name = "scipy-distance"
@@ -2492,6 +2713,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "170fb83ab34de17dc69aa7c67482b22218ddb85da56546f9bd6b929e32a05930"
 dependencies = [
  "stable_deref_trait",
+]
+
+[[package]]
+name = "setuptools-packages"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -2786,6 +3017,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "termcolor-rgb"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "textdistance-edit"
 version = "0.1.0"
 dependencies = [
@@ -2826,6 +3067,16 @@ dependencies = [
 
 [[package]]
 name = "tifffile-transpose"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "tinydb-field-search"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -3184,6 +3435,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "wcwidth-codepoints"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "web_atoms"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3193,6 +3454,16 @@ dependencies = [
  "phf_codegen",
  "string_cache",
  "string_cache_codegen",
+]
+
+[[package]]
+name = "webcolors-css3"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -3223,6 +3494,28 @@ dependencies = [
  "axum",
  "form_urlencoded",
  "rusqlite",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "wheel-record-hash"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "base64",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+]
+
+[[package]]
+name = "whoosh-ngrams"
+version = "0.1.0"
+dependencies = [
+ "axum",
  "serde",
  "serde_json",
  "tokio",
@@ -3410,6 +3703,16 @@ checksum = "3f3fd376f71958b862e7afb20cfe5a22830e1963462f3a17f49d82a6c1d1f42d"
 dependencies = [
  "bitflags",
  "windows-sys 0.59.0",
+]
+
+[[package]]
+name = "wordcloud-frequencies"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]

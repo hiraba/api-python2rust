@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 130 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 160 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -250,9 +250,59 @@ Rust implementations of 14 Python HTTP API subsets and 130 Python library API su
 | Select an ordered range including duplicate values | [sortedcontainers 2.4.0](https://pypi.org/project/sortedcontainers/2.4.0/) | `sortedcontainers.SortedList.irange` | [sortedcontainers-irange](ports/sorted-ranges/sortedcontainers/) | Apache-2.0 |
 | Trace a tree path through its common ancestor | [anytree 2.13.0](https://pypi.org/project/anytree/2.13.0/) | `anytree.Walker.walk` | [anytree-walk](ports/tree-navigation/anytree/) | Apache-2.0 |
 
+### Development, packaging and terminal tools
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Convert configuration values to booleans | [attrs 26.1.0](https://pypi.org/project/attrs/26.1.0/) | `attrs.converters.to_bool` | [attrs-boolean](ports/configuration-values/attrs/) | MIT |
+| Resolve default Unix application directories | [platformdirs 4.14.9](https://pypi.org/project/platformdirs/4.14.9/) | `platformdirs.unix.Unix` | [platformdirs-user-paths](ports/application-directories/platformdirs/) | MIT |
+| Discover regular Python packages from a file listing | [setuptools 84.2.1](https://pypi.org/project/setuptools/84.2.1/) | `setuptools.find_packages` | [setuptools-packages](ports/package-discovery/setuptools/) | MIT |
+| Compute a wheel RECORD digest and byte length | [wheel 0.48.0](https://pypi.org/project/wheel/0.48.0/) | `wheel.wheelfile.WheelFile.writestr` | [wheel-record-hash](ports/wheel-metadata/wheel/) | MIT |
+| Resolve links between documentation pages | [mkdocs 1.6.1](https://pypi.org/project/mkdocs/1.6.1/) | `mkdocs.utils.get_relative_url` | [mkdocs-relative-url](ports/documentation-links/mkdocs/) | BSD-2-Clause |
+| Locate a text cursor by Unicode character offset | [prompt-toolkit 3.0.53](https://pypi.org/project/prompt-toolkit/3.0.53/) | `prompt_toolkit.document.Document.translate_index_to_position` | [prompt-toolkit-position](ports/editor-coordinates/prompt-toolkit/) | BSD-3-Clause |
+| Format terminal text with RGB colors | [termcolor 3.3.0](https://pypi.org/project/termcolor/3.3.0/) | `termcolor.colored` | [termcolor-rgb](ports/terminal-colors/termcolor/) | MIT |
+| Quote Graphviz DOT identifiers | [graphviz 0.21](https://pypi.org/project/graphviz/0.21/) | `graphviz.quoting.quote` | [graphviz-dot-id](ports/graph-labels/graphviz/) | MIT |
+
+### Document metadata, databases and messaging
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Read JSON front matter and document text | [python-frontmatter 1.3.0](https://pypi.org/project/python-frontmatter/1.3.0/) | `frontmatter.parse with JSONHandler` | [frontmatter-json](ports/document-metadata/python-frontmatter/) | MIT |
+| Find documents by a nested string field | [tinydb 4.9.0](https://pypi.org/project/tinydb/4.9.0/) | `tinydb.table.Table.search and Query` | [tinydb-field-search](ports/document-queries/tinydb/) | MIT |
+| Decode a MongoDB ObjectId | [pymongo 4.20.2](https://pypi.org/project/pymongo/4.20.2/) | `bson.ObjectId.generation_time and binary` | [pymongo-objectid](ports/database-identifiers/pymongo/) | Apache-2.0 |
+| Hash Kafka message keys for partitioning | [kafka-python 3.0.13](https://pypi.org/project/kafka-python/3.0.13/) | `kafka.partitioner.default.murmur2` | [kafka-key-hash](ports/message-partitioning/kafka-python/) | Apache-2.0 |
+| Size multipart upload chunks | [s3transfer 0.19.3](https://pypi.org/project/s3transfer/0.19.3/) | `s3transfer.utils.ChunksizeAdjuster.adjust_chunksize` | [s3transfer-chunks](ports/multipart-uploads/s3transfer/) | Apache-2.0 |
+
+### Text, colors and publishing
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Tokenize search text into character n-grams | [Whoosh 2.7.4](https://pypi.org/project/Whoosh/2.7.4/) | `whoosh.analysis.NgramTokenizer` | [whoosh-ngrams](ports/search-tokenization/whoosh/) | BSD-2-Clause |
+| Normalize curly quotes and line breaks | [ftfy 6.3.1](https://pypi.org/project/ftfy/6.3.1/) | `ftfy.fixes.uncurl_quotes and fix_line_breaks` | [ftfy-typography](ports/unicode-cleanup/ftfy/) | Apache-2.0 |
+| Format integer English ordinals | [inflect 7.6.0](https://pypi.org/project/inflect/7.6.0/) | `inflect.engine.ordinal` | [inflect-ordinal](ports/english-ordinals/inflect/) | MIT |
+| Count word frequencies with canonical capitalization | [wordcloud 1.9.6](https://pypi.org/project/wordcloud/1.9.6/) | `wordcloud.tokenization.process_tokens` | [wordcloud-frequencies](ports/word-frequencies/wordcloud/) | MIT |
+| Measure terminal cell widths per Unicode scalar | [wcwidth 0.9.5](https://pypi.org/project/wcwidth/0.9.5/) | `wcwidth.wcwidth` | [wcwidth-codepoints](ports/terminal-cell-width/wcwidth/) | MIT |
+| Look up named CSS3 colors | [webcolors 25.10.0](https://pypi.org/project/webcolors/25.10.0/) | `webcolors.name_to_hex and hex_to_rgb` | [webcolors-css3](ports/css-color-names/webcolors/) | BSD-3-Clause |
+| Calculate the EAN-13 check digit | [python-barcode 0.16.1](https://pypi.org/project/python-barcode/0.16.1/) | `barcode.EAN13.get_fullcode` | [barcode-ean13](ports/retail-barcodes/python-barcode/) | MIT |
+| Convert PowerPoint shape and font measurements | [python-pptx 1.0.2](https://pypi.org/project/python-pptx/1.0.2/) | `pptx.util.Emu` | [pptx-length](ports/presentation-units/python-pptx/) | MIT |
+| Sort filenames by embedded integer values | [natsort 8.4.0](https://pypi.org/project/natsort/8.4.0/) | `natsort.natsorted` | [natsort-integers](ports/natural-sorting/natsort/) | MIT |
+
+### Coordinates, statistics and evaluation
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Encode map tile coordinates as a quadkey | [mercantile 1.2.1](https://pypi.org/project/mercantile/1.2.1/) | `mercantile.quadkey` | [mercantile-quadkey](ports/map-tile-keys/mercantile/) | BSD-3-Clause |
+| Transform points with a two-dimensional affine matrix | [affine 3.0.1](https://pypi.org/project/affine/3.0.1/) | `affine.Affine.__matmul__` | [affine-transform](ports/affine-coordinates/affine/) | BSD-3-Clause |
+| Convert Cartesian coordinates to spherical coordinates | [astropy 8.0.3](https://pypi.org/project/astropy/8.0.3/) | `astropy.coordinates.cartesian_to_spherical` | [astropy-spherical](ports/astronomical-coordinates/astropy/) | BSD-3-Clause |
+| Build treatment contrast matrices | [patsy 1.0.3](https://pypi.org/project/patsy/1.0.3/) | `patsy.contrasts.Treatment.code_without_intercept` | [patsy-treatment](ports/statistical-contrasts/patsy/) | BSD-2-Clause |
+| Encode MultiDiscrete actions as one-hot vectors | [gymnasium 1.4.0](https://pypi.org/project/gymnasium/1.4.0/) | `gymnasium.spaces.utils.flatten` | [gymnasium-multidiscrete](ports/reinforcement-learning-spaces/gymnasium/) | MIT |
+| Score summaries with ROUGE-L | [rouge-score 0.1.2](https://pypi.org/project/rouge-score/0.1.2/) | `rouge_score.rouge_scorer.RougeScorer.score` | [rouge-l-score](ports/summary-evaluation/rouge-score/) | Apache-2.0 |
+| Calculate word error rate | [jiwer 4.0.0](https://pypi.org/project/jiwer/4.0.0/) | `jiwer.wer` | [jiwer-word-error](ports/speech-evaluation/jiwer/) | Apache-2.0 |
+| Measure graph partition modularity | [python-louvain 0.16](https://pypi.org/project/python-louvain/0.16/) | `community.modularity` | [louvain-modularity](ports/community-analysis/python-louvain/) | BSD-3-Clause |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 144 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 174 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -383,6 +433,17 @@ cargo build --workspace --locked
 .venv-interop/bin/python tests/compare_interop.py
 ```
 
+### Domain library comparisons
+
+Compare the 30 developer tool, document, text and scientific computing ports with Python 3.12. Use `--port CRATE` to select a single endpoint.
+
+```sh
+python3.12 -m venv .venv-domain
+.venv-domain/bin/pip install -r tests/requirements-domain.txt
+cargo build --workspace --locked
+.venv-domain/bin/python tests/compare_domain.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -391,7 +452,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 130件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 160件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -635,6 +696,56 @@ Python製OSSのHTTP API 14件とライブラリAPI 130件を用途別にRustへ�
 | 重複を保持した整列済みの範囲抽出 | [sortedcontainers 2.4.0](https://pypi.org/project/sortedcontainers/2.4.0/) | `sortedcontainers.SortedList.irange` | [sortedcontainers-irange](ports/sorted-ranges/sortedcontainers/) | Apache-2.0 |
 | 共通祖先を経由する木の経路を取得 | [anytree 2.13.0](https://pypi.org/project/anytree/2.13.0/) | `anytree.Walker.walk` | [anytree-walk](ports/tree-navigation/anytree/) | Apache-2.0 |
 
+### 開発・パッケージング・端末
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 設定値を真偽値に変換 | [attrs 26.1.0](https://pypi.org/project/attrs/26.1.0/) | `attrs.converters.to_bool` | [attrs-boolean](ports/configuration-values/attrs/) | MIT |
+| Unixのアプリ用ディレクトリを解決 | [platformdirs 4.14.9](https://pypi.org/project/platformdirs/4.14.9/) | `platformdirs.unix.Unix` | [platformdirs-user-paths](ports/application-directories/platformdirs/) | MIT |
+| ファイル一覧からPythonパッケージを検出 | [setuptools 84.2.1](https://pypi.org/project/setuptools/84.2.1/) | `setuptools.find_packages` | [setuptools-packages](ports/package-discovery/setuptools/) | MIT |
+| wheelのRECORD用ハッシュとバイト数を計算 | [wheel 0.48.0](https://pypi.org/project/wheel/0.48.0/) | `wheel.wheelfile.WheelFile.writestr` | [wheel-record-hash](ports/wheel-metadata/wheel/) | MIT |
+| 文書ページ間の相対リンクを計算 | [mkdocs 1.6.1](https://pypi.org/project/mkdocs/1.6.1/) | `mkdocs.utils.get_relative_url` | [mkdocs-relative-url](ports/documentation-links/mkdocs/) | BSD-2-Clause |
+| Unicode文字位置からカーソルの行と列を求める | [prompt-toolkit 3.0.53](https://pypi.org/project/prompt-toolkit/3.0.53/) | `prompt_toolkit.document.Document.translate_index_to_position` | [prompt-toolkit-position](ports/editor-coordinates/prompt-toolkit/) | BSD-3-Clause |
+| RGB色を付けた端末文字列を生成 | [termcolor 3.3.0](https://pypi.org/project/termcolor/3.3.0/) | `termcolor.colored` | [termcolor-rgb](ports/terminal-colors/termcolor/) | MIT |
+| GraphvizのDOT識別子を引用処理する | [graphviz 0.21](https://pypi.org/project/graphviz/0.21/) | `graphviz.quoting.quote` | [graphviz-dot-id](ports/graph-labels/graphviz/) | MIT |
+
+### 文書メタデータ・データベース・メッセージング
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| JSONフロントマターと本文を読み取る | [python-frontmatter 1.3.0](https://pypi.org/project/python-frontmatter/1.3.0/) | `frontmatter.parse with JSONHandler` | [frontmatter-json](ports/document-metadata/python-frontmatter/) | MIT |
+| 入れ子の文字列フィールドで文書を検索 | [tinydb 4.9.0](https://pypi.org/project/tinydb/4.9.0/) | `tinydb.table.Table.search and Query` | [tinydb-field-search](ports/document-queries/tinydb/) | MIT |
+| MongoDBのObjectIdをデコード | [pymongo 4.20.2](https://pypi.org/project/pymongo/4.20.2/) | `bson.ObjectId.generation_time and binary` | [pymongo-objectid](ports/database-identifiers/pymongo/) | Apache-2.0 |
+| Kafkaのパーティション選択用にキーをハッシュ | [kafka-python 3.0.13](https://pypi.org/project/kafka-python/3.0.13/) | `kafka.partitioner.default.murmur2` | [kafka-key-hash](ports/message-partitioning/kafka-python/) | Apache-2.0 |
+| マルチパートアップロードのチャンクサイズを決める | [s3transfer 0.19.3](https://pypi.org/project/s3transfer/0.19.3/) | `s3transfer.utils.ChunksizeAdjuster.adjust_chunksize` | [s3transfer-chunks](ports/multipart-uploads/s3transfer/) | Apache-2.0 |
+
+### テキスト・色・出版
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 検索用の文字n-gramを生成 | [Whoosh 2.7.4](https://pypi.org/project/Whoosh/2.7.4/) | `whoosh.analysis.NgramTokenizer` | [whoosh-ngrams](ports/search-tokenization/whoosh/) | BSD-2-Clause |
+| 曲線引用符と改行コードを正規化 | [ftfy 6.3.1](https://pypi.org/project/ftfy/6.3.1/) | `ftfy.fixes.uncurl_quotes and fix_line_breaks` | [ftfy-typography](ports/unicode-cleanup/ftfy/) | Apache-2.0 |
+| 整数を英語の序数に変換 | [inflect 7.6.0](https://pypi.org/project/inflect/7.6.0/) | `inflect.engine.ordinal` | [inflect-ordinal](ports/english-ordinals/inflect/) | MIT |
+| 代表的な大文字小文字表記で単語を集計 | [wordcloud 1.9.6](https://pypi.org/project/wordcloud/1.9.6/) | `wordcloud.tokenization.process_tokens` | [wordcloud-frequencies](ports/word-frequencies/wordcloud/) | MIT |
+| Unicode文字ごとの端末表示幅を求める | [wcwidth 0.9.5](https://pypi.org/project/wcwidth/0.9.5/) | `wcwidth.wcwidth` | [wcwidth-codepoints](ports/terminal-cell-width/wcwidth/) | MIT |
+| CSS3の色名をRGB値に変換 | [webcolors 25.10.0](https://pypi.org/project/webcolors/25.10.0/) | `webcolors.name_to_hex and hex_to_rgb` | [webcolors-css3](ports/css-color-names/webcolors/) | BSD-3-Clause |
+| EAN-13のチェックディジットを計算 | [python-barcode 0.16.1](https://pypi.org/project/python-barcode/0.16.1/) | `barcode.EAN13.get_fullcode` | [barcode-ean13](ports/retail-barcodes/python-barcode/) | MIT |
+| PowerPointの図形寸法とフォント単位を変換 | [python-pptx 1.0.2](https://pypi.org/project/python-pptx/1.0.2/) | `pptx.util.Emu` | [pptx-length](ports/presentation-units/python-pptx/) | MIT |
+| ファイル名を埋め込み整数の値で自然順に整列 | [natsort 8.4.0](https://pypi.org/project/natsort/8.4.0/) | `natsort.natsorted` | [natsort-integers](ports/natural-sorting/natsort/) | MIT |
+
+### 座標・統計・評価
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 地図タイル座標をクアッドキーに変換 | [mercantile 1.2.1](https://pypi.org/project/mercantile/1.2.1/) | `mercantile.quadkey` | [mercantile-quadkey](ports/map-tile-keys/mercantile/) | BSD-3-Clause |
+| 2次元アフィン行列で座標を変換 | [affine 3.0.1](https://pypi.org/project/affine/3.0.1/) | `affine.Affine.__matmul__` | [affine-transform](ports/affine-coordinates/affine/) | BSD-3-Clause |
+| 直交座標を球面座標に変換 | [astropy 8.0.3](https://pypi.org/project/astropy/8.0.3/) | `astropy.coordinates.cartesian_to_spherical` | [astropy-spherical](ports/astronomical-coordinates/astropy/) | BSD-3-Clause |
+| 処置対比の行列を生成 | [patsy 1.0.3](https://pypi.org/project/patsy/1.0.3/) | `patsy.contrasts.Treatment.code_without_intercept` | [patsy-treatment](ports/statistical-contrasts/patsy/) | BSD-2-Clause |
+| MultiDiscreteの行動をone-hotベクトルに変換 | [gymnasium 1.4.0](https://pypi.org/project/gymnasium/1.4.0/) | `gymnasium.spaces.utils.flatten` | [gymnasium-multidiscrete](ports/reinforcement-learning-spaces/gymnasium/) | MIT |
+| 要約をROUGE-Lで評価 | [rouge-score 0.1.2](https://pypi.org/project/rouge-score/0.1.2/) | `rouge_score.rouge_scorer.RougeScorer.score` | [rouge-l-score](ports/summary-evaluation/rouge-score/) | Apache-2.0 |
+| 音声認識の単語誤り率を計算 | [jiwer 4.0.0](https://pypi.org/project/jiwer/4.0.0/) | `jiwer.wer` | [jiwer-word-error](ports/speech-evaluation/jiwer/) | Apache-2.0 |
+| グラフの分割に対するモジュラリティを計算 | [python-louvain 0.16](https://pypi.org/project/python-louvain/0.16/) | `community.modularity` | [louvain-modularity](ports/community-analysis/python-louvain/) | BSD-3-Clause |
+
 ### 試す
 
 Rust stable と Cargo を用意し、使いたいサーバーをひとつ選びます。各サーバーは既定でループバックにバインドします。待受先は環境変数 `BIND_ADDR` で設定できます。
@@ -766,6 +877,17 @@ python3.12 -m venv .venv-interop
 .venv-interop/bin/pip install -r tests/requirements-interop.txt
 cargo build --workspace --locked
 .venv-interop/bin/python tests/compare_interop.py
+```
+
+### 分野別ライブラリの比較テスト
+
+開発ツール・文書処理・テキスト・科学計算などの30件をPython 3.12の原版と比較します。個別に実行するには `--port クレート名` を指定します。
+
+```sh
+python3.12 -m venv .venv-domain
+.venv-domain/bin/pip install -r tests/requirements-domain.txt
+cargo build --workspace --locked
+.venv-domain/bin/python tests/compare_domain.py
 ```
 
 ### 移植を追加する

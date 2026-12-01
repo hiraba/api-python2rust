@@ -1,0 +1,13 @@
+[package]
+name = "patsy-treatment"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-2-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Build treatment contrast matrices"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

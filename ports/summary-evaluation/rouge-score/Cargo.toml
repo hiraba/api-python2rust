@@ -1,0 +1,13 @@
+[package]
+name = "rouge-l-score"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Score summaries with ROUGE-L"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
