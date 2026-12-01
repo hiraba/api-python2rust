@@ -86,6 +86,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "apispec-operation-document"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "apscheduler-interval"
 version = "0.1.0"
 dependencies = [
@@ -124,6 +134,16 @@ dependencies = [
 
 [[package]]
 name = "astropy-spherical"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "asttokens-source-positions"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -268,6 +288,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "base45-encode"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "base58-check"
 version = "0.1.0"
 dependencies = [
@@ -352,6 +382,16 @@ name = "bitflags"
 version = "2.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+
+[[package]]
+name = "bitmath-unit-conversion"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
 
 [[package]]
 name = "bitstring-pack"
@@ -488,6 +528,17 @@ name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+
+[[package]]
+name = "business-calendar-business-offset"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "chrono",
+ "serde",
+ "serde_json",
+ "tokio",
+]
 
 [[package]]
 name = "bytemuck"
@@ -719,7 +770,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "configobj-template-values"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "construct-prefixed-strings"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "control-transfer-response"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -804,6 +875,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "csscompressor-compact-lengths"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "cssparser"
 version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -828,6 +909,16 @@ dependencies = [
 
 [[package]]
 name = "cssselect-selector-xpath"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "cssutils-color-channels"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -863,6 +954,16 @@ dependencies = [
  "axum",
  "base64",
  "rusqlite",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "datasketch-minhash-similarity"
+version = "0.1.0"
+dependencies = [
+ "axum",
  "serde",
  "serde_json",
  "tokio",
@@ -942,6 +1043,16 @@ dependencies = [
 
 [[package]]
 name = "dictdiffer-map-operations"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "dicttoxml-record-xml"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -1045,6 +1156,16 @@ dependencies = [
 
 [[package]]
 name = "docx-run-content"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "dominate-html-element"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -1277,7 +1398,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "flashtext-keyword-spans"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "flask-config"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "flask-cors-origin-match"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -1336,6 +1477,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 dependencies = [
  "percent-encoding",
+]
+
+[[package]]
+name = "fpdf2-points"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -1541,6 +1692,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "gunicorn-bind-address"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "gymnasium-multidiscrete"
 version = "0.1.0"
 dependencies = [
@@ -1633,6 +1794,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "haversine-great-circle"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "healthchecks-list"
 version = "0.1.0"
 dependencies = [
@@ -1641,6 +1812,16 @@ dependencies = [
  "serde",
  "serde_json",
  "subtle",
+ "tokio",
+]
+
+[[package]]
+name = "heapdict-priority-drain"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
  "tokio",
 ]
 
@@ -2089,6 +2270,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "intervaltree-overlap-query"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "io-extras"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2175,10 +2366,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "jaconv-katakana"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "jax-log-softmax"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "jedi-module-names"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "regex",
  "serde",
  "serde_json",
  "tokio",
@@ -2296,6 +2508,16 @@ checksum = "a5a3cc660ba5d72bce0b3bb295bf20847ccbb40fd423f3f05b61273672e561fe"
 dependencies = [
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "jsonref-local-alias"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -2499,6 +2721,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "m3u8-media-segments"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "mac"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2609,6 +2841,16 @@ name = "maybe-owned"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4facc753ae494aeb6e3c22f839b158aebd4f9270f55cd3c79906c45476c47ab4"
+
+[[package]]
+name = "mccabe-graph-complexity"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
 
 [[package]]
 name = "md-5"
@@ -2893,6 +3135,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "netaddr-merge-cidrs"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "networkx-components"
 version = "0.1.0"
 dependencies = [
@@ -2947,10 +3199,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "numpy-financial-net-present-value"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "odfpy-paragraph-text"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "olefile-filetime"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "chrono",
  "serde",
  "serde_json",
  "tokio",
@@ -3057,6 +3330,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "parso-source-lines"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "pathspec-ignore"
 version = "0.1.0"
 dependencies = [
@@ -3079,6 +3362,26 @@ dependencies = [
 
 [[package]]
 name = "patsy-treatment"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "pdfminer-six-page-transform"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "pdfplumber-box-overlap"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -3207,6 +3510,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "phonenumbers-e164"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "piexif-user-comment"
 version = "0.1.0"
 dependencies = [
@@ -3332,6 +3645,16 @@ dependencies = [
 
 [[package]]
 name = "polyline-encode"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "portion-interval-union"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -3479,7 +3802,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
 
 [[package]]
+name = "py-moneyed-minor-units"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "pyasn1-der-oid"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "pycodestyle-indent-widths"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -3529,6 +3872,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "pydot-directed-graph"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "pydub-silence"
 version = "0.1.0"
 dependencies = [
@@ -3544,6 +3897,26 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "regex",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "pygtrie-longest-prefix"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "pylatexenc-greek-symbols"
+version = "0.1.0"
+dependencies = [
+ "axum",
  "serde",
  "serde_json",
  "tokio",
@@ -3620,6 +3993,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "pyphen-pattern-hyphens"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "pypinyin-tone-marks"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "pypiserver-index"
 version = "0.1.0"
 dependencies = [
@@ -3630,6 +4023,17 @@ dependencies = [
  "sha2",
  "tokio",
  "tokio-util",
+]
+
+[[package]]
+name = "pypng-gray-pixels"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "png",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -3683,7 +4087,58 @@ dependencies = [
 ]
 
 [[package]]
+name = "python-box-dotted-value"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "python-can-fd-lengths"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "python-constraint-distinct-assignments"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "python-engineio-binary-packet"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "base64",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "python-multipart-header-options"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "python-osc-int-message"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -3835,6 +4290,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "rarfile-dos-timestamp"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "rasterio-bounds-window"
 version = "0.1.0"
 dependencies = [
@@ -3925,6 +4390,16 @@ dependencies = [
 
 [[package]]
 name = "rich-filesize"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "roman-numerals"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -4042,6 +4517,17 @@ name = "sacrebleu-sentence"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "sacremoses-remove-controls"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "regex",
  "serde",
  "serde_json",
  "tokio",
@@ -4312,6 +4798,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
 
 [[package]]
+name = "simple-pid-controller-outputs"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "simpy-resource"
 version = "0.1.0"
 dependencies = [
@@ -4387,6 +4883,16 @@ checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "sortedcollections-value-order"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -4492,6 +4998,16 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "regex",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "srt-subtitle-file"
+version = "0.1.0"
+dependencies = [
+ "axum",
  "serde",
  "serde_json",
  "tokio",
@@ -4886,6 +5402,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "toml-scalar-table"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "toml_datetime"
 version = "0.7.5+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5049,6 +5575,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "transforms3d-euler-quaternion"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "transitions-state-trace"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "treelib-leaf-paths"
 version = "0.1.0"
 dependencies = [
@@ -5136,6 +5682,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "unicode-segmentation"
+version = "1.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f6ccf251212114b54433ec949fd6a7841275f9ada20dddd2f29e9ceea4501493"
+
+[[package]]
 name = "unicode-width"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5149,6 +5701,17 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "uniseg-graphemes"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+ "unicode-segmentation",
 ]
 
 [[package]]
@@ -5226,6 +5789,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "uvicorn-request-target"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "vcpkg"
 version = "0.2.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5263,6 +5836,17 @@ name = "w3lib-query-cleaner"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "waitress-http-date"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "chrono",
  "serde",
  "serde_json",
  "tokio",
@@ -5349,6 +5933,16 @@ dependencies = [
  "phf_codegen",
  "string_cache",
  "string_cache_codegen",
+]
+
+[[package]]
+name = "webargs-delimited-ints"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -5642,6 +6236,26 @@ dependencies = [
 
 [[package]]
 name = "wordcloud-frequencies"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "wordfreq-zipf-frequency"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "wordninja-segment-words"
 version = "0.1.0"
 dependencies = [
  "axum",

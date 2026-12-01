@@ -1,0 +1,13 @@
+[package]
+name = "portion-interval-union"
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-3.0-or-later"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Union half-open intervals"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

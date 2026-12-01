@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 340 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 400 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -595,9 +595,99 @@ Rust implementations of 14 Python HTTP API subsets and 340 Python library API su
 | Read plain WebVTT cues | [webvtt-py 0.8.0](https://pypi.org/project/webvtt-py/0.8.0/) | `webvtt.from_string` | [webvtt-py-cue-text](ports/geospatial-and-media/webvtt-py/) | MIT |
 | Convert geodetic coordinates to Earth-centered coordinates | [pymap3d 3.2.0](https://pypi.org/project/pymap3d/3.2.0/) | `pymap3d.geodetic2ecef` | [pymap3d-ecef-position](ports/geospatial-and-media/pymap3d/) | BSD-2-Clause |
 
+### Python source and configuration
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Map character offsets to source positions | [asttokens 3.0.2](https://pypi.org/project/asttokens/3.0.2/) | `asttokens.LineNumbers.offset_to_line` | [asttokens-source-positions](ports/source-and-configuration/asttokens/) | Apache-2.0 |
+| Split Python source into physical lines | [parso 0.8.7](https://pypi.org/project/parso/0.8.7/) | `parso.utils.split_lines` | [parso-source-lines](ports/source-and-configuration/parso/) | MIT |
+| Locate top-level Python definitions | [jedi 0.20.1](https://pypi.org/project/jedi/0.20.1/) | `jedi.Script.get_names` | [jedi-module-names](ports/source-and-configuration/jedi/) | MIT |
+| Measure control-flow graph complexity | [mccabe 0.7.0](https://pypi.org/project/mccabe/0.7.0/) | `mccabe.PathGraph.complexity` | [mccabe-graph-complexity](ports/source-and-configuration/mccabe/) | MIT |
+| Measure leading indentation | [pycodestyle 2.15.0](https://pypi.org/project/pycodestyle/2.15.0/) | `pycodestyle.expand_indent` | [pycodestyle-indent-widths](ports/source-and-configuration/pycodestyle/) | MIT |
+| Look up nested dictionary values | [python-box 8.0.1](https://pypi.org/project/python-box/8.0.1/) | `box.Box.__getitem__` | [python-box-dotted-value](ports/source-and-configuration/python-box/) | MIT |
+| Serialize an ordered TOML table | [toml 0.10.2](https://pypi.org/project/toml/0.10.2/) | `toml.dumps` | [toml-scalar-table](ports/source-and-configuration/toml/) | MIT |
+| Resolve configuration templates | [configobj 5.0.9](https://pypi.org/project/configobj/5.0.9/) | `configobj.ConfigObj (template interpolation)` | [configobj-template-values](ports/source-and-configuration/configobj/) | BSD-3-Clause |
+| Serialize a flat XML record | [dicttoxml 1.7.16](https://pypi.org/project/dicttoxml/1.7.16/) | `dicttoxml.dicttoxml` | [dicttoxml-record-xml](ports/source-and-configuration/dicttoxml/) | GPL-2.0-only |
+| Resolve local JSON aliases | [jsonref 1.1.0](https://pypi.org/project/jsonref/1.1.0/) | `jsonref.replace_refs` | [jsonref-local-alias](ports/source-and-configuration/jsonref/) | MIT |
+
+### Web application utilities
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Format HTTP dates | [waitress 3.0.2](https://pypi.org/project/waitress/3.0.2/) | `waitress.utilities.build_http_date` | [waitress-http-date](ports/web-application-utilities/waitress/) | ZPL-2.1 |
+| Parse Gunicorn TCP bind addresses | [gunicorn 27.0.1](https://pypi.org/project/gunicorn/27.0.1/) | `gunicorn.util.parse_address` | [gunicorn-bind-address](ports/web-application-utilities/gunicorn/) | MIT |
+| Render an ASGI request target for access logs | [uvicorn 0.55.0](https://pypi.org/project/uvicorn/0.55.0/) | `uvicorn.protocols.utils.get_path_with_query_string` | [uvicorn-request-target](ports/web-application-utilities/uvicorn/) | BSD-3-Clause |
+| Parse a delimited list of integers | [webargs 8.7.1](https://pypi.org/project/webargs/8.7.1/) | `webargs.fields.DelimitedList.deserialize` | [webargs-delimited-ints](ports/web-application-utilities/webargs/) | MIT |
+| Build an OpenAPI operation document | [apispec 6.10.1](https://pypi.org/project/apispec/6.10.1/) | `apispec.APISpec.path / to_dict` | [apispec-operation-document](ports/web-application-utilities/apispec/) | MIT |
+| Match an explicit CORS origin | [flask-cors 6.0.5](https://pypi.org/project/flask-cors/6.0.5/) | `flask_cors.core.get_cors_origins` | [flask-cors-origin-match](ports/web-application-utilities/flask-cors/) | MIT |
+| Render an HTML element | [dominate 3.1.0](https://pypi.org/project/dominate/3.1.0/) | `dominate.tags` | [dominate-html-element](ports/web-application-utilities/dominate/) | LGPL-3.0-or-later |
+| Read CSS color channels | [cssutils 2.15.0](https://pypi.org/project/cssutils/2.15.0/) | `cssutils.css.ColorValue` | [cssutils-color-channels](ports/web-application-utilities/cssutils/) | LGPL-3.0-or-later |
+| Minify CSS length declarations | [csscompressor 0.9.5](https://pypi.org/project/csscompressor/0.9.5/) | `csscompressor.compress` | [csscompressor-compact-lengths](ports/web-application-utilities/csscompressor/) | BSD-3-Clause |
+| Encode a binary Engine.IO message | [python-engineio 4.15.1](https://pypi.org/project/python-engineio/4.15.1/) | `engineio.packet.Packet.encode` | [python-engineio-binary-packet](ports/web-application-utilities/python-engineio/) | MIT |
+
+### Files and interchange formats
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Decode grayscale PNG scanlines | [pypng 0.20220715.0](https://pypi.org/project/pypng/0.20220715.0/) | `png.Reader.read` | [pypng-gray-pixels](ports/files-and-exchange/pypng/) | MIT |
+| Convert OLE FILETIME timestamps | [olefile 0.47](https://pypi.org/project/olefile/0.47/) | `olefile.olefile.filetime2datetime` | [olefile-filetime](ports/files-and-exchange/olefile/) | BSD-2-Clause |
+| Decode DOS archive timestamps | [rarfile 4.5](https://pypi.org/project/rarfile/4.5/) | `rarfile.parse_dos_time` | [rarfile-dos-timestamp](ports/files-and-exchange/rarfile/) | ISC |
+| Transform a PDF point | [pdfminer.six 20260107](https://pypi.org/project/pdfminer.six/20260107/) | `pdfminer.utils.apply_matrix_pt` | [pdfminer-six-page-transform](ports/files-and-exchange/pdfminer.six/) | MIT |
+| Intersect PDF bounding boxes | [pdfplumber 0.11.11](https://pypi.org/project/pdfplumber/0.11.11/) | `pdfplumber.utils.geometry.get_bbox_overlap` | [pdfplumber-box-overlap](ports/files-and-exchange/pdfplumber/) | MIT |
+| Convert PDF layout lengths to points | [fpdf2 2.9.0](https://pypi.org/project/fpdf2/2.9.0/) | `fpdf.util.get_scale_factor` | [fpdf2-points](ports/files-and-exchange/fpdf2/) | LGPL-3.0-only |
+| Encode integer OSC messages | [python-osc 1.10.3](https://pypi.org/project/python-osc/1.10.3/) | `pythonosc.osc_message_builder.OscMessageBuilder` | [python-osc-int-message](ports/files-and-exchange/python-osc/) | Unlicense |
+| Read an HLS media segment list | [m3u8 6.0.0](https://pypi.org/project/m3u8/6.0.0/) | `m3u8.loads` | [m3u8-media-segments](ports/files-and-exchange/m3u8/) | MIT |
+| Compose SRT subtitle files | [srt 3.5.3](https://pypi.org/project/srt/3.5.3/) | `srt.compose` | [srt-subtitle-file](ports/files-and-exchange/srt/) | MIT |
+| Map CAN FD payload sizes to data length codes | [python-can 4.6.1](https://pypi.org/project/python-can/4.6.1/) | `can.util.len2dlc / dlc2len` | [python-can-fd-lengths](ports/files-and-exchange/python-can/) | LGPL-3.0-only |
+
+### Collections and identifiers
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Union half-open intervals | [portion 2.6.3](https://pypi.org/project/portion/2.6.3/) | `portion.closedopen / Interval.__or__` | [portion-interval-union](ports/collections-and-identifiers/portion/) | LGPL-3.0-or-later |
+| Query labelled half-open intervals | [intervaltree 3.2.1](https://pypi.org/project/intervaltree/3.2.1/) | `intervaltree.IntervalTree.overlap` | [intervaltree-overlap-query](ports/collections-and-identifiers/intervaltree/) | Apache-2.0 |
+| Order dictionary entries by value | [sortedcollections 2.1.0](https://pypi.org/project/sortedcollections/2.1.0/) | `sortedcollections.ValueSortedDict` | [sortedcollections-value-order](ports/collections-and-identifiers/sortedcollections/) | Apache-2.0 |
+| Drain an updatable priority queue | [heapdict 1.0.1](https://pypi.org/project/heapdict/1.0.1/) | `heapdict.heapdict.popitem` | [heapdict-priority-drain](ports/collections-and-identifiers/heapdict/) | BSD-3-Clause |
+| Compare two MinHash signatures | [datasketch 2.0.0](https://pypi.org/project/datasketch/2.0.0/) | `datasketch.MinHash.jaccard` | [datasketch-minhash-similarity](ports/collections-and-identifiers/datasketch/) | MIT |
+| Convert digital storage quantities | [bitmath 2.1.1](https://pypi.org/project/bitmath/2.1.1/) | `bitmath.Bitmath conversion methods` | [bitmath-unit-conversion](ports/collections-and-identifiers/bitmath/) | MIT |
+| Merge IPv4 networks | [netaddr 1.3.0](https://pypi.org/project/netaddr/1.3.0/) | `netaddr.cidr_merge` | [netaddr-merge-cidrs](ports/collections-and-identifiers/netaddr/) | BSD-3-Clause |
+| Format structured phone numbers as E.164 | [phonenumbers 9.0.44](https://pypi.org/project/phonenumbers/9.0.44/) | `phonenumbers.format_number` | [phonenumbers-e164](ports/collections-and-identifiers/phonenumbers/) | Apache-2.0 |
+| Write Roman numerals | [roman 5.2](https://pypi.org/project/roman/5.2/) | `roman.toRoman` | [roman-numerals](ports/collections-and-identifiers/roman/) | ZPL-2.1 |
+| Encode bytes in Base45 | [base45 0.4.4](https://pypi.org/project/base45/0.4.4/) | `base45.b45encode` | [base45-encode](ports/collections-and-identifiers/base45/) | BSD-2-Clause |
+
+### Language processing
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Convert word-frequency scales | [wordfreq 3.1.1](https://pypi.org/project/wordfreq/3.1.1/) | `wordfreq.zipf_to_freq / freq_to_zipf` | [wordfreq-zipf-frequency](ports/language-processing/wordfreq/) | Apache-2.0 |
+| Segment joined English words | [wordninja 2.0.0](https://pypi.org/project/wordninja/2.0.0/) | `wordninja.LanguageModel.split` | [wordninja-segment-words](ports/language-processing/wordninja/) | MIT |
+| Find the longest matching character prefix | [pygtrie 2.6.2](https://pypi.org/project/pygtrie/2.6.2/) | `pygtrie.CharTrie.longest_prefix` | [pygtrie-longest-prefix](ports/language-processing/pygtrie/) | Apache-2.0 |
+| Extract keyword spans | [flashtext 2.7](https://pypi.org/project/flashtext/2.7/) | `flashtext.KeywordProcessor.extract_keywords` | [flashtext-keyword-spans](ports/language-processing/flashtext/) | MIT |
+| Convert hiragana to katakana | [jaconv 0.5.0](https://pypi.org/project/jaconv/0.5.0/) | `jaconv.hira2kata` | [jaconv-katakana](ports/language-processing/jaconv/) | MIT |
+| Place Mandarin tone diacritics | [pypinyin 0.55.0](https://pypi.org/project/pypinyin/0.55.0/) | `pypinyin.contrib.tone_convert.tone3_to_tone` | [pypinyin-tone-marks](ports/language-processing/pypinyin/) | MIT |
+| Convert Greek letter macros to Unicode | [pylatexenc 2.11](https://pypi.org/project/pylatexenc/2.11/) | `pylatexenc.latex2text.LatexNodes2Text` | [pylatexenc-greek-symbols](ports/language-processing/pylatexenc/) | MIT |
+| Split text into grapheme clusters | [uniseg 0.10.1](https://pypi.org/project/uniseg/0.10.1/) | `uniseg.graphemecluster.grapheme_clusters` | [uniseg-graphemes](ports/language-processing/uniseg/) | MIT |
+| Find hyphenation positions using supplied patterns | [pyphen 0.19.0](https://pypi.org/project/pyphen/0.19.0/) | `pyphen.Pyphen.positions` | [pyphen-pattern-hyphens](ports/language-processing/pyphen/) | GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1 |
+| Remove Unicode category C characters | [sacremoses 0.2.0](https://pypi.org/project/sacremoses/0.2.0/) | `sacremoses.MosesPunctNormalizer.remove_control_chars` | [sacremoses-remove-controls](ports/language-processing/sacremoses/) | MIT |
+
+### Finance and engineering
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Discount a cash-flow series | [numpy-financial 1.0.0](https://pypi.org/project/numpy-financial/1.0.0/) | `numpy_financial.npv` | [numpy-financial-net-present-value](ports/finance-and-engineering/numpy-financial/) | BSD-3-Clause |
+| Convert decimal money to minor units | [py-moneyed 3.0](https://pypi.org/project/py-moneyed/3.0/) | `moneyed.Money.get_amount_in_sub_unit` | [py-moneyed-minor-units](ports/finance-and-engineering/py-moneyed/) | BSD-3-Clause |
+| Add business days to a date | [business-calendar 0.2.1](https://pypi.org/project/business-calendar/0.2.1/) | `business_calendar.Calendar.addbusdays` | [business-calendar-business-offset](ports/finance-and-engineering/business-calendar/) | MIT |
+| Measure great-circle distance | [haversine 2.9.0](https://pypi.org/project/haversine/2.9.0/) | `haversine.haversine` | [haversine-great-circle](ports/finance-and-engineering/haversine/) | MIT |
+| Convert static XYZ Euler angles to a quaternion | [transforms3d 0.4.2](https://pypi.org/project/transforms3d/0.4.2/) | `transforms3d.euler.euler2quat` | [transforms3d-euler-quaternion](ports/finance-and-engineering/transforms3d/) | BSD-2-Clause |
+| Simulate a PID controller | [simple-pid 2.0.1](https://pypi.org/project/simple-pid/2.0.1/) | `simple_pid.PID` | [simple-pid-controller-outputs](ports/finance-and-engineering/simple-pid/) | MIT |
+| Run a named finite-state machine | [transitions 0.9.3](https://pypi.org/project/transitions/0.9.3/) | `transitions.Machine` | [transitions-state-trace](ports/finance-and-engineering/transitions/) | MIT |
+| Serialize directed graphs to DOT | [pydot 4.0.1](https://pypi.org/project/pydot/4.0.1/) | `pydot.Dot.to_string` | [pydot-directed-graph](ports/finance-and-engineering/pydot/) | MIT |
+| Enumerate all-different assignments | [python-constraint 1.4.0](https://pypi.org/project/python-constraint/1.4.0/) | `constraint.AllDifferentConstraint` | [python-constraint-distinct-assignments](ports/finance-and-engineering/python-constraint/) | BSD-2-Clause |
+| Evaluate a SISO transfer function | [control 0.10.2](https://pypi.org/project/control/0.10.2/) | `control.evalfr` | [control-transfer-response](ports/finance-and-engineering/control/) | BSD-3-Clause |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 354 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 414 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -783,6 +873,17 @@ cargo build --workspace --locked
 .venv-standards/bin/python tests/compare_standards.py
 ```
 
+### Practical library comparisons
+
+Compare the 60 source, web, file, collection, language and engineering ports with Python 3.12. Use `--port CRATE` to select a single endpoint.
+
+```sh
+python3.12 -m venv .venv-practical
+.venv-practical/bin/pip install -r tests/requirements-practical.txt
+cargo build --workspace --locked
+.venv-practical/bin/python tests/compare_practical.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -791,7 +892,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 340件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 400件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -1380,6 +1481,96 @@ Python製OSSのHTTP API 14件とライブラリAPI 340件を用途別にRustへ�
 | WebVTT字幕キューを読む | [webvtt-py 0.8.0](https://pypi.org/project/webvtt-py/0.8.0/) | `webvtt.from_string` | [webvtt-py-cue-text](ports/geospatial-and-media/webvtt-py/) | MIT |
 | 測地座標を地球中心直交座標へ変換 | [pymap3d 3.2.0](https://pypi.org/project/pymap3d/3.2.0/) | `pymap3d.geodetic2ecef` | [pymap3d-ecef-position](ports/geospatial-and-media/pymap3d/) | BSD-2-Clause |
 
+### Pythonソースと設定
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 文字オフセットを行・列に変換 | [asttokens 3.0.2](https://pypi.org/project/asttokens/3.0.2/) | `asttokens.LineNumbers.offset_to_line` | [asttokens-source-positions](ports/source-and-configuration/asttokens/) | Apache-2.0 |
+| Pythonソースを物理行に分割 | [parso 0.8.7](https://pypi.org/project/parso/0.8.7/) | `parso.utils.split_lines` | [parso-source-lines](ports/source-and-configuration/parso/) | MIT |
+| Pythonのトップレベル定義を抽出 | [jedi 0.20.1](https://pypi.org/project/jedi/0.20.1/) | `jedi.Script.get_names` | [jedi-module-names](ports/source-and-configuration/jedi/) | MIT |
+| 制御フローグラフの複雑度を計算 | [mccabe 0.7.0](https://pypi.org/project/mccabe/0.7.0/) | `mccabe.PathGraph.complexity` | [mccabe-graph-complexity](ports/source-and-configuration/mccabe/) | MIT |
+| 行頭インデント幅を測る | [pycodestyle 2.15.0](https://pypi.org/project/pycodestyle/2.15.0/) | `pycodestyle.expand_indent` | [pycodestyle-indent-widths](ports/source-and-configuration/pycodestyle/) | MIT |
+| ドット区切りで辞書を検索 | [python-box 8.0.1](https://pypi.org/project/python-box/8.0.1/) | `box.Box.__getitem__` | [python-box-dotted-value](ports/source-and-configuration/python-box/) | MIT |
+| 順序付きTOMLテーブルを書き出す | [toml 0.10.2](https://pypi.org/project/toml/0.10.2/) | `toml.dumps` | [toml-scalar-table](ports/source-and-configuration/toml/) | MIT |
+| 設定値の変数参照を展開 | [configobj 5.0.9](https://pypi.org/project/configobj/5.0.9/) | `configobj.ConfigObj (template interpolation)` | [configobj-template-values](ports/source-and-configuration/configobj/) | BSD-3-Clause |
+| フラットなXMLレコードを生成 | [dicttoxml 1.7.16](https://pypi.org/project/dicttoxml/1.7.16/) | `dicttoxml.dicttoxml` | [dicttoxml-record-xml](ports/source-and-configuration/dicttoxml/) | GPL-2.0-only |
+| ローカルJSON参照を解決 | [jsonref 1.1.0](https://pypi.org/project/jsonref/1.1.0/) | `jsonref.replace_refs` | [jsonref-local-alias](ports/source-and-configuration/jsonref/) | MIT |
+
+### Webアプリケーションの補助処理
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| HTTP日時を生成 | [waitress 3.0.2](https://pypi.org/project/waitress/3.0.2/) | `waitress.utilities.build_http_date` | [waitress-http-date](ports/web-application-utilities/waitress/) | ZPL-2.1 |
+| GunicornのTCP待受アドレスを解析 | [gunicorn 27.0.1](https://pypi.org/project/gunicorn/27.0.1/) | `gunicorn.util.parse_address` | [gunicorn-bind-address](ports/web-application-utilities/gunicorn/) | MIT |
+| ASGIのアクセスログ用ターゲットを生成 | [uvicorn 0.55.0](https://pypi.org/project/uvicorn/0.55.0/) | `uvicorn.protocols.utils.get_path_with_query_string` | [uvicorn-request-target](ports/web-application-utilities/uvicorn/) | BSD-3-Clause |
+| 区切り文字付き整数列を解析 | [webargs 8.7.1](https://pypi.org/project/webargs/8.7.1/) | `webargs.fields.DelimitedList.deserialize` | [webargs-delimited-ints](ports/web-application-utilities/webargs/) | MIT |
+| OpenAPIの操作定義を生成 | [apispec 6.10.1](https://pypi.org/project/apispec/6.10.1/) | `apispec.APISpec.path / to_dict` | [apispec-operation-document](ports/web-application-utilities/apispec/) | MIT |
+| CORSの許可オリジンを照合 | [flask-cors 6.0.5](https://pypi.org/project/flask-cors/6.0.5/) | `flask_cors.core.get_cors_origins` | [flask-cors-origin-match](ports/web-application-utilities/flask-cors/) | MIT |
+| HTML要素を生成 | [dominate 3.1.0](https://pypi.org/project/dominate/3.1.0/) | `dominate.tags` | [dominate-html-element](ports/web-application-utilities/dominate/) | LGPL-3.0-or-later |
+| CSS色のチャンネルを取得 | [cssutils 2.15.0](https://pypi.org/project/cssutils/2.15.0/) | `cssutils.css.ColorValue` | [cssutils-color-channels](ports/web-application-utilities/cssutils/) | LGPL-3.0-or-later |
+| CSSの長さ指定を圧縮 | [csscompressor 0.9.5](https://pypi.org/project/csscompressor/0.9.5/) | `csscompressor.compress` | [csscompressor-compact-lengths](ports/web-application-utilities/csscompressor/) | BSD-3-Clause |
+| Engine.IOのバイナリメッセージを符号化 | [python-engineio 4.15.1](https://pypi.org/project/python-engineio/4.15.1/) | `engineio.packet.Packet.encode` | [python-engineio-binary-packet](ports/web-application-utilities/python-engineio/) | MIT |
+
+### ファイルとデータ交換形式
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| グレースケールPNGを画素行に復号 | [pypng 0.20220715.0](https://pypi.org/project/pypng/0.20220715.0/) | `png.Reader.read` | [pypng-gray-pixels](ports/files-and-exchange/pypng/) | MIT |
+| OLEのFILETIMEを日時に変換 | [olefile 0.47](https://pypi.org/project/olefile/0.47/) | `olefile.olefile.filetime2datetime` | [olefile-filetime](ports/files-and-exchange/olefile/) | BSD-2-Clause |
+| DOSアーカイブ時刻を復号 | [rarfile 4.5](https://pypi.org/project/rarfile/4.5/) | `rarfile.parse_dos_time` | [rarfile-dos-timestamp](ports/files-and-exchange/rarfile/) | ISC |
+| PDFの点を座標変換 | [pdfminer.six 20260107](https://pypi.org/project/pdfminer.six/20260107/) | `pdfminer.utils.apply_matrix_pt` | [pdfminer-six-page-transform](ports/files-and-exchange/pdfminer.six/) | MIT |
+| PDFの境界ボックスの交差を求める | [pdfplumber 0.11.11](https://pypi.org/project/pdfplumber/0.11.11/) | `pdfplumber.utils.geometry.get_bbox_overlap` | [pdfplumber-box-overlap](ports/files-and-exchange/pdfplumber/) | MIT |
+| PDFレイアウトの長さをポイントへ換算 | [fpdf2 2.9.0](https://pypi.org/project/fpdf2/2.9.0/) | `fpdf.util.get_scale_factor` | [fpdf2-points](ports/files-and-exchange/fpdf2/) | LGPL-3.0-only |
+| 整数のOSCメッセージを符号化 | [python-osc 1.10.3](https://pypi.org/project/python-osc/1.10.3/) | `pythonosc.osc_message_builder.OscMessageBuilder` | [python-osc-int-message](ports/files-and-exchange/python-osc/) | Unlicense |
+| HLSメディアセグメントを抽出 | [m3u8 6.0.0](https://pypi.org/project/m3u8/6.0.0/) | `m3u8.loads` | [m3u8-media-segments](ports/files-and-exchange/m3u8/) | MIT |
+| SRT字幕ファイルを生成 | [srt 3.5.3](https://pypi.org/project/srt/3.5.3/) | `srt.compose` | [srt-subtitle-file](ports/files-and-exchange/srt/) | MIT |
+| CAN FDの長さコードを計算 | [python-can 4.6.1](https://pypi.org/project/python-can/4.6.1/) | `can.util.len2dlc / dlc2len` | [python-can-fd-lengths](ports/files-and-exchange/python-can/) | LGPL-3.0-only |
+
+### コレクションと識別子
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 半開区間の和集合を計算 | [portion 2.6.3](https://pypi.org/project/portion/2.6.3/) | `portion.closedopen / Interval.__or__` | [portion-interval-union](ports/collections-and-identifiers/portion/) | LGPL-3.0-or-later |
+| ラベル付き半開区間を検索 | [intervaltree 3.2.1](https://pypi.org/project/intervaltree/3.2.1/) | `intervaltree.IntervalTree.overlap` | [intervaltree-overlap-query](ports/collections-and-identifiers/intervaltree/) | Apache-2.0 |
+| 辞書の項目を値で並べる | [sortedcollections 2.1.0](https://pypi.org/project/sortedcollections/2.1.0/) | `sortedcollections.ValueSortedDict` | [sortedcollections-value-order](ports/collections-and-identifiers/sortedcollections/) | Apache-2.0 |
+| 更新可能な優先度キューを取り出す | [heapdict 1.0.1](https://pypi.org/project/heapdict/1.0.1/) | `heapdict.heapdict.popitem` | [heapdict-priority-drain](ports/collections-and-identifiers/heapdict/) | BSD-3-Clause |
+| MinHash署名の類似度を計算 | [datasketch 2.0.0](https://pypi.org/project/datasketch/2.0.0/) | `datasketch.MinHash.jaccard` | [datasketch-minhash-similarity](ports/collections-and-identifiers/datasketch/) | MIT |
+| データ容量の単位を換算 | [bitmath 2.1.1](https://pypi.org/project/bitmath/2.1.1/) | `bitmath.Bitmath conversion methods` | [bitmath-unit-conversion](ports/collections-and-identifiers/bitmath/) | MIT |
+| IPv4ネットワークを集約 | [netaddr 1.3.0](https://pypi.org/project/netaddr/1.3.0/) | `netaddr.cidr_merge` | [netaddr-merge-cidrs](ports/collections-and-identifiers/netaddr/) | BSD-3-Clause |
+| 構造化した電話番号をE.164表記に変換 | [phonenumbers 9.0.44](https://pypi.org/project/phonenumbers/9.0.44/) | `phonenumbers.format_number` | [phonenumbers-e164](ports/collections-and-identifiers/phonenumbers/) | Apache-2.0 |
+| ローマ数字を生成 | [roman 5.2](https://pypi.org/project/roman/5.2/) | `roman.toRoman` | [roman-numerals](ports/collections-and-identifiers/roman/) | ZPL-2.1 |
+| バイト列をBase45に符号化 | [base45 0.4.4](https://pypi.org/project/base45/0.4.4/) | `base45.b45encode` | [base45-encode](ports/collections-and-identifiers/base45/) | BSD-2-Clause |
+
+### 自然言語と文字処理
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 単語頻度の尺度を変換 | [wordfreq 3.1.1](https://pypi.org/project/wordfreq/3.1.1/) | `wordfreq.zipf_to_freq / freq_to_zipf` | [wordfreq-zipf-frequency](ports/language-processing/wordfreq/) | Apache-2.0 |
+| 連結した英単語を分割 | [wordninja 2.0.0](https://pypi.org/project/wordninja/2.0.0/) | `wordninja.LanguageModel.split` | [wordninja-segment-words](ports/language-processing/wordninja/) | MIT |
+| 最長一致する接頭辞を検索 | [pygtrie 2.6.2](https://pypi.org/project/pygtrie/2.6.2/) | `pygtrie.CharTrie.longest_prefix` | [pygtrie-longest-prefix](ports/language-processing/pygtrie/) | Apache-2.0 |
+| キーワードと一致位置を抽出 | [flashtext 2.7](https://pypi.org/project/flashtext/2.7/) | `flashtext.KeywordProcessor.extract_keywords` | [flashtext-keyword-spans](ports/language-processing/flashtext/) | MIT |
+| ひらがなをカタカナに変換 | [jaconv 0.5.0](https://pypi.org/project/jaconv/0.5.0/) | `jaconv.hira2kata` | [jaconv-katakana](ports/language-processing/jaconv/) | MIT |
+| 拼音の声調数字を声調記号に変換 | [pypinyin 0.55.0](https://pypi.org/project/pypinyin/0.55.0/) | `pypinyin.contrib.tone_convert.tone3_to_tone` | [pypinyin-tone-marks](ports/language-processing/pypinyin/) | MIT |
+| LaTeXのギリシャ文字マクロをUnicodeに変換 | [pylatexenc 2.11](https://pypi.org/project/pylatexenc/2.11/) | `pylatexenc.latex2text.LatexNodes2Text` | [pylatexenc-greek-symbols](ports/language-processing/pylatexenc/) | MIT |
+| 書記素クラスタに分割 | [uniseg 0.10.1](https://pypi.org/project/uniseg/0.10.1/) | `uniseg.graphemecluster.grapheme_clusters` | [uniseg-graphemes](ports/language-processing/uniseg/) | MIT |
+| パターンからハイフネーション位置を求める | [pyphen 0.19.0](https://pypi.org/project/pyphen/0.19.0/) | `pyphen.Pyphen.positions` | [pyphen-pattern-hyphens](ports/language-processing/pyphen/) | GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1 |
+| UnicodeのカテゴリC文字を除去 | [sacremoses 0.2.0](https://pypi.org/project/sacremoses/0.2.0/) | `sacremoses.MosesPunctNormalizer.remove_control_chars` | [sacremoses-remove-controls](ports/language-processing/sacremoses/) | MIT |
+
+### 金融・工学計算
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| キャッシュフローの正味現在価値を計算 | [numpy-financial 1.0.0](https://pypi.org/project/numpy-financial/1.0.0/) | `numpy_financial.npv` | [numpy-financial-net-present-value](ports/finance-and-engineering/numpy-financial/) | BSD-3-Clause |
+| 金額を通貨の最小単位に変換 | [py-moneyed 3.0](https://pypi.org/project/py-moneyed/3.0/) | `moneyed.Money.get_amount_in_sub_unit` | [py-moneyed-minor-units](ports/finance-and-engineering/py-moneyed/) | BSD-3-Clause |
+| 日付に営業日を加算 | [business-calendar 0.2.1](https://pypi.org/project/business-calendar/0.2.1/) | `business_calendar.Calendar.addbusdays` | [business-calendar-business-offset](ports/finance-and-engineering/business-calendar/) | MIT |
+| 大円距離を計算 | [haversine 2.9.0](https://pypi.org/project/haversine/2.9.0/) | `haversine.haversine` | [haversine-great-circle](ports/finance-and-engineering/haversine/) | MIT |
+| XYZ固定軸オイラー角をクォータニオンに変換 | [transforms3d 0.4.2](https://pypi.org/project/transforms3d/0.4.2/) | `transforms3d.euler.euler2quat` | [transforms3d-euler-quaternion](ports/finance-and-engineering/transforms3d/) | BSD-2-Clause |
+| PID制御の応答を計算 | [simple-pid 2.0.1](https://pypi.org/project/simple-pid/2.0.1/) | `simple_pid.PID` | [simple-pid-controller-outputs](ports/finance-and-engineering/simple-pid/) | MIT |
+| 有限状態機械の遷移を再生 | [transitions 0.9.3](https://pypi.org/project/transitions/0.9.3/) | `transitions.Machine` | [transitions-state-trace](ports/finance-and-engineering/transitions/) | MIT |
+| 有向グラフをDOT形式に変換 | [pydot 4.0.1](https://pypi.org/project/pydot/4.0.1/) | `pydot.Dot.to_string` | [pydot-directed-graph](ports/finance-and-engineering/pydot/) | MIT |
+| 全変数が異なる整数割り当てを列挙 | [python-constraint 1.4.0](https://pypi.org/project/python-constraint/1.4.0/) | `constraint.AllDifferentConstraint` | [python-constraint-distinct-assignments](ports/finance-and-engineering/python-constraint/) | BSD-2-Clause |
+| 伝達関数の複素応答を評価 | [control 0.10.2](https://pypi.org/project/control/0.10.2/) | `control.evalfr` | [control-transfer-response](ports/finance-and-engineering/control/) | BSD-3-Clause |
+
 ### 試す
 
 Rust stable と Cargo を用意し、使いたいサーバーをひとつ選びます。各サーバーは既定でループバックにバインドします。待受先は環境変数 `BIND_ADDR` で設定できます。
@@ -1566,6 +1757,17 @@ python3.12 -m venv .venv-standards
 .venv-standards/bin/pip install -r tests/requirements-standards.txt
 cargo build --workspace --locked
 .venv-standards/bin/python tests/compare_standards.py
+```
+
+### 実務ライブラリの比較テスト
+
+ソース・Web・ファイル・コレクション・自然言語・工学計算の60件をPython 3.12の原版と比較します。個別に実行するには `--port クレート名` を指定します。
+
+```sh
+python3.12 -m venv .venv-practical
+.venv-practical/bin/pip install -r tests/requirements-practical.txt
+cargo build --workspace --locked
+.venv-practical/bin/python tests/compare_practical.py
 ```
 
 ### 移植を追加する

@@ -1,0 +1,13 @@
+[package]
+name = "python-can-fd-lengths"
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-3.0-only"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Map CAN FD payload sizes to data length codes"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

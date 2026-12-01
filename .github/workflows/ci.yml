@@ -206,3 +206,25 @@ jobs:
       - run: python -m pip install -r tests/requirements-standards.txt
       - run: cargo build --workspace --locked
       - run: python tests/compare_standards.py
+
+  practical-compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tests/requirements-practical.txt
+      - run: python -m pip install -r tests/requirements-practical.txt
+      - name: Build and test documented Rust examples for the 60 practical ports
+        shell: python
+        run: |
+          import subprocess
+          import sys
+          sys.path.insert(0, "tests")
+          from compare_practical import cases
+          packages = [flag for name, _, _ in cases() for flag in ("-p", name)]
+          subprocess.run(["cargo", "build", "--locked", *packages], check=True)
+          subprocess.run(["cargo", "test", "--doc", "--locked", *packages], check=True)
+      - run: python tests/compare_practical.py

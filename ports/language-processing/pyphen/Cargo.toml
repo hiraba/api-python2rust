@@ -1,0 +1,13 @@
+[package]
+name = "pyphen-pattern-hyphens"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Find hyphenation positions using supplied patterns"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
