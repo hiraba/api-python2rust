@@ -1,0 +1,13 @@
+[package]
+name = "ruptures-l2-cost"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-2-Clause"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Compute a segment's squared-error cost"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

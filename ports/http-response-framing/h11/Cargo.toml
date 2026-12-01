@@ -1,0 +1,13 @@
+[package]
+name = "h11-chunked-response"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Encode a chunked HTTP/1.1 response"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

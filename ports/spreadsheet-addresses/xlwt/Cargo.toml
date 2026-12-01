@@ -1,0 +1,13 @@
+[package]
+name = "xlwt-cell-address"
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-2.1-or-later"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Format an Excel A1 cell address"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

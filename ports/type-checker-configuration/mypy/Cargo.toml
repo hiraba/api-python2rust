@@ -1,0 +1,13 @@
+[package]
+name = "mypy-file-directives"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/hiraba/api-python2rust"
+description = "Extract file-level mypy directives with line numbers"
+
+[dependencies]
+axum.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

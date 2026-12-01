@@ -4,7 +4,7 @@
 
 ## English
 
-Rust implementations of 14 Python HTTP API subsets and 220 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
+Rust implementations of 14 Python HTTP API subsets and 280 Python library API subsets. Every port runs independently. The library ports expose their functions in Rust and include a local HTTP adapter for trying them from a terminal.
 
 ### Available ports
 
@@ -415,9 +415,99 @@ Rust implementations of 14 Python HTTP API subsets and 220 Python library API su
 | Resolve a workflow date to its ISO week interval | [luigi 3.8.1](https://pypi.org/project/luigi/3.8.1/) | `luigi.date_interval.Week.from_date` | [luigi-iso-week](ports/workflow-date-intervals/luigi/) | Apache-2.0 |
 | Compute the Git identifier of a blob | [dulwich 1.2.22](https://pypi.org/project/dulwich/1.2.22/) | `dulwich.objects.Blob.from_string and Blob.id` | [dulwich-blob-id](ports/git-object-identifiers/dulwich/) | Apache-2.0 OR GPL-2.0-or-later |
 
+### Developer tools and structured data
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Parse Python interpreter selectors | [virtualenv 20.30.0](https://pypi.org/project/virtualenv/20.30.0/) | `virtualenv.discovery.py_spec.PythonSpec.from_string_spec` | [virtualenv-interpreter-spec](ports/interpreter-discovery/virtualenv/) | MIT |
+| Split a Python entry point into its components | [importlib-metadata 10.2.0](https://pypi.org/project/importlib-metadata/10.2.0/) | `importlib_metadata.EntryPoint.module, attr and extras` | [entrypoint-components](ports/plugin-entry-points/importlib-metadata/) | Apache-2.0 |
+| Bump semantic versions | [semver 3.2.0](https://pypi.org/project/semver/3.2.0/) | `semver.Version.bump_major, bump_minor and bump_patch` | [semver-bump](ports/version-increments/semver/) | BSD-3-Clause |
+| Extract file-level mypy directives with line numbers | [mypy 2.4.1](https://pypi.org/project/mypy/2.4.1/) | `mypy.util.get_mypy_comments` | [mypy-file-directives](ports/type-checker-configuration/mypy/) | MIT |
+| Parse per-file lint exclusions | [flake8 7.5.0](https://pypi.org/project/flake8/7.5.0/) | `flake8.utils.parse_files_to_codes_mapping` | [flake8-file-codes](ports/lint-configuration/flake8/) | MIT |
+| Read sectioned INI configuration | [iniconfig 2.3.1](https://pypi.org/project/iniconfig/2.3.1/) | `iniconfig.IniConfig` | [iniconfig-sections](ports/ini-configuration/iniconfig/) | MIT |
+| Compute changes between string maps | [dictdiffer 0.10.0](https://pypi.org/project/dictdiffer/0.10.0/) | `dictdiffer.diff` | [dictdiffer-map-operations](ports/mapping-deltas/dictdiffer/) | MIT |
+| Find JSON values by a segment pattern | [dpath 2.2.0](https://pypi.org/project/dpath/2.2.0/) | `dpath.search` | [dpath-search](ports/document-path-matching/dpath/) | MIT |
+| Clamp numerical settings to optional bounds | [voluptuous 0.16.0](https://pypi.org/project/voluptuous/0.16.0/) | `voluptuous.Clamp` | [voluptuous-clamp](ports/schema-coercion/voluptuous/) | BSD-3-Clause |
+| Structure pairs as typed integer tuples | [cattrs 26.2.1](https://pypi.org/project/cattrs/26.2.1/) | `cattrs.structure` | [cattrs-typed-pairs](ports/typed-data-conversion/cattrs/) | MIT |
+
+### Networking, events and caching
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Encode a chunked HTTP/1.1 response | [h11 0.16.0](https://pypi.org/project/h11/0.16.0/) | `h11.Connection.send` | [h11-chunked-response](ports/http-response-framing/h11/) | MIT |
+| Split HTTP URLs into transport components | [httpcore 1.0.9](https://pypi.org/project/httpcore/1.0.9/) | `httpcore.URL` | [httpcore-url-parts](ports/http-targets/httpcore/) | BSD-3-Clause |
+| Resolve a single HTTP byte range | [WebOb 1.8.11](https://pypi.org/project/WebOb/1.8.11/) | `webob.byterange.Range.content_range` | [webob-content-range](ports/http-content-ranges/webob/) | MIT |
+| Parse textual rate limits and their durations | [limits 5.8.0](https://pypi.org/project/limits/5.8.0/) | `limits.util.parse_many` | [limits-rate-spec](ports/rate-limit-configuration/limits/) | MIT |
+| Generate capped exponential retry intervals | [backoff 2.2.1](https://pypi.org/project/backoff/2.2.1/) | `backoff.expo` | [backoff-exponential](ports/retry-intervals/backoff/) | MIT |
+| Select subscribers for a named sender | [blinker 1.9.0](https://pypi.org/project/blinker/1.9.0/) | `blinker.Signal.receivers_for` | [blinker-subscribers](ports/signal-dispatch/blinker/) | MIT |
+| Calculate an AWS Glacier SHA-256 tree hash | [botocore 1.44.16](https://pypi.org/project/botocore/1.44.16/) | `botocore.utils.calculate_tree_hash` | [botocore-tree-hash](ports/multipart-integrity/botocore/) | Apache-2.0 |
+| Replay bounded deque operations | [diskcache 5.6.3](https://pypi.org/project/diskcache/5.6.3/) | `diskcache.Deque` | [diskcache-deque](ports/bounded-queues/diskcache/) | Apache-2.0 |
+| Encode absolute DNS names without compression | [dnspython 2.9.2](https://pypi.org/project/dnspython/2.9.2/) | `dns.name.from_text and Name.to_wire` | [dns-wire-name](ports/dns-name-encoding/dnspython/) | ISC |
+| Resolve WHATWG encoding labels | [webencodings 0.6.1](https://pypi.org/project/webencodings/0.6.1/) | `webencodings.lookup` | [webencodings-label](ports/encoding-labels/webencodings/) | BSD-3-Clause |
+
+### File formats and binary codecs
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Convert an Excel serial date to a timestamp | [xlrd 2.0.2](https://pypi.org/project/xlrd/2.0.2/) | `xlrd.xldate.xldate_as_datetime` | [xlrd-serial-date](ports/spreadsheet-dates/xlrd/) | BSD-3-Clause |
+| Format an Excel A1 cell address | [xlwt 1.3.0](https://pypi.org/project/xlwt/1.3.0/) | `xlwt.Utils.rowcol_to_cell` | [xlwt-cell-address](ports/spreadsheet-addresses/xlwt/) | LGPL-2.1-or-later |
+| Extract plain text from OpenDocument paragraph runs | [odfpy 1.4.1](https://pypi.org/project/odfpy/1.4.1/) | `odf.teletype.extractText` | [odfpy-paragraph-text](ports/document-text/odfpy/) | GPL-2.0-or-later |
+| Encode canonical CBOR bytes | [cbor2 5.9.0](https://pypi.org/project/cbor2/5.9.0/) | `cbor2.dumps` | [cbor2-canonical-bytes](ports/binary-serialization/cbor2/) | MIT |
+| Encode sorted bencode dictionaries | [bencodepy 0.9.5](https://pypi.org/project/bencodepy/0.9.5/) | `bencodepy.encode` | [bencodepy-encode](ports/binary-serialization/bencodepy/) | GPL-2.0-only |
+| Encode a length-prefixed UTF-8 string array | [construct 2.10.70](https://pypi.org/project/construct/2.10.70/) | `construct.PrefixedArray` | [construct-prefixed-strings](ports/binary-layout/construct/) | MIT |
+| Encode an ASN.1 object identifier in DER | [pyasn1 0.6.5](https://pypi.org/project/pyasn1/0.6.5/) | `pyasn1.codec.der.encoder.encode` | [pyasn1-der-oid](ports/asn1-encoding/pyasn1/) | BSD-2-Clause |
+| Compute CRC-16 and CRC-32 checksums | [crccheck 1.3.1](https://pypi.org/project/crccheck/1.3.1/) | `crccheck.crc` | [crccheck-checksum](ports/checksums/crccheck/) | MIT |
+| Read dimensions from PNG and GIF headers | [imagesize 2.0.1](https://pypi.org/project/imagesize/2.0.1/) | `imagesize.get` | [imagesize-header-dimensions](ports/image-metadata/imagesize/) | MIT |
+| Encode an EXIF UserComment payload | [piexif 1.1.3](https://pypi.org/project/piexif/1.1.3/) | `piexif.helper.UserComment.dump` | [piexif-user-comment](ports/image-metadata/piexif/) | MIT |
+
+### Documentation and language processing
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Parse Google-style parameter documentation | [docstring-parser 0.18.0](https://pypi.org/project/docstring-parser/0.18.0/) | `docstring_parser.parse` | [docstring-google-args](ports/documentation/docstring-parser/) | MIT |
+| Render escaped and raw Mustache variables | [pystache 0.6.8](https://pypi.org/project/pystache/0.6.8/) | `pystache.render` | [pystache-interpolate](ports/template-rendering/pystache/) | MIT |
+| Build ASCII word slugs | [python-slugify 9.2.0](https://pypi.org/project/python-slugify/9.2.0/) | `slugify.slugify` | [slugify-ascii-words](ports/text-normalization/python-slugify/) | MIT |
+| Apply title casing to lowercase English words | [titlecase 2.4.1](https://pypi.org/project/titlecase/2.4.1/) | `titlecase.titlecase` | [titlecase-words](ports/text-normalization/titlecase/) | MIT |
+| Look up an ISO 3166 country name | [pycountry 26.2.16](https://pypi.org/project/pycountry/26.2.16/) | `pycountry.countries.get` | [pycountry-country-name](ports/country-codes/pycountry/) | LGPL-2.1-only |
+| Look up an emoji's English shortcode | [emoji 2.16.0](https://pypi.org/project/emoji/2.16.0/) | `emoji.demojize` | [emoji-english-name](ports/unicode-emoji/emoji/) | BSD-3-Clause AND Unicode-3.0 |
+| Measure insertion and deletion distance | [rapidfuzz 3.14.6](https://pypi.org/project/rapidfuzz/3.14.6/) | `rapidfuzz.distance.Indel.distance` | [rapidfuzz-indel-distance](ports/string-distance/rapidfuzz/) | MIT |
+| Standardize language, script and region tags | [langcodes 3.5.1](https://pypi.org/project/langcodes/3.5.1/) | `langcodes.standardize_tag` | [langcodes-standard-tag](ports/language-tags/langcodes/) | MIT AND Unicode-3.0 |
+| Extract Markdown ATX heading levels | [mistletoe 1.6.0](https://pypi.org/project/mistletoe/1.6.0/) | `mistletoe.Document` | [mistletoe-heading-levels](ports/markdown-structure/mistletoe/) | MIT |
+| Format subtitle timestamps for SubRip | [pysubs2 1.9.1](https://pypi.org/project/pysubs2/1.9.1/) | `pysubs2.formats.subrip.SubripFormat.ms_to_timestamp` | [pysubs2-srt-time](ports/subtitle-timing/pysubs2/) | MIT |
+
+### Optimization, statistics and machine learning
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Compute stable log-softmax scores | [jax 0.12.1](https://pypi.org/project/jax/0.12.1/) | `jax.nn.log_softmax` | [jax-log-softmax](ports/neural-network-functions/jax/) | Apache-2.0 |
+| Compute a sequence of scalar Adam updates | [optax 0.2.9](https://pypi.org/project/optax/0.2.9/) | `optax.adam` | [optax-adam-updates](ports/optimization/optax/) | Apache-2.0 |
+| Evaluate a polynomial derivative | [autograd 1.9.1](https://pypi.org/project/autograd/1.9.1/) | `autograd.grad` | [autograd-polynomial-gradient](ports/differentiation/autograd/) | MIT |
+| Score a categorical hidden Markov model | [hmmlearn 0.3.3](https://pypi.org/project/hmmlearn/0.3.3/) | `hmmlearn.hmm.CategoricalHMM.score` | [hmmlearn-log-likelihood](ports/hidden-markov-models/hmmlearn/) | BSD-3-Clause |
+| Compute time-series change and crossing features | [tsfresh 0.21.2](https://pypi.org/project/tsfresh/0.21.2/) | `tsfresh.feature_extraction.feature_calculators` | [tsfresh-series-features](ports/time-series-features/tsfresh/) | MIT |
+| Compute a segment's squared-error cost | [ruptures 1.1.10](https://pypi.org/project/ruptures/1.1.10/) | `ruptures.costs.CostL2.error` | [ruptures-l2-cost](ports/change-point-detection/ruptures/) | BSD-2-Clause |
+| Format a matrix of pairwise p-values | [scikit-posthocs 0.18.0](https://pypi.org/project/scikit-posthocs/0.18.0/) | `scikit_posthocs.sign_table` | [posthocs-significance-table](ports/statistical-testing/scikit-posthocs/) | MIT |
+| Score an ensemble forecast with CRPS | [properscoring 0.1](https://pypi.org/project/properscoring/0.1/) | `properscoring.crps_ensemble` | [properscoring-ensemble-crps](ports/forecast-evaluation/properscoring/) | Apache-2.0 |
+| Score outliers with median absolute deviation | [pyod 3.6.9](https://pypi.org/project/pyod/3.6.9/) | `pyod.models.mad.MAD.fit` | [pyod-mad-scores](ports/outlier-detection/pyod/) | BSD-2-Clause |
+| Find frequent itemsets in transactions | [mlxtend 0.25.0](https://pypi.org/project/mlxtend/0.25.0/) | `mlxtend.frequent_patterns.apriori` | [mlxtend-frequent-itemsets](ports/association-rules/mlxtend/) | BSD-3-Clause |
+
+### Geometry, graphics and media
+
+| Use case | Reference release | Python API | Rust crate | License |
+| --- | --- | --- | --- | --- |
+| Convert an axis-angle rotation to a matrix | [pytransform3d 3.18.0](https://pypi.org/project/pytransform3d/3.18.0/) | `pytransform3d.rotations.matrix_from_axis_angle` | [pytransform3d-axis-angle](ports/rotation-geometry/pytransform3d/) | BSD-3-Clause |
+| Compute spherical geodesic distance | [geographiclib 2.1](https://pypi.org/project/geographiclib/2.1/) | `geographiclib.geodesic.Geodesic.Inverse` | [geographiclib-spherical-distance](ports/geodesy/geographiclib/) | MIT |
+| Determine the UTM zone and latitude band | [utm 0.9.0](https://pypi.org/project/utm/0.9.0/) | `utm.latlon_to_zone_number / latitude_to_zone_letter` | [utm-zone](ports/geodesy/utm/) | MIT |
+| Map geographic bounds to a raster window | [rasterio 1.5.2](https://pypi.org/project/rasterio/1.5.2/) | `rasterio.windows.from_bounds` | [rasterio-bounds-window](ports/raster-geography/rasterio/) | BSD-3-Clause |
+| Measure CIE76 color differences | [colormath 3.0.0](https://pypi.org/project/colormath/3.0.0/) | `colormath.color_diff_matrix.delta_e_cie1976` | [colormath-delta-e](ports/color-science/colormath/) | BSD-3-Clause |
+| Interpolate a piecewise RGBA color ramp | [branca 0.8.2](https://pypi.org/project/branca/0.8.2/) | `branca.colormap.LinearColormap.rgba_bytes_tuple` | [branca-color-ramp](ports/color-scales/branca/) | MIT |
+| Serialize an SVG polyline element | [svgwrite 1.4.3](https://pypi.org/project/svgwrite/1.4.3/) | `svgwrite.shapes.Polyline.tostring` | [svgwrite-polyline](ports/vector-graphics/svgwrite/) | MIT |
+| Encode MIDI tuning frequencies | [MIDIUtil 1.2.1](https://pypi.org/project/MIDIUtil/1.2.1/) | `midiutil.MidiFile.frequencyTransform` | [midiutil-tuning-bytes](ports/music-tuning/midiutil/) | MIT |
+| Encode interleaved signed PCM16 audio | [soundfile 0.14.0](https://pypi.org/project/soundfile/0.14.0/) | `soundfile.write` | [soundfile-pcm16-bytes](ports/audio-encoding/soundfile/) | BSD-3-Clause |
+| Sample standard animation easing curves | [pytweening 1.2.0](https://pypi.org/project/pytweening/1.2.0/) | `pytweening easing functions` | [pytweening-easing](ports/animation-curves/pytweening/) | MIT |
+
 ### Quick start
 
-Install stable Rust and Cargo, then start the SQLite example. All 234 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
+Install stable Rust and Cargo, then start the SQLite example. All 294 servers listen on loopback by default. Set `BIND_ADDR` to choose another address.
 
 ```sh
 git clone https://github.com/hiraba/api-python2rust.git
@@ -581,6 +671,17 @@ cargo build --workspace --locked
 .venv-computing/bin/python tests/compare_computing.py
 ```
 
+### Expansion library comparisons
+
+Compare the 60 development, protocol, file format, language, scientific and media ports with Python 3.12. Use `--port CRATE` to select a single endpoint.
+
+```sh
+python3.12 -m venv .venv-expansion
+.venv-expansion/bin/pip install -r tests/requirements-expansion.txt
+cargo build --workspace --locked
+.venv-expansion/bin/python tests/compare_expansion.py
+```
+
 ### Contributing a port
 
 Place the crate and its README under `ports/<use-case>/<project>/`. Register it in the Cargo workspace and in the catalog above. Document the upstream revision, supported endpoints, known differences and license in English and Japanese. Include a test that sends the same input to both implementations.
@@ -589,7 +690,7 @@ Shared tests and documentation use BSD-3-Clause. Each port ships its upstream li
 
 ## 日本語
 
-Python製OSSのHTTP API 14件とライブラリAPI 220件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
+Python製OSSのHTTP API 14件とライブラリAPI 280件を用途別にRustへ移植したコレクションです。各移植を単独で起動できます。ライブラリ版はRustから直接呼び出せるほか、付属のHTTPサーバーからも試せます。
 
 | 用途 | 移植元 | 実装した範囲 | Rust 版・使い方 | ライセンス |
 | --- | --- | --- | --- | --- |
@@ -998,6 +1099,96 @@ Python製OSSのHTTP API 14件とライブラリAPI 220件を用途別にRustへ�
 | ワークフローの日付をISO週の区間に変換 | [luigi 3.8.1](https://pypi.org/project/luigi/3.8.1/) | `luigi.date_interval.Week.from_date` | [luigi-iso-week](ports/workflow-date-intervals/luigi/) | Apache-2.0 |
 | Git blobのオブジェクトIDを計算 | [dulwich 1.2.22](https://pypi.org/project/dulwich/1.2.22/) | `dulwich.objects.Blob.from_string and Blob.id` | [dulwich-blob-id](ports/git-object-identifiers/dulwich/) | Apache-2.0 OR GPL-2.0-or-later |
 
+### 開発ツールと構造化データ
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| Pythonインタープリタの指定を解析 | [virtualenv 20.30.0](https://pypi.org/project/virtualenv/20.30.0/) | `virtualenv.discovery.py_spec.PythonSpec.from_string_spec` | [virtualenv-interpreter-spec](ports/interpreter-discovery/virtualenv/) | MIT |
+| Pythonのエントリーポイントを構成要素に分解 | [importlib-metadata 10.2.0](https://pypi.org/project/importlib-metadata/10.2.0/) | `importlib_metadata.EntryPoint.module, attr and extras` | [entrypoint-components](ports/plugin-entry-points/importlib-metadata/) | Apache-2.0 |
+| セマンティックバージョンを繰り上げる | [semver 3.2.0](https://pypi.org/project/semver/3.2.0/) | `semver.Version.bump_major, bump_minor and bump_patch` | [semver-bump](ports/version-increments/semver/) | BSD-3-Clause |
+| mypyのファイル単位ディレクティブと行番号を抽出 | [mypy 2.4.1](https://pypi.org/project/mypy/2.4.1/) | `mypy.util.get_mypy_comments` | [mypy-file-directives](ports/type-checker-configuration/mypy/) | MIT |
+| ファイル別のlint除外コードを解析 | [flake8 7.5.0](https://pypi.org/project/flake8/7.5.0/) | `flake8.utils.parse_files_to_codes_mapping` | [flake8-file-codes](ports/lint-configuration/flake8/) | MIT |
+| セクション付きINI設定を読み取る | [iniconfig 2.3.1](https://pypi.org/project/iniconfig/2.3.1/) | `iniconfig.IniConfig` | [iniconfig-sections](ports/ini-configuration/iniconfig/) | MIT |
+| 文字列マップの差分操作を求める | [dictdiffer 0.10.0](https://pypi.org/project/dictdiffer/0.10.0/) | `dictdiffer.diff` | [dictdiffer-map-operations](ports/mapping-deltas/dictdiffer/) | MIT |
+| パスの区間パターンでJSON値を検索 | [dpath 2.2.0](https://pypi.org/project/dpath/2.2.0/) | `dpath.search` | [dpath-search](ports/document-path-matching/dpath/) | MIT |
+| 数値設定を任意の上下限に丸める | [voluptuous 0.16.0](https://pypi.org/project/voluptuous/0.16.0/) | `voluptuous.Clamp` | [voluptuous-clamp](ports/schema-coercion/voluptuous/) | BSD-3-Clause |
+| ペアを整数タプルの列に型変換 | [cattrs 26.2.1](https://pypi.org/project/cattrs/26.2.1/) | `cattrs.structure` | [cattrs-typed-pairs](ports/typed-data-conversion/cattrs/) | MIT |
+
+### 通信・イベント・キャッシュ
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| HTTP/1.1のチャンク応答を符号化 | [h11 0.16.0](https://pypi.org/project/h11/0.16.0/) | `h11.Connection.send` | [h11-chunked-response](ports/http-response-framing/h11/) | MIT |
+| HTTP URLをトランスポート用の要素に分解 | [httpcore 1.0.9](https://pypi.org/project/httpcore/1.0.9/) | `httpcore.URL` | [httpcore-url-parts](ports/http-targets/httpcore/) | BSD-3-Clause |
+| HTTPの単一バイト範囲を解決 | [WebOb 1.8.11](https://pypi.org/project/WebOb/1.8.11/) | `webob.byterange.Range.content_range` | [webob-content-range](ports/http-content-ranges/webob/) | MIT |
+| 文字列のレート制限と期間を解析 | [limits 5.8.0](https://pypi.org/project/limits/5.8.0/) | `limits.util.parse_many` | [limits-rate-spec](ports/rate-limit-configuration/limits/) | MIT |
+| 上限付き指数バックオフの待ち時間を生成 | [backoff 2.2.1](https://pypi.org/project/backoff/2.2.1/) | `backoff.expo` | [backoff-exponential](ports/retry-intervals/backoff/) | MIT |
+| 送信元に対応するシグナル購読者を抽出 | [blinker 1.9.0](https://pypi.org/project/blinker/1.9.0/) | `blinker.Signal.receivers_for` | [blinker-subscribers](ports/signal-dispatch/blinker/) | MIT |
+| AWS Glacier形式のSHA-256ツリーハッシュを計算 | [botocore 1.44.16](https://pypi.org/project/botocore/1.44.16/) | `botocore.utils.calculate_tree_hash` | [botocore-tree-hash](ports/multipart-integrity/botocore/) | Apache-2.0 |
+| 長さ制限付き両端キューの操作を再現 | [diskcache 5.6.3](https://pypi.org/project/diskcache/5.6.3/) | `diskcache.Deque` | [diskcache-deque](ports/bounded-queues/diskcache/) | Apache-2.0 |
+| 絶対DNS名を非圧縮形式で符号化 | [dnspython 2.9.2](https://pypi.org/project/dnspython/2.9.2/) | `dns.name.from_text and Name.to_wire` | [dns-wire-name](ports/dns-name-encoding/dnspython/) | ISC |
+| WHATWGの文字コードラベルを解決 | [webencodings 0.6.1](https://pypi.org/project/webencodings/0.6.1/) | `webencodings.lookup` | [webencodings-label](ports/encoding-labels/webencodings/) | BSD-3-Clause |
+
+### ファイル形式とバイナリ符号化
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| Excelの日付シリアル値を日時に変換 | [xlrd 2.0.2](https://pypi.org/project/xlrd/2.0.2/) | `xlrd.xldate.xldate_as_datetime` | [xlrd-serial-date](ports/spreadsheet-dates/xlrd/) | BSD-3-Clause |
+| Excelのセル番地をA1形式に変換 | [xlwt 1.3.0](https://pypi.org/project/xlwt/1.3.0/) | `xlwt.Utils.rowcol_to_cell` | [xlwt-cell-address](ports/spreadsheet-addresses/xlwt/) | LGPL-2.1-or-later |
+| OpenDocument段落のテキストを抽出 | [odfpy 1.4.1](https://pypi.org/project/odfpy/1.4.1/) | `odf.teletype.extractText` | [odfpy-paragraph-text](ports/document-text/odfpy/) | GPL-2.0-or-later |
+| 正規化CBORのバイト列を生成 | [cbor2 5.9.0](https://pypi.org/project/cbor2/5.9.0/) | `cbor2.dumps` | [cbor2-canonical-bytes](ports/binary-serialization/cbor2/) | MIT |
+| キー順にbencodeを符号化 | [bencodepy 0.9.5](https://pypi.org/project/bencodepy/0.9.5/) | `bencodepy.encode` | [bencodepy-encode](ports/binary-serialization/bencodepy/) | GPL-2.0-only |
+| 長さ付きUTF-8文字列配列を符号化 | [construct 2.10.70](https://pypi.org/project/construct/2.10.70/) | `construct.PrefixedArray` | [construct-prefixed-strings](ports/binary-layout/construct/) | MIT |
+| ASN.1オブジェクト識別子をDERに符号化 | [pyasn1 0.6.5](https://pypi.org/project/pyasn1/0.6.5/) | `pyasn1.codec.der.encoder.encode` | [pyasn1-der-oid](ports/asn1-encoding/pyasn1/) | BSD-2-Clause |
+| CRC-16とCRC-32の検査値を計算 | [crccheck 1.3.1](https://pypi.org/project/crccheck/1.3.1/) | `crccheck.crc` | [crccheck-checksum](ports/checksums/crccheck/) | MIT |
+| PNG・GIFヘッダーから寸法を取得 | [imagesize 2.0.1](https://pypi.org/project/imagesize/2.0.1/) | `imagesize.get` | [imagesize-header-dimensions](ports/image-metadata/imagesize/) | MIT |
+| EXIFのUserCommentを符号化 | [piexif 1.1.3](https://pypi.org/project/piexif/1.1.3/) | `piexif.helper.UserComment.dump` | [piexif-user-comment](ports/image-metadata/piexif/) | MIT |
+
+### ドキュメントと言語処理
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| Google形式の引数ドキュメントを解析 | [docstring-parser 0.18.0](https://pypi.org/project/docstring-parser/0.18.0/) | `docstring_parser.parse` | [docstring-google-args](ports/documentation/docstring-parser/) | MIT |
+| Mustacheのエスケープ付き・生の変数を展開 | [pystache 0.6.8](https://pypi.org/project/pystache/0.6.8/) | `pystache.render` | [pystache-interpolate](ports/template-rendering/pystache/) | MIT |
+| ASCII単語のスラッグを生成 | [python-slugify 9.2.0](https://pypi.org/project/python-slugify/9.2.0/) | `slugify.slugify` | [slugify-ascii-words](ports/text-normalization/python-slugify/) | MIT |
+| 英語の小文字の単語列をタイトルケースに変換 | [titlecase 2.4.1](https://pypi.org/project/titlecase/2.4.1/) | `titlecase.titlecase` | [titlecase-words](ports/text-normalization/titlecase/) | MIT |
+| ISO 3166コードから国名を取得 | [pycountry 26.2.16](https://pypi.org/project/pycountry/26.2.16/) | `pycountry.countries.get` | [pycountry-country-name](ports/country-codes/pycountry/) | LGPL-2.1-only |
+| 絵文字から英語ショートコードを取得 | [emoji 2.16.0](https://pypi.org/project/emoji/2.16.0/) | `emoji.demojize` | [emoji-english-name](ports/unicode-emoji/emoji/) | BSD-3-Clause AND Unicode-3.0 |
+| 挿入と削除による編集距離を計算 | [rapidfuzz 3.14.6](https://pypi.org/project/rapidfuzz/3.14.6/) | `rapidfuzz.distance.Indel.distance` | [rapidfuzz-indel-distance](ports/string-distance/rapidfuzz/) | MIT |
+| 言語・用字系・地域タグを正規化 | [langcodes 3.5.1](https://pypi.org/project/langcodes/3.5.1/) | `langcodes.standardize_tag` | [langcodes-standard-tag](ports/language-tags/langcodes/) | MIT AND Unicode-3.0 |
+| MarkdownのATX見出しレベルを抽出 | [mistletoe 1.6.0](https://pypi.org/project/mistletoe/1.6.0/) | `mistletoe.Document` | [mistletoe-heading-levels](ports/markdown-structure/mistletoe/) | MIT |
+| SubRipの字幕タイムスタンプを生成 | [pysubs2 1.9.1](https://pypi.org/project/pysubs2/1.9.1/) | `pysubs2.formats.subrip.SubripFormat.ms_to_timestamp` | [pysubs2-srt-time](ports/subtitle-timing/pysubs2/) | MIT |
+
+### 最適化・統計・機械学習
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 安定した対数ソフトマックスを計算 | [jax 0.12.1](https://pypi.org/project/jax/0.12.1/) | `jax.nn.log_softmax` | [jax-log-softmax](ports/neural-network-functions/jax/) | Apache-2.0 |
+| Adamのスカラー更新量を順に計算 | [optax 0.2.9](https://pypi.org/project/optax/0.2.9/) | `optax.adam` | [optax-adam-updates](ports/optimization/optax/) | Apache-2.0 |
+| 多項式の導関数を評価 | [autograd 1.9.1](https://pypi.org/project/autograd/1.9.1/) | `autograd.grad` | [autograd-polynomial-gradient](ports/differentiation/autograd/) | MIT |
+| カテゴリHMMの観測列の対数尤度を計算 | [hmmlearn 0.3.3](https://pypi.org/project/hmmlearn/0.3.3/) | `hmmlearn.hmm.CategoricalHMM.score` | [hmmlearn-log-likelihood](ports/hidden-markov-models/hmmlearn/) | BSD-3-Clause |
+| 時系列の変化量と交差回数を算出 | [tsfresh 0.21.2](https://pypi.org/project/tsfresh/0.21.2/) | `tsfresh.feature_extraction.feature_calculators` | [tsfresh-series-features](ports/time-series-features/tsfresh/) | MIT |
+| 区間の二乗誤差コストを計算 | [ruptures 1.1.10](https://pypi.org/project/ruptures/1.1.10/) | `ruptures.costs.CostL2.error` | [ruptures-l2-cost](ports/change-point-detection/ruptures/) | BSD-2-Clause |
+| ペア比較のp値行列を有意記号に変換 | [scikit-posthocs 0.18.0](https://pypi.org/project/scikit-posthocs/0.18.0/) | `scikit_posthocs.sign_table` | [posthocs-significance-table](ports/statistical-testing/scikit-posthocs/) | MIT |
+| アンサンブル予測のCRPSを算出 | [properscoring 0.1](https://pypi.org/project/properscoring/0.1/) | `properscoring.crps_ensemble` | [properscoring-ensemble-crps](ports/forecast-evaluation/properscoring/) | Apache-2.0 |
+| 中央絶対偏差による外れ値スコアを算出 | [pyod 3.6.9](https://pypi.org/project/pyod/3.6.9/) | `pyod.models.mad.MAD.fit` | [pyod-mad-scores](ports/outlier-detection/pyod/) | BSD-2-Clause |
+| 取引データから頻出アイテム集合を抽出 | [mlxtend 0.25.0](https://pypi.org/project/mlxtend/0.25.0/) | `mlxtend.frequent_patterns.apriori` | [mlxtend-frequent-itemsets](ports/association-rules/mlxtend/) | BSD-3-Clause |
+
+### 幾何・グラフィックス・メディア
+
+| 用途 | 比較した原版 | Python API | Rustクレート | ライセンス |
+| --- | --- | --- | --- | --- |
+| 軸角表現を回転行列に変換 | [pytransform3d 3.18.0](https://pypi.org/project/pytransform3d/3.18.0/) | `pytransform3d.rotations.matrix_from_axis_angle` | [pytransform3d-axis-angle](ports/rotation-geometry/pytransform3d/) | BSD-3-Clause |
+| 球面上の測地距離を計算 | [geographiclib 2.1](https://pypi.org/project/geographiclib/2.1/) | `geographiclib.geodesic.Geodesic.Inverse` | [geographiclib-spherical-distance](ports/geodesy/geographiclib/) | MIT |
+| UTMゾーンと緯度帯を判定 | [utm 0.9.0](https://pypi.org/project/utm/0.9.0/) | `utm.latlon_to_zone_number / latitude_to_zone_letter` | [utm-zone](ports/geodesy/utm/) | MIT |
+| 地理的範囲をラスタの読取窓に変換 | [rasterio 1.5.2](https://pypi.org/project/rasterio/1.5.2/) | `rasterio.windows.from_bounds` | [rasterio-bounds-window](ports/raster-geography/rasterio/) | BSD-3-Clause |
+| CIE76色差を計算 | [colormath 3.0.0](https://pypi.org/project/colormath/3.0.0/) | `colormath.color_diff_matrix.delta_e_cie1976` | [colormath-delta-e](ports/color-science/colormath/) | BSD-3-Clause |
+| 区分線形のRGBAカラーランプを補間 | [branca 0.8.2](https://pypi.org/project/branca/0.8.2/) | `branca.colormap.LinearColormap.rgba_bytes_tuple` | [branca-color-ramp](ports/color-scales/branca/) | MIT |
+| SVGのポリライン要素を生成 | [svgwrite 1.4.3](https://pypi.org/project/svgwrite/1.4.3/) | `svgwrite.shapes.Polyline.tostring` | [svgwrite-polyline](ports/vector-graphics/svgwrite/) | MIT |
+| 周波数をMIDIチューニングの3バイト値に変換 | [MIDIUtil 1.2.1](https://pypi.org/project/MIDIUtil/1.2.1/) | `midiutil.MidiFile.frequencyTransform` | [midiutil-tuning-bytes](ports/music-tuning/midiutil/) | MIT |
+| インターリーブ形式の符号付きPCM16音声を生成 | [soundfile 0.14.0](https://pypi.org/project/soundfile/0.14.0/) | `soundfile.write` | [soundfile-pcm16-bytes](ports/audio-encoding/soundfile/) | BSD-3-Clause |
+| 標準的なアニメーションのイージング曲線を評価 | [pytweening 1.2.0](https://pypi.org/project/pytweening/1.2.0/) | `pytweening easing functions` | [pytweening-easing](ports/animation-curves/pytweening/) | MIT |
+
 ### 試す
 
 Rust stable と Cargo を用意し、使いたいサーバーをひとつ選びます。各サーバーは既定でループバックにバインドします。待受先は環境変数 `BIND_ADDR` で設定できます。
@@ -1162,6 +1353,17 @@ python3.12 -m venv .venv-computing
 .venv-computing/bin/pip install -r tests/requirements-computing.txt
 cargo build --workspace --locked
 .venv-computing/bin/python tests/compare_computing.py
+```
+
+### 追加60ライブラリの比較テスト
+
+開発ツール・通信・ファイル形式・言語処理・科学計算・メディア処理の60件をPython 3.12の原版と比較します。個別に実行するには `--port クレート名` を指定します。
+
+```sh
+python3.12 -m venv .venv-expansion
+.venv-expansion/bin/pip install -r tests/requirements-expansion.txt
+cargo build --workspace --locked
+.venv-expansion/bin/python tests/compare_expansion.py
 ```
 
 ### 移植を追加する
